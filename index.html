@@ -3,59 +3,121 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Webs de estudio · Criadomadueno</title>
+<title>El cajón de Turing</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: #0f172a; color: #e2e8f0; min-height: 100vh; padding: 2.5rem 1.25rem 3rem; }
-  header { max-width: 960px; margin: 0 auto 2rem; }
-  h1 { font-size: clamp(1.8rem, 4vw, 2.6rem); letter-spacing: -0.02em; }
-  header p { color: #94a3b8; margin-top: .5rem; font-size: 1.05rem; }
-  main { max-width: 960px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 1rem; }
-  a.card { display: block; background: #1e293b; border: 1px solid #334155; border-radius: 14px; padding: 1.25rem; color: inherit; text-decoration: none; transition: transform .15s ease, border-color .15s ease; }
-  a.card:hover { transform: translateY(-3px); border-color: #38bdf8; }
-  .tag { display: inline-block; font-size: .72rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #38bdf8; margin-bottom: .6rem; }
-  .card h2 { font-size: 1.15rem; margin-bottom: .45rem; }
-  .card p { color: #94a3b8; font-size: .95rem; line-height: 1.45; }
-  footer { max-width: 960px; margin: 2.5rem auto 0; color: #64748b; font-size: .9rem; }
+  body {
+    font-family: "Courier New", ui-monospace, monospace;
+    background: #020604;
+    color: #33ff66;
+    min-height: 100vh;
+    padding: 2.5rem 1.25rem 3rem;
+    text-shadow: 0 0 6px rgba(51,255,102,.55), 0 0 18px rgba(51,255,102,.25);
+  }
+  /* Ligero efecto CRT: scanlines + viñeta */
+  body::before {
+    content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 10;
+    background: repeating-linear-gradient(0deg, rgba(0,0,0,.22) 0 1px, transparent 1px 3px);
+    mix-blend-mode: multiply;
+  }
+  body::after {
+    content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 11;
+    background: radial-gradient(ellipse at center, transparent 55%, rgba(0,0,0,.55) 100%);
+    animation: flicker 7s infinite;
+  }
+  @keyframes flicker {
+    0%, 100% { opacity: 1; }
+    97% { opacity: 1; }
+    98% { opacity: .82; }
+    99% { opacity: 1; }
+  }
+  @media (prefers-reduced-motion: reduce) { body::after { animation: none; } }
+  header, main, footer { max-width: 880px; margin-left: auto; margin-right: auto; position: relative; z-index: 1; }
+  header { margin-bottom: 2rem; border: 1px solid rgba(51,255,102,.5); padding: 1.5rem; background: rgba(51,255,102,.04); box-shadow: 0 0 24px rgba(51,255,102,.15), inset 0 0 24px rgba(51,255,102,.05); }
+  h1 { font-size: clamp(1.9rem, 5vw, 3rem); letter-spacing: .04em; text-transform: uppercase; }
+  h1::before { content: "> "; color: #baffd0; }
+  .cursor { display: inline-block; width: .55em; height: 1em; background: #33ff66; vertical-align: text-bottom; margin-left: .15em; animation: blink 1.1s steps(1) infinite; box-shadow: 0 0 10px rgba(51,255,102,.8); }
+  @keyframes blink { 50% { opacity: 0; } }
+  header p { color: #7dff9e; margin-top: .7rem; font-size: 1rem; }
+  details { border: 1px solid rgba(51,255,102,.45); margin-bottom: 1rem; background: rgba(51,255,102,.03); box-shadow: 0 0 16px rgba(51,255,102,.10); }
+  summary {
+    cursor: pointer; list-style: none; padding: 1.05rem 1.25rem;
+    font-size: 1.25rem; font-weight: bold; letter-spacing: .06em; text-transform: uppercase;
+    display: flex; justify-content: space-between; align-items: center; user-select: none;
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary::before { content: "[+]"; margin-right: .8rem; color: #baffd0; }
+  details[open] summary::before { content: "[-]"; }
+  summary:hover { background: rgba(51,255,102,.08); }
+  summary .count { font-size: .85rem; color: #7dff9e; font-weight: normal; }
+  .pages { padding: 0 1.25rem 1.25rem; display: grid; gap: .8rem; }
+  a.card {
+    display: block; border: 1px solid rgba(51,255,102,.35); padding: 1rem 1.1rem;
+    color: inherit; text-decoration: none; background: rgba(0,0,0,.45);
+    transition: background .15s ease, box-shadow .15s ease, transform .15s ease;
+  }
+  a.card:hover { background: rgba(51,255,102,.10); box-shadow: 0 0 18px rgba(51,255,102,.35); transform: translateX(4px); }
+  .card h2 { font-size: 1.08rem; margin-bottom: .35rem; }
+  .card h2::before { content: "./"; color: #baffd0; }
+  .card p { color: #7dff9e; font-size: .93rem; line-height: 1.45; text-shadow: none; }
+  footer { margin-top: 2.5rem; color: #2f9e4f; font-size: .9rem; }
+  footer a { color: #33ff66; }
 </style>
 </head>
 <body>
 <header>
-  <h1>📚 Webs de estudio</h1>
-  <p>Páginas interactivas para estudiar informática y ciencia.</p>
+  <h1>El cajón de Turing<span class="cursor"></span></h1>
+  <p>Páginas interactivas para estudiar informática y ciencia. Elige una temática para desplegarla.</p>
 </header>
 <main>
-  <a class="card" href="ondas-electromagneticas/">
-    <span class="tag">Ciencia · Física</span>
-    <h2>Ondas electromagnéticas</h2>
-    <p>Simulador interactivo de campos eléctrico y magnético, espectro y polarización.</p>
-  </a>
-  <a class="card" href="memoria-ram-dram/">
-    <span class="tag">Hardware</span>
-    <h2>Arquitectura de memoria RAM y DRAM</h2>
-    <p>RAM, DRAM, DDR y Flash explicadas en 3D.</p>
-  </a>
-  <a class="card" href="dram-1t1c/">
-    <span class="tag">Hardware</span>
-    <h2>DRAM 1T1C</h2>
-    <p>Simulador 3D pedagógico de la celda DRAM de un transistor y un condensador.</p>
-  </a>
-  <a class="card" href="switch-ethernet/">
-    <span class="tag">Redes</span>
-    <h2>Switch Ethernet RJ-45</h2>
-    <p>Arquitectura del switch, full duplex y búfer de memoria.</p>
-  </a>
-  <a class="card" href="calculadora-vlsm-ospf/">
-    <span class="tag">Redes · ASIR</span>
-    <h2>Calculadora visual VLSM y OSPF</h2>
-    <p>Subnetting VLSM y OSPF orientados a Cisco Packet Tracer.</p>
-  </a>
-  <a class="card" href="laboratorio-sql/">
-    <span class="tag">Bases de datos · ASIR</span>
-    <h2>Laboratorio visual de SQL</h2>
-    <p>Práctica visual de SQL para 1º de ASIR.</p>
-  </a>
+  <details>
+    <summary>Redes <span class="count">2 páginas</span></summary>
+    <div class="pages">
+      <a class="card" href="switch-ethernet/">
+        <h2>Switch Ethernet RJ-45</h2>
+        <p>Arquitectura del switch, full duplex y búfer de memoria.</p>
+      </a>
+      <a class="card" href="calculadora-vlsm-ospf/">
+        <h2>Calculadora visual VLSM y OSPF</h2>
+        <p>Subnetting VLSM y OSPF orientados a Cisco Packet Tracer (ASIR).</p>
+      </a>
+    </div>
+  </details>
+
+  <details>
+    <summary>Hardware <span class="count">2 páginas</span></summary>
+    <div class="pages">
+      <a class="card" href="memoria-ram-dram/">
+        <h2>Arquitectura de memoria RAM y DRAM</h2>
+        <p>RAM, DRAM, DDR y Flash explicadas en 3D.</p>
+      </a>
+      <a class="card" href="dram-1t1c/">
+        <h2>DRAM 1T1C</h2>
+        <p>Simulador 3D pedagógico de la celda DRAM de un transistor y un condensador.</p>
+      </a>
+    </div>
+  </details>
+
+  <details>
+    <summary>Bases de datos <span class="count">1 página</span></summary>
+    <div class="pages">
+      <a class="card" href="laboratorio-sql/">
+        <h2>Laboratorio visual de SQL</h2>
+        <p>Práctica visual de SQL para 1º de ASIR.</p>
+      </a>
+    </div>
+  </details>
+
+  <details>
+    <summary>Ciencia <span class="count">1 página</span></summary>
+    <div class="pages">
+      <a class="card" href="ondas-electromagneticas/">
+        <h2>Ondas electromagnéticas</h2>
+        <p>Simulador interactivo de campos eléctrico y magnético, espectro y polarización.</p>
+      </a>
+    </div>
+  </details>
 </main>
-<footer>Repositorio: <a href="https://github.com/Criadomadueno/webs" style="color:#38bdf8">github.com/Criadomadueno/webs</a></footer>
+<footer>Repositorio: <a href="https://github.com/Criadomadueno/webs">github.com/Criadomadueno/webs</a></footer>
 </body>
 </html>
