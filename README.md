@@ -1,2 +1,16 @@
 # webs
-Aquí voy a guardar varias páginas webs que sirven para estudiar temas relacionados con informática y ciencia
+
+Aquí voy a guardar varias páginas webs que sirven para estudiar temas relacionados con informática y ciencia.
+
+## Verlas en GitHub Pages
+
+**https://criadomadueno.github.io/webs/**
+
+Cada página vive en su propia carpeta con un `index.html`, y el `index.html` de la raíz es el catálogo que enlaza a todas:
+
+- [`ondas-electromagneticas/`](ondas-electromagneticas/) — Ondas electromagnéticas interactivas
+- [`memoria-ram-dram/`](memoria-ram-dram/) — Arquitectura de memoria RAM, DRAM, DDR y Flash
+- [`dram-1t1c/`](dram-1t1c/) — Simulador 3D de la celda DRAM 1T1C
+- [`switch-ethernet/`](switch-ethernet/) — Switch Ethernet RJ-45, full duplex y búfer
+- [`calculadora-vlsm-ospf/`](calculadora-vlsm-ospf/) — Calculadora visual VLSM y OSPF (ASIR)
+- [`laboratorio-sql/`](laboratorio-sql/) — Laboratorio visual de SQL (ASIR)
