@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="isometric">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>El cajón de Turing</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<script>
+  // Tema guardado antes de pintar, para no parpadear. Predeterminado: Isometric UI.
+  try {
+    var t = localStorage.getItem("cajon-turing-tema");
+    if (["isometric","consola","memphis","vaporwave","brutalism","spatial"].indexOf(t) >= 0)
+      document.documentElement.setAttribute("data-theme", t);
+  } catch (e) {}
+</script>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { min-height: 100vh; padding: 2.5rem 1.25rem 3rem; transition: background .35s ease, color .35s ease; }
+  header, main, footer { max-width: 880px; margin-left: auto; margin-right: auto; position: relative; z-index: 1; }
+  header { margin-bottom: 1.6rem; padding: 1.5rem; transition: all .35s ease; }
+  h1 { font-size: clamp(1.9rem, 6vw, 3rem); line-height: 1.1; }
+  /* Título principal centrado en todos los frontends excepto Consola,
+     que se queda tal cual (a la izquierda, con su "> " y cursor). */
+  html:not([data-theme="consola"]) h1 { text-align: center; }
+  header p { margin-top: .7rem; font-size: 1rem; line-height: 1.5; }
+  details { margin-bottom: 1rem; transition: all .35s ease; }
+  summary {
+    cursor: pointer; list-style: none; padding: 1.05rem 1.25rem; min-height: 52px;
+    font-size: 1.2rem; font-weight: bold;
+    display: flex; justify-content: space-between; align-items: center; gap: .8rem; user-select: none;
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary .count { font-size: .85rem; font-weight: normal; white-space: nowrap; }
+  .pages { padding: 0 1.25rem 1.25rem; display: grid; gap: .8rem; }
+  a.card { display: block; padding: 1rem 1.1rem; color: inherit; text-decoration: none; transition: all .2s ease; }
+  .card h2 { font-size: 1.08rem; margin-bottom: .35rem; line-height: 1.3; }
+  .card p { font-size: .93rem; line-height: 1.45; }
+  footer { margin-top: 2.5rem; font-size: .9rem; }
+  footer a { color: inherit; }
+
+  /* ===== Selector de frontend: cuadradito en la esquina ===== */
+  .theme-picker { position: fixed; top: 1rem; right: 1rem; z-index: 50; }
+  .theme-btn {
+    width: 48px; height: 48px; display: grid; place-items: center; cursor: pointer;
+    border: 2px solid currentColor; background: rgba(127,127,127,.15); color: inherit;
+    border-radius: 10px; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  }
+  .theme-btn svg { width: 24px; height: 24px; overflow: visible; }
+  /* Hover sutil del selector: las capas del icono se separan un poco y
+     los colores se invierten (fondo e icono se intercambian según tema).
+     Solo con ratón fino o foco de teclado, para que en móvil el toque
+     no deje el efecto pegado. */
+  .theme-btn { transition: background-color .25s ease, color .25s ease; }
+  .theme-btn svg path { transition: transform .25s ease; }
+  @media (hover: hover) and (pointer: fine) {
+    .theme-btn:hover svg path:nth-child(1) { transform: translateY(-1.6px); }
+    .theme-btn:hover svg path:nth-child(3) { transform: translateY(1.6px); }
+    [data-theme="isometric"] .theme-btn:hover { background: #16324f; color: #fff; }
+    [data-theme="consola"] .theme-btn:hover { background: #33ff66; color: #020604; }
+    [data-theme="memphis"] .theme-btn:hover { background: #191919; color: #ffe45e; }
+    [data-theme="vaporwave"] .theme-btn:hover { background: #ff71ce; color: #1b0f3b; }
+    [data-theme="brutalism"] .theme-btn:hover { background: #000; color: #ffff00; }
+    [data-theme="spatial"] .theme-btn:hover { background: rgba(255,255,255,.92); color: #1d2336; }
+  }
+  .theme-btn:focus-visible svg path:nth-child(1) { transform: translateY(-1.6px); }
+  .theme-btn:focus-visible svg path:nth-child(3) { transform: translateY(1.6px); }
+  [data-theme="isometric"] .theme-btn:focus-visible { background: #16324f; color: #fff; }
+  [data-theme="consola"] .theme-btn:focus-visible { background: #33ff66; color: #020604; }
+  [data-theme="memphis"] .theme-btn:focus-visible { background: #191919; color: #ffe45e; }
+  [data-theme="vaporwave"] .theme-btn:focus-visible { background: #ff71ce; color: #1b0f3b; }
+  [data-theme="brutalism"] .theme-btn:focus-visible { background: #000; color: #ffff00; }
+  [data-theme="spatial"] .theme-btn:focus-visible { background: rgba(255,255,255,.92); color: #1d2336; }
+  @media (prefers-reduced-motion: reduce) {
+    .theme-btn, .theme-btn svg path { transition: none; }
+    .theme-btn:hover svg path, .theme-btn:focus-visible svg path { transform: none; }
+  }
+  .theme-menu {
+    position: absolute; top: 56px; right: 0; width: 230px; padding: .5rem;
+    display: none; flex-direction: column; gap: .25rem;
+    background: var(--menu-bg, #fff); color: var(--menu-fg, #111);
+    border: 2px solid var(--menu-border, #111); border-radius: 14px;
+    box-shadow: 0 18px 40px rgba(0,0,0,.35);
+  }
+  .theme-menu.open { display: flex; }
+  .theme-menu p { font-size: .78rem; text-transform: uppercase; letter-spacing: .08em; opacity: .65; padding: .35rem .6rem .15rem; }
+  .theme-option {
+    display: flex; align-items: center; gap: .6rem; width: 100%; text-align: left;
+    padding: .65rem .6rem; min-height: 46px; border: 0; border-radius: 9px;
+    background: transparent; color: inherit; font: inherit; font-size: .98rem; cursor: pointer;
+  }
+  .theme-option:hover { background: rgba(127,127,127,.18); }
+  .theme-option .swatch { width: 22px; height: 22px; border-radius: 6px; flex: none; border: 1px solid rgba(0,0,0,.25); }
+  .theme-option .check { margin-left: auto; font-weight: bold; visibility: hidden; }
+  .theme-option[aria-checked="true"] .check { visibility: visible; }
+  .theme-option[aria-checked="true"] { font-weight: bold; }
+
+  /* ================= ISOMETRIC UI (predeterminado) ================= */
+  [data-theme="isometric"] {
+    --menu-bg: #f4f7fb; --menu-fg: #16324f; --menu-border: #16324f;
+  }
+  [data-theme="isometric"] body {
+    font-family: "Segoe UI", system-ui, -apple-system, sans-serif; color: #16324f;
+    background:
+      linear-gradient(30deg, rgba(22,50,79,.07) 1px, transparent 1px),
+      linear-gradient(150deg, rgba(22,50,79,.07) 1px, transparent 1px),
+      linear-gradient(180deg, #eaf3fb 0%, #d7e9f7 55%, #c3def3 100%);
+    background-size: 44px 76px, 44px 76px, 100% 100%;
+  }
+  [data-theme="isometric"] header, [data-theme="isometric"] details {
+    background: #ffffff; border: 2px solid #16324f; border-radius: 14px;
+    box-shadow: 8px 8px 0 #9fc6e8, 16px 16px 0 rgba(22,50,79,.18);
+  }
+  [data-theme="isometric"] h1 { letter-spacing: .01em; }
+  [data-theme="isometric"] header p { color: #3d5a76; }
+  [data-theme="isometric"] summary { text-transform: uppercase; letter-spacing: .05em; }
+  [data-theme="isometric"] summary::before { content: "▸"; color: #1b7fbf; }
+  [data-theme="isometric"] details[open] summary::before { content: "▾"; }
+  [data-theme="isometric"] summary .count { color: #5b7a94; }
+  [data-theme="isometric"] a.card {
+    background: linear-gradient(180deg, #fdfefe, #e8f2fa); border: 2px solid #16324f; border-radius: 12px;
+    box-shadow: 5px 5px 0 #b9d6ee;
+  }
+  [data-theme="isometric"] a.card:hover { transform: translate(-2px,-2px); box-shadow: 8px 8px 0 #8fbfE6; }
+  [data-theme="isometric"] .card p { color: #3d5a76; }
+  [data-theme="isometric"] footer { color: #3d5a76; }
+  [data-theme="isometric"] .theme-btn { background: #fff; border-color: #16324f; color: #16324f; box-shadow: 4px 4px 0 #9fc6e8; }
+
+  /* ================= CONSOLA (el de siempre) ================= */
+  [data-theme="consola"] { --menu-bg: #04140a; --menu-fg: #33ff66; --menu-border: rgba(51,255,102,.6); }
+  [data-theme="consola"] body {
+    font-family: "Courier New", ui-monospace, monospace; background: #020604; color: #33ff66;
+    text-shadow: 0 0 6px rgba(51,255,102,.55), 0 0 18px rgba(51,255,102,.25);
+  }
+  [data-theme="consola"] body::before {
+    content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 10;
+    background: repeating-linear-gradient(0deg, rgba(0,0,0,.22) 0 1px, transparent 1px 3px); mix-blend-mode: multiply;
+  }
+  [data-theme="consola"] body::after {
+    content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 11;
+    background: radial-gradient(ellipse at center, transparent 55%, rgba(0,0,0,.55) 100%);
+    animation: flicker 7s infinite;
+  }
+  @keyframes flicker { 0%,100% {opacity:1} 97% {opacity:1} 98% {opacity:.82} 99% {opacity:1} }
+  @media (prefers-reduced-motion: reduce) { [data-theme="consola"] body::after { animation: none; } }
+  [data-theme="consola"] header { border: 1px solid rgba(51,255,102,.5); background: rgba(51,255,102,.04); box-shadow: 0 0 24px rgba(51,255,102,.15), inset 0 0 24px rgba(51,255,102,.05); }
+  [data-theme="consola"] h1 { letter-spacing: .04em; text-transform: uppercase; }
+  [data-theme="consola"] h1::before { content: "> "; color: #baffd0; }
+  [data-theme="consola"] .cursor { display: inline-block; width: .55em; height: 1em; background: #33ff66; vertical-align: text-bottom; margin-left: .15em; animation: blink 1.1s steps(1) infinite; box-shadow: 0 0 10px rgba(51,255,102,.8); }
+  @keyframes blink { 50% { opacity: 0; } }
+  [data-theme="consola"] header p { color: #7dff9e; }
+  [data-theme="consola"] details { border: 1px solid rgba(51,255,102,.45); background: rgba(51,255,102,.03); box-shadow: 0 0 16px rgba(51,255,102,.10); }
+  [data-theme="consola"] summary { letter-spacing: .06em; text-transform: uppercase; }
+  [data-theme="consola"] summary::before { content: "[+]"; color: #baffd0; }
+  [data-theme="consola"] details[open] summary::before { content: "[-]"; }
+  [data-theme="consola"] summary:hover { background: rgba(51,255,102,.08); }
+  [data-theme="consola"] summary .count { color: #7dff9e; }
+  [data-theme="consola"] a.card { border: 1px solid rgba(51,255,102,.35); background: rgba(0,0,0,.45); }
+  [data-theme="consola"] a.card:hover { background: rgba(51,255,102,.10); box-shadow: 0 0 18px rgba(51,255,102,.35); transform: translateX(4px); }
+  [data-theme="consola"] .card h2::before { content: "./"; color: #baffd0; }
+  [data-theme="consola"] .card p { color: #7dff9e; text-shadow: none; }
+  [data-theme="consola"] footer { color: #2f9e4f; }
+  [data-theme="consola"] .theme-btn { border-radius: 0; border-color: rgba(51,255,102,.7); background: rgba(2,20,8,.85); }
+
+  /* ================= MEMPHIS UI ================= */
+  [data-theme="memphis"] { --menu-bg: #fff8ec; --menu-fg: #191919; --menu-border: #191919; }
+  [data-theme="memphis"] body {
+    font-family: "Arial Black", "Segoe UI", system-ui, sans-serif; color: #191919;
+    background:
+      radial-gradient(circle, rgba(25,25,25,.16) 2px, transparent 2.5px) 0 0/26px 26px,
+      linear-gradient(135deg, #ffe45e 0%, #ffd1dc 55%, #a8e6ff 100%);
+  }
+  [data-theme="memphis"] header, [data-theme="memphis"] details {
+    background: #fff8ec; border: 3px solid #191919; border-radius: 18px; box-shadow: 8px 8px 0 #191919;
+  }
+  [data-theme="memphis"] h1 { text-transform: uppercase; letter-spacing: .01em; }
+  [data-theme="memphis"] header p { font-family: "Segoe UI", system-ui, sans-serif; font-weight: 600; }
+  [data-theme="memphis"] summary { text-transform: uppercase; }
+  [data-theme="memphis"] summary::before { content: "●"; color: #ff4d6d; }
+  [data-theme="memphis"] details[open] summary::before { content: "▲"; color: #00a8a8; }
+  [data-theme="memphis"] a.card { background: #fff; border: 3px solid #191919; border-radius: 14px; box-shadow: 5px 5px 0 #ff4d6d; font-family: "Segoe UI", system-ui, sans-serif; }
+  [data-theme="memphis"] a.card:nth-child(2n) { box-shadow: 5px 5px 0 #00a8a8; }
+  [data-theme="memphis"] a.card:nth-child(3n) { box-shadow: 5px 5px 0 #4361ee; }
+  [data-theme="memphis"] a.card:hover { transform: translate(-2px,-2px) rotate(-.4deg); }
+  [data-theme="memphis"] .card p { font-weight: 500; }
+  [data-theme="memphis"] .theme-btn { background: #ffe45e; border: 3px solid #191919; color: #191919; box-shadow: 4px 4px 0 #191919; border-radius: 12px; }
+
+  /* ================= VAPORWAVE ================= */
+  [data-theme="vaporwave"] { --menu-bg: #1b0f3b; --menu-fg: #ffd6f5; --menu-border: #ff71ce; }
+  [data-theme="vaporwave"] body {
+    font-family: "Segoe UI", system-ui, sans-serif; color: #ffe6fa;
+    background:
+      linear-gradient(rgba(1,205,254,.35) 1px, transparent 1px) 0 0/100% 42px,
+      linear-gradient(90deg, rgba(255,113,206,.30) 1px, transparent 1px) 0 0/42px 100%,
+      linear-gradient(180deg, #12082e 0%, #2b1055 45%, #5b1b7a 75%, #b967ff 130%);
+    background-attachment: fixed;
+  }
+  [data-theme="vaporwave"] header, [data-theme="vaporwave"] details {
+    background: rgba(27,15,59,.72); border: 2px solid #ff71ce; border-radius: 16px;
+    box-shadow: 0 0 22px rgba(255,113,206,.55), inset 0 0 22px rgba(1,205,254,.18);
+    backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
+  }
+  [data-theme="vaporwave"] h1 {
+    font-style: italic; letter-spacing: .02em;
+    background: linear-gradient(90deg, #01cdfe, #ff71ce, #fffb96);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    filter: drop-shadow(2px 2px 0 rgba(185,103,255,.8));
+  }
+  [data-theme="vaporwave"] header p { color: #b8f1ff; }
+  [data-theme="vaporwave"] summary { text-transform: uppercase; letter-spacing: .08em; color: #fffb96; }
+  [data-theme="vaporwave"] summary::before { content: "▶"; color: #01cdfe; }
+  [data-theme="vaporwave"] details[open] summary::before { content: "▼"; }
+  [data-theme="vaporwave"] summary .count { color: #ff9de2; }
+  [data-theme="vaporwave"] a.card { background: rgba(5,255,161,.08); border: 2px solid #01cdfe; border-radius: 14px; box-shadow: 0 0 14px rgba(1,205,254,.45); }
+  [data-theme="vaporwave"] a.card:hover { background: rgba(255,113,206,.16); transform: translateY(-2px); }
+  [data-theme="vaporwave"] .card h2 { color: #fff; }
+  [data-theme="vaporwave"] .card p { color: #d9c8ff; }
+  [data-theme="vaporwave"] footer { color: #b8f1ff; }
+  [data-theme="vaporwave"] .theme-btn { background: rgba(27,15,59,.85); border-color: #01cdfe; color: #ff71ce; box-shadow: 0 0 14px rgba(255,113,206,.6); }
+
+  /* ================= WEB BRUTALISM ================= */
+  [data-theme="brutalism"] { --menu-bg: #fff; --menu-fg: #000; --menu-border: #000; }
+  [data-theme="brutalism"] body { font-family: Arial, Helvetica, sans-serif; background: #fff; color: #000; }
+  [data-theme="brutalism"] header { border: 4px solid #000; background: #ffff00; }
+  [data-theme="brutalism"] h1 { font-size: clamp(2.4rem, 9vw, 4.5rem); font-weight: 900; text-transform: uppercase; letter-spacing: -.02em; }
+  [data-theme="brutalism"] header p { font-size: 1.15rem; font-weight: bold; }
+  [data-theme="brutalism"] details { border: 4px solid #000; background: #fff; }
+  [data-theme="brutalism"] summary { font-size: 1.6rem; font-weight: 900; text-transform: uppercase; }
+  [data-theme="brutalism"] summary::before { content: "+"; }
+  [data-theme="brutalism"] details[open] summary::before { content: "–"; }
+  [data-theme="brutalism"] a.card { border: 3px solid #000; background: #fff; }
+  [data-theme="brutalism"] a.card:hover { background: #000; color: #ffff00; }
+  [data-theme="brutalism"] .card h2 { color: #0000ee; text-decoration: underline; font-size: 1.3rem; }
+  [data-theme="brutalism"] a.card:hover .card h2 { color: #ffff00; }
+  [data-theme="brutalism"] .card p { font-size: 1rem; }
+  [data-theme="brutalism"] footer a { color: #0000ee; }
+  [data-theme="brutalism"] .theme-btn { border: 3px solid #000; border-radius: 0; background: #ffff00; color: #000; }
+
+  /* ================= SPATIAL UI ================= */
+  [data-theme="spatial"] { --menu-bg: rgba(30,34,48,.92); --menu-fg: #f2f5fa; --menu-border: rgba(255,255,255,.35); }
+  [data-theme="spatial"] body {
+    font-family: -apple-system, "Segoe UI", system-ui, sans-serif; color: #f2f5fa;
+    background:
+      radial-gradient(900px 600px at 15% 0%, rgba(94,158,255,.55), transparent 60%),
+      radial-gradient(800px 600px at 90% 20%, rgba(196,113,237,.5), transparent 60%),
+      radial-gradient(900px 700px at 50% 110%, rgba(64,224,208,.4), transparent 60%),
+      linear-gradient(180deg, #141824, #1d2336);
+    background-attachment: fixed;
+  }
+  [data-theme="spatial"] header, [data-theme="spatial"] details {
+    background: rgba(255,255,255,.10); border: 1px solid rgba(255,255,255,.35); border-radius: 28px;
+    box-shadow: 0 24px 60px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.45);
+    backdrop-filter: blur(22px) saturate(160%); -webkit-backdrop-filter: blur(22px) saturate(160%);
+  }
+  [data-theme="spatial"] h1 { font-weight: 700; letter-spacing: -.01em; }
+  [data-theme="spatial"] header p { color: rgba(242,245,250,.8); }
+  [data-theme="spatial"] summary::before { content: "›"; font-size: 1.5rem; line-height: 1; transition: transform .2s ease; }
+  [data-theme="spatial"] details[open] summary::before { transform: rotate(90deg); }
+  [data-theme="spatial"] summary .count { color: rgba(242,245,250,.65); }
+  [data-theme="spatial"] a.card {
+    background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.3); border-radius: 22px;
+    box-shadow: 0 14px 34px rgba(0,0,0,.25), inset 0 1px 0 rgba(255,255,255,.4);
+  }
+  [data-theme="spatial"] a.card:hover { background: rgba(255,255,255,.2); transform: translateY(-3px) scale(1.01); }
+  [data-theme="spatial"] .card p { color: rgba(242,245,250,.78); }
+  [data-theme="spatial"] footer { color: rgba(242,245,250,.65); }
+  [data-theme="spatial"] .theme-btn {
+    background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.4); color: #fff; border-radius: 14px;
+    box-shadow: 0 12px 30px rgba(0,0,0,.3), inset 0 1px 0 rgba(255,255,255,.5);
+  }
+
+  /* ===== Hover atractivo + parallax en botones de categoría ===== */
+  main { perspective: 1200px; }
+  details {
+    --mx: 50%; --my: 50%; --rx: 0deg; --ry: 0deg; --sy: 0px;
+    transform: translateY(var(--sy)) rotateX(var(--rx)) rotateY(var(--ry));
+    transform-style: preserve-3d; will-change: transform;
+    transition: transform .45s cubic-bezier(.2,.8,.25,1), box-shadow .35s ease, background .35s ease, border-color .35s ease;
+  }
+  details:hover, details:focus-within { transition-duration: .18s, .35s, .35s, .35s; }
+  summary { position: relative; overflow: hidden; isolation: isolate; }
+  summary::after {
+    content: ""; position: absolute; inset: -60% -20%; z-index: -1; pointer-events: none;
+    background: radial-gradient(420px circle at var(--mx) var(--my), var(--shine, rgba(255,255,255,.45)), transparent 65%);
+    opacity: 0; transition: opacity .35s ease;
+  }
+  details:hover summary::after, details:focus-within summary::after { opacity: 1; }
+  summary .cat-title { display: inline-block; transform: translateZ(28px); transition: transform .3s ease, letter-spacing .3s ease; }
+  summary .count { transform: translateZ(18px); transition: transform .3s ease; }
+  summary::before { display: inline-block; transform: translateZ(22px); transition: transform .3s cubic-bezier(.34,1.56,.64,1); }
+  details[open] summary .cat-title { transform: translateZ(38px) scale(1.035); }
+  details:hover summary .count { transform: translateZ(26px) scale(1.08); }
+  details:hover summary::before { transform: translateZ(30px) scale(1.35) rotate(-6deg); }
+  details[open]:active summary .cat-title { transform: translateZ(20px) scale(.98); }
+  @media (prefers-reduced-motion: reduce) {
+    details, summary .cat-title, summary .count, summary::before, summary::after { transition: none !important; }
+    details { transform: none !important; }
+    details[open] summary .cat-title, details:hover summary .count, details:hover summary::before { transform: none; }
+  }
+
+  /* Hover por tema */
+  [data-theme="isometric"] details { --shine: rgba(27,127,191,.20); }
+  [data-theme="isometric"] details:hover {
+    transform: translateY(calc(var(--sy) - 7px)) rotateX(var(--rx)) rotateY(var(--ry));
+    box-shadow: 14px 16px 0 #7fb6e4, 26px 28px 0 rgba(22,50,79,.16);
+    border-color: #1b7fbf;
+  }
+  [data-theme="consola"] details { --shine: rgba(51,255,102,.22); }
+  [data-theme="consola"] details:hover {
+    transform: translateY(calc(var(--sy) - 3px)) rotateX(var(--rx)) rotateY(var(--ry));
+    border-color: rgba(51,255,102,.95);
+    box-shadow: 0 0 34px rgba(51,255,102,.45), inset 0 0 30px rgba(51,255,102,.12);
+  }
+  [data-theme="consola"] details:hover summary { background: rgba(51,255,102,.13); text-shadow: 0 0 10px rgba(51,255,102,.95), 0 0 26px rgba(51,255,102,.5); }
+  [data-theme="memphis"] details { --shine: rgba(255,77,109,.22); }
+  [data-theme="memphis"] details:hover {
+    transform: translateY(calc(var(--sy) - 6px)) rotateX(var(--rx)) rotateY(var(--ry)) rotate(-.5deg);
+    box-shadow: 14px 14px 0 #ff4d6d, 22px 22px 0 #191919;
+  }
+  [data-theme="memphis"] details:nth-of-type(2n):hover { box-shadow: 14px 14px 0 #00a8a8, 22px 22px 0 #191919; }
+  [data-theme="memphis"] details:nth-of-type(3n):hover { box-shadow: 14px 14px 0 #4361ee, 22px 22px 0 #191919; }
+  [data-theme="vaporwave"] details { --shine: rgba(255,113,206,.35); }
+  [data-theme="vaporwave"] details:hover {
+    transform: translateY(calc(var(--sy) - 6px)) rotateX(var(--rx)) rotateY(var(--ry));
+    border-color: #01cdfe;
+    box-shadow: 0 0 36px rgba(255,113,206,.85), 0 0 64px rgba(1,205,254,.45), inset 0 0 30px rgba(255,113,206,.25);
+  }
+  [data-theme="brutalism"] details { --shine: rgba(0,0,0,.10); transition-timing-function: steps(2, end); }
+  [data-theme="brutalism"] details:hover {
+    transform: translate(calc(-6px), calc(var(--sy) - 6px)) rotateX(var(--rx)) rotateY(var(--ry));
+    box-shadow: 12px 12px 0 #000; background: #ffff00;
+  }
+  [data-theme="brutalism"] details:hover summary { text-decoration: underline; text-decoration-thickness: 5px; }
+  [data-theme="spatial"] details { --shine: rgba(255,255,255,.38); }
+  [data-theme="spatial"] details:hover {
+    transform: translateY(calc(var(--sy) - 8px)) rotateX(var(--rx)) rotateY(var(--ry)) scale(1.012);
+    background: rgba(255,255,255,.18); border-color: rgba(255,255,255,.65);
+    box-shadow: 0 36px 80px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.7);
+  }
+  /* ===== Texto de categoría: un efecto TYPO.LAB por frontend =====
+     Reciclados de efectos-tipograficos-hover/ (TYPO.LAB), adaptados al
+     tamaño de las categorías. Los títulos van partidos en .char por JS.
+     El efecto solo vive con el acordeón abierto (details[open]): al pulsar
+     para abrir aparece y se mantiene; al cerrar desaparece por completo,
+     sin quedarse pegado por hover, foco o :active residuales. La variante
+     intensificada es details[open]:active (pulsar estando abierto). */
+  summary .cat-title { position: relative; }
+  summary .cat-title .win-bar { display: none; }
+  summary .cat-title .win-body { display: inline; }
+  summary .cat-title .char { display: inline-block; }
+
+  /* --- Isometric UI: #49 Colisión Tipográfica (Pogo Mosh) .fx-nb-mosh --- */
+  [data-theme="isometric"] summary .cat-title .char {
+    position: relative; padding: .04em .07em; margin: 0 -.07em;
+    border: 2px solid transparent; letter-spacing: 0;
+    transition: transform .3s cubic-bezier(.34,1.8,.64,1), background-color .2s ease,
+      color .2s ease, border-color .2s ease, box-shadow .2s ease;
+  }
+  [data-theme="isometric"] details[open] summary .cat-title .char,
+  [data-theme="isometric"] details[open]:active summary .cat-title .char { z-index: 1; border-color: #111; box-shadow: 3px 3px 0 #111; }
+  [data-theme="isometric"] details[open] summary .cat-title .char:nth-child(4n+1),
+  [data-theme="isometric"] details[open]:active summary .cat-title .char:nth-child(4n+1) {
+    background: #ff2a85; color: #fff; transform: translateY(-8px) rotate(-12deg) scale(1.15);
+  }
+  [data-theme="isometric"] details[open] summary .cat-title .char:nth-child(4n+2),
+  [data-theme="isometric"] details[open]:active summary .cat-title .char:nth-child(4n+2) {
+    background: #ffe600; color: #111; transform: translateY(7px) rotate(10deg) scale(1.1);
+  }
+  [data-theme="isometric"] details[open] summary .cat-title .char:nth-child(4n+3),
+  [data-theme="isometric"] details[open]:active summary .cat-title .char:nth-child(4n+3) {
+    background: #00f0ff; color: #111; transform: translateY(-5px) rotate(14deg) scale(1.12);
+  }
+  [data-theme="isometric"] details[open] summary .cat-title .char:nth-child(4n),
+  [data-theme="isometric"] details[open]:active summary .cat-title .char:nth-child(4n) {
+    background: #ccff00; color: #111; transform: translateY(8px) rotate(-15deg) scale(1.15);
+  }
+  /* :active — la colisión se abre más */
+  [data-theme="isometric"] details[open]:active summary .cat-title .char { box-shadow: 4px 4px 0 #111; transition-duration: .15s; }
+  [data-theme="isometric"] details[open]:active summary .cat-title .char:nth-child(4n+1) { transform: translateY(-11px) rotate(-16deg) scale(1.22); }
+  [data-theme="isometric"] details[open]:active summary .cat-title .char:nth-child(4n+2) { transform: translateY(10px) rotate(14deg) scale(1.18); }
+  [data-theme="isometric"] details[open]:active summary .cat-title .char:nth-child(4n+3) { transform: translateY(-8px) rotate(18deg) scale(1.2); }
+  [data-theme="isometric"] details[open]:active summary .cat-title .char:nth-child(4n) { transform: translateY(11px) rotate(-19deg) scale(1.22); }
+
+  /* --- Consola: #58 Tragaperras Jackpot .fx-nb-slot, en neón verde CRT --- */
+  [data-theme="consola"] summary .cat-title .char {
+    position: relative; padding: .05em .13em; margin: 0 -.09em; letter-spacing: 0;
+    background: #02140a; color: #33ff66; border: 2px solid rgba(51,255,102,.85);
+    box-shadow: 2px 2px 0 rgba(51,255,102,.35), 0 0 8px rgba(51,255,102,.35);
+    text-shadow: 0 0 6px rgba(51,255,102,.8);
+    transition: transform .55s cubic-bezier(.34,1.6,.64,1), background-color .25s ease,
+      color .25s ease, border-color .25s ease, box-shadow .25s ease;
+    transition-delay: calc(var(--char-index) * 40ms);
+  }
+  [data-theme="consola"] details[open] summary .cat-title .char,
+  [data-theme="consola"] details[open]:active summary .cat-title .char {
+    z-index: 1; background: #33ff66; color: #02140a; border-color: #baffd0; text-shadow: none;
+    box-shadow: 2px 2px 0 #baffd0, 0 0 16px rgba(51,255,102,.9), 0 0 32px rgba(51,255,102,.45);
+    transform: perspective(500px) rotateX(360deg) scale(1.1);
+  }
+  /* :active — segunda vuelta de tragaperras */
+  [data-theme="consola"] details[open]:active summary .cat-title .char {
+    background: #baffd0; transform: perspective(500px) rotateX(720deg) scale(1.05);
+  }
+
+  /* --- Memphis UI: #48 Ventana Retro Brutal OS .fx-nb-window --- */
+  [data-theme="memphis"] summary .cat-title {
+    display: inline-flex; flex-direction: column;
+    border: 3px solid #191919; background: #fff; color: #191919;
+    box-shadow: 6px 6px 0 #00a8a8;
+    transition: transform .3s cubic-bezier(.34,1.56,.64,1), box-shadow .3s ease;
+  }
+  [data-theme="memphis"] summary .cat-title .win-bar {
+    display: flex; align-items: center; justify-content: space-between; gap: 1.4em;
+    padding: 2px 7px; background: #191919; color: #ffe45e;
+    font-family: ui-monospace, Menlo, Consolas, monospace;
+    font-size: .58rem; font-weight: 700; letter-spacing: .08em; line-height: 1.5;
+    transition: background-color .2s ease, color .2s ease;
+  }
+  [data-theme="memphis"] summary .cat-title .win-body {
+    display: block; padding: .14em .5em .18em; transition: background-color .2s ease, color .2s ease;
+  }
+  [data-theme="memphis"] details[open] summary .cat-title {
+    transform: translateZ(38px) translate(-4px,-6px) rotate(1.5deg);
+    box-shadow: 10px 10px 0 #ff4d6d, 15px 15px 0 #ffe45e;
+  }
+  [data-theme="memphis"] details[open] summary .cat-title .win-bar,
+  [data-theme="memphis"] details[open]:active summary .cat-title .win-bar { background: #ff4d6d; color: #fff; }
+  [data-theme="memphis"] details[open] summary .cat-title .win-body,
+  [data-theme="memphis"] details[open] summary .cat-title .win-body { background: #ffe45e; }
+  /* :active — la ventana se hunde como un botón */
+  [data-theme="memphis"] details[open]:active summary .cat-title {
+    transform: translateZ(20px) translate(2px,2px) rotate(0deg);
+    box-shadow: 3px 3px 0 #191919; transition-duration: .12s;
+  }
+  [data-theme="memphis"] details[open]:active summary .cat-title .win-body { background: #ff4d6d; color: #fff; }
+
+  /* --- Vaporwave: eco triplicado (.fx-echo) + tracking (.fx-accordion), como estaba --- */
+  [data-theme="vaporwave"] details { --echo-1: #ff71ce; --echo-2: #01cdfe; }
+  [data-theme="vaporwave"] summary .cat-title::before,
+  [data-theme="vaporwave"] summary .cat-title::after {
+    content: attr(data-text); position: absolute; inset: 0; pointer-events: none;
+    color: transparent; opacity: 0; white-space: nowrap;
+    transition: transform .45s cubic-bezier(.16,1,.3,1), opacity .25s ease;
+  }
+  [data-theme="vaporwave"] summary .cat-title::before { z-index: -1; -webkit-text-stroke: 1.5px var(--echo-1); }
+  [data-theme="vaporwave"] summary .cat-title::after { z-index: -2; -webkit-text-stroke: 1.5px var(--echo-2); }
+  [data-theme="vaporwave"] details[open] summary .cat-title {
+    transform: translateZ(38px) translate(-2px, 2px) scale(1.035); letter-spacing: .09em;
+  }
+  [data-theme="vaporwave"] details[open] summary .cat-title::before {
+    opacity: .95; transform: translate(5px, -5px); transition-delay: .03s;
+  }
+  [data-theme="vaporwave"] details[open] summary .cat-title::after {
+    opacity: .8; transform: translate(10px, -10px); transition-delay: .07s;
+  }
+  [data-theme="vaporwave"] details[open]:active summary .cat-title {
+    transform: translateZ(20px) translate(-3px, 3px) scale(.985); letter-spacing: .14em;
+    transition-duration: .12s;
+  }
+  [data-theme="vaporwave"] details[open]:active summary .cat-title::before { opacity: 1; transform: translate(8px, -8px); transition-delay: 0s; }
+  [data-theme="vaporwave"] details[open]:active summary .cat-title::after { opacity: .9; transform: translate(13px, -13px); transition-delay: .02s; }
+
+  /* --- Web Brutalism: #88 Disco Solar de Dessau .fx-bh-disc --- */
+  [data-theme="brutalism"] summary .cat-title { padding: .08em .45em; isolation: isolate; }
+  [data-theme="brutalism"] summary .cat-title::before {
+    content: ""; position: absolute; width: 1.85em; height: 1.85em; border-radius: 50%;
+    background: #e63946; left: .1em; top: 50%; z-index: -1;
+    transform: translateY(-50%) scale(0);
+    transition: transform .4s cubic-bezier(.34,1.56,.64,1);
+  }
+  [data-theme="brutalism"] summary .cat-title::after {
+    content: ""; position: absolute; right: 0; bottom: .02em; width: 100%; height: 5px;
+    background: #000; z-index: -1; transform: scaleX(0); transform-origin: right center;
+    transition: transform .4s cubic-bezier(.22,1,.36,1);
+  }
+  [data-theme="brutalism"] details[open] summary .cat-title {
+    transform: translateZ(38px) translateX(4px);
+  }
+  [data-theme="brutalism"] details[open] summary .cat-title::before,
+  [data-theme="brutalism"] details[open]:active summary .cat-title::before {
+    transform: translateY(-50%) scale(1.15);
+  }
+  [data-theme="brutalism"] details[open] summary .cat-title::after,
+  [data-theme="brutalism"] details[open]:active summary .cat-title::after { transform: scaleX(1); }
+  /* :active — el disco crece y la barra engorda */
+  [data-theme="brutalism"] details[open]:active summary .cat-title { transform: translateZ(20px) translateX(7px); }
+  [data-theme="brutalism"] details[open]:active summary .cat-title::before { transform: translateY(-50%) scale(1.35); }
+  [data-theme="brutalism"] details[open]:active summary .cat-title::after { transform: scaleX(1) scaleY(1.6); }
+
+  /* --- Spatial UI: #102 Letras Infladas de Goma 3D .fx-cl-puffy --- */
+  [data-theme="spatial"] summary .cat-title .char {
+    position: relative; padding: .08em .16em; margin: 0 -.08em;
+    border-radius: 14px; letter-spacing: 0;
+    transition: all .4s cubic-bezier(.34,1.65,.64,1);
+    transition-delay: calc(var(--char-index) * 30ms);
+  }
+  [data-theme="spatial"] details[open] summary .cat-title .char,
+  [data-theme="spatial"] details[open]:active summary .cat-title .char { z-index: 1; }
+  [data-theme="spatial"] details[open] summary .cat-title .char:nth-child(3n+1),
+  [data-theme="spatial"] details[open]:active summary .cat-title .char:nth-child(3n+1) {
+    background: #7bdff2; color: #0e4d64;
+    box-shadow: 0 8px 16px rgba(123,223,242,.45), inset 0 4px 6px rgba(255,255,255,.85), inset 0 -5px 8px rgba(32,138,168,.4);
+    transform: translateY(-5px) scale(1.12);
+  }
+  [data-theme="spatial"] details[open] summary .cat-title .char:nth-child(3n+2),
+  [data-theme="spatial"] details[open]:active summary .cat-title .char:nth-child(3n+2) {
+    background: #b2f7ef; color: #135e53;
+    box-shadow: 0 8px 16px rgba(178,247,239,.45), inset 0 4px 6px rgba(255,255,255,.85), inset 0 -5px 8px rgba(42,157,143,.4);
+    transform: translateY(3px) scale(1.08);
+  }
+  [data-theme="spatial"] details[open] summary .cat-title .char:nth-child(3n),
+  [data-theme="spatial"] details[open]:active summary .cat-title .char:nth-child(3n) {
+    background: #f7d6e0; color: #7a2847;
+    box-shadow: 0 8px 16px rgba(247,214,224,.45), inset 0 4px 6px rgba(255,255,255,.9), inset 0 -5px 8px rgba(186,85,118,.35);
+    transform: translateY(-3px) scale(1.1);
+  }
+  /* :active — las letras se aplastan como goma */
+  [data-theme="spatial"] details[open]:active summary .cat-title .char { transform: translateY(0) scaleX(1.18) scaleY(.9); }
+
+  /* Al cerrar, sin retardo en cascada: el efecto se retira de golpe */
+  [data-theme="consola"] details:not([open]) summary .cat-title .char,
+  [data-theme="spatial"] details:not([open]) summary .cat-title .char { transition-delay: 0s; }
+
+  /* ===== Móvil: títulos de categoría siempre en una sola línea =====
+     El tamaño del título es fluido según su longitud (--len, puesto por JS)
+     y el ancho útil que dejan marcador y contador, para que ni el texto
+     normal ni las fichas/ecos del efecto se partan en dos líneas.
+     --charw estima el ancho medio por carácter en cada frontend
+     (fuente + padding/borde de ficha + tracking), en em. */
+  @media (max-width: 560px) {
+    body { padding: 1.6rem .7rem 2.5rem; }
+    header { padding: 1.1rem; }
+    /* Aire extra arriba para que el título centrado no quede bajo el
+       cuadradito selector de frontend (fijo en la esquina). Consola no. */
+    html:not([data-theme="consola"]) header { padding-top: 2.9rem; }
+    summary { font-size: 1.08rem; padding: .95rem .75rem; gap: .5rem; }
+    [data-theme="brutalism"] summary { font-size: 1.35rem; }
+    summary::before { flex: none; }
+    summary .count { flex: none; font-size: .72rem; letter-spacing: 0; }
+    summary .cat-title {
+      --charw: .74;
+      flex: 1 1 auto; min-width: 0; white-space: nowrap; text-align: center;
+      font-size: min(1.08rem, calc((100vw - 158px) / (var(--len, 10) * var(--charw))));
+    }
+    [data-theme="brutalism"] summary .cat-title {
+      font-size: min(1.35rem, calc((100vw - 158px) / (var(--len, 10) * var(--charw))));
+    }
+    [data-theme="isometric"] summary .cat-title { --charw: .78; }
+    [data-theme="consola"] summary .cat-title { --charw: .8; }
+    [data-theme="memphis"] summary .cat-title { --charw: .82; }
+    [data-theme="vaporwave"] summary .cat-title { --charw: .8; }
+    [data-theme="brutalism"] summary .cat-title { --charw: .74; }
+    [data-theme="spatial"] summary .cat-title { --charw: .78; }
+    /* Fichas más compactas y escala del efecto contenida, sin recortes */
+    details[open] summary .cat-title { transform: translateZ(38px) scale(1.01); }
+    [data-theme="isometric"] summary .cat-title .char {
+      padding: .03em .05em; margin: 0 -.05em; border-width: 1px;
+    }
+    [data-theme="consola"] summary .cat-title .char {
+      padding: .04em .07em; margin: 0 -.05em; border-width: 1px;
+    }
+    [data-theme="spatial"] summary .cat-title .char {
+      padding: .06em .1em; margin: 0 -.06em;
+    }
+    [data-theme="memphis"] summary .cat-title .win-bar { gap: .8em; }
+    [data-theme="memphis"] summary .cat-title .win-body { padding: .12em .3em .14em; }
+    [data-theme="memphis"] details[open] summary .cat-title {
+      transform: translateZ(38px) translate(-2px,-4px) rotate(1deg);
+    }
+    [data-theme="vaporwave"] details[open] summary .cat-title {
+      transform: translateZ(38px) translate(-1px, 1px) scale(1.01); letter-spacing: .04em;
+    }
+    [data-theme="vaporwave"] details[open]:active summary .cat-title { letter-spacing: .07em; }
+    [data-theme="brutalism"] summary .cat-title { padding: .08em .25em; }
+    [data-theme="brutalism"] details[open] summary .cat-title {
+      transform: translateZ(38px) translateX(2px);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    summary .cat-title .char,
+    [data-theme="memphis"] summary .cat-title,
+    [data-theme="memphis"] summary .cat-title .win-bar,
+    [data-theme="memphis"] summary .cat-title .win-body,
+    [data-theme="brutalism"] summary .cat-title::before,
+    [data-theme="brutalism"] summary .cat-title::after { transition: none !important; }
+    details[open] summary .cat-title .char,
+    details[open]:active summary .cat-title .char { transform: none !important; }
+    [data-theme="memphis"] details[open] summary .cat-title,
+    [data-theme="memphis"] details[open]:active summary .cat-title { transform: none; }
+    [data-theme="vaporwave"] summary .cat-title::before,
+    [data-theme="vaporwave"] summary .cat-title::after { display: none; }
+    [data-theme="vaporwave"] details[open] summary .cat-title,
+    [data-theme="vaporwave"] details[open]:active summary .cat-title { letter-spacing: inherit; }
+  }
+</style>
+</head>
+<body>
+
+<div class="theme-picker">
+  <button class="theme-btn" id="themeBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Elegir frontend" title="Elegir frontend">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true">
+      <path d="M12 3 21 8 12 13 3 8Z"/><path d="M3 12.5 12 17.5 21 12.5"/><path d="M3 17 12 22 21 17"/>
+    </svg>
+  </button>
+  <div class="theme-menu" id="themeMenu" role="menu" aria-label="Frontends">
+    <p>Frontend</p>
+    <button class="theme-option" type="button" role="menuitemradio" data-set-theme="isometric"><span class="swatch" style="background:linear-gradient(135deg,#fff 50%,#9fc6e8 50%)"></span>Isometric UI<span class="check">✓</span></button>
+    <button class="theme-option" type="button" role="menuitemradio" data-set-theme="consola"><span class="swatch" style="background:#020604"></span>Consola<span class="check">✓</span></button>
+    <button class="theme-option" type="button" role="menuitemradio" data-set-theme="memphis"><span class="swatch" style="background:linear-gradient(135deg,#ffe45e,#ff4d6d)"></span>Memphis UI<span class="check">✓</span></button>
+    <button class="theme-option" type="button" role="menuitemradio" data-set-theme="vaporwave"><span class="swatch" style="background:linear-gradient(135deg,#01cdfe,#ff71ce)"></span>Vaporwave<span class="check">✓</span></button>
+    <button class="theme-option" type="button" role="menuitemradio" data-set-theme="brutalism"><span class="swatch" style="background:#ffff00"></span>Web Brutalism<span class="check">✓</span></button>
+    <button class="theme-option" type="button" role="menuitemradio" data-set-theme="spatial"><span class="swatch" style="background:linear-gradient(135deg,rgba(94,158,255,.8),rgba(196,113,237,.8))"></span>Spatial UI<span class="check">✓</span></button>
+  </div>
+</div>
+
+<header>
+  <h1>El cajón de Turing<span class="cursor"></span></h1>
+  <p>Páginas interactivas para estudiar informática y ciencia. Elige una temática para desplegarla.</p>
+</header>
+<main>
+  <details>
+    <summary><span class="cat-title" data-text="Redes">Redes</span> <span class="count">2 páginas</span></summary>
+    <div class="pages">
+      <a class="card" href="switch-ethernet/">
+        <h2>Switch Ethernet RJ-45</h2>
+        <p>Arquitectura del switch, full duplex y búfer de memoria.</p>
+      </a>
+      <a class="card" href="calculadora-vlsm-ospf/">
+        <h2>Calculadora visual VLSM y OSPF</h2>
+        <p>Subnetting VLSM y OSPF orientados a Cisco Packet Tracer (ASIR).</p>
+      </a>
+    </div>
+  </details>
+
+  <details>
+    <summary><span class="cat-title" data-text="Hardware">Hardware</span> <span class="count">3 páginas</span></summary>
+    <div class="pages">
+      <a class="card" href="arquitectura-microprocesador/">
+        <h2>Arquitectura completa del microprocesador</h2>
+        <p>Portal interactivo sobre la arquitectura de un microprocesador y los componentes de la placa base en 3D, con memoria principal y secundaria.</p>
+      </a>
+      <a class="card" href="memoria-ram-dram/">
+        <h2>Arquitectura de memoria RAM y DRAM</h2>
+        <p>RAM, DRAM, DDR y Flash explicadas en 3D.</p>
+      </a>
+      <a class="card" href="dram-1t1c/">
+        <h2>DRAM 1T1C</h2>
+        <p>Simulador 3D pedagógico de la celda DRAM de un transistor y un condensador.</p>
+      </a>
+    </div>
+  </details>
+
+  <details>
+    <summary><span class="cat-title" data-text="Bases de datos">Bases de datos</span> <span class="count">1 página</span></summary>
+    <div class="pages">
+      <a class="card" href="laboratorio-sql/">
+        <h2>Laboratorio visual de SQL</h2>
+        <p>Práctica visual de SQL para 1º de ASIR.</p>
+      </a>
+    </div>
+  </details>
+
+  <details>
+    <summary><span class="cat-title" data-text="Ciencia">Ciencia</span> <span class="count">1 página</span></summary>
+    <div class="pages">
+      <a class="card" href="ondas-electromagneticas/">
+        <h2>Ondas electromagnéticas</h2>
+        <p>Simulador interactivo de campos eléctrico y magnético, espectro y polarización.</p>
+      </a>
+    </div>
+  </details>
+
+  <details>
+    <summary><span class="cat-title" data-text="Diseño e interfaces">Diseño e interfaces</span> <span class="count">5 páginas</span></summary>
+    <div class="pages">
+      <a class="card" href="estructura-del-frontend/">
+        <h2>Estructura del frontend</h2>
+        <p>Las capas del frontend: UI, UX, arquitectura de la información y patrones de layout, con laboratorio interactivo.</p>
+      </a>
+      <a class="card" href="diccionario-de-layouts/">
+        <h2>Diccionario de layouts</h2>
+        <p>Atlas de patrones de navegación y organización: rail, sidebar, bento, dashboard y más, con matriz comparativa.</p>
+      </a>
+      <a class="card" href="galeria-de-frontends/">
+        <h2>Galería de frontends</h2>
+        <p>Museo vivo de estilos UI / frontend: 70 estilos de diseño para consultar y comparar.</p>
+      </a>
+      <a class="card" href="efectos-tipograficos-hover/">
+        <h2>Efectos tipográficos en hover</h2>
+        <p>Laboratorio de microinteracciones tipográficas: eco triplicado, glitch RGB, ola por letras, sombra brutalista y más efectos al pasar el cursor.</p>
+      </a>
+      <a class="card" href="multimedia-en-hover/">
+        <h2>Multimedia en hover</h2>
+        <p>Vista previa multimedia que sigue al cursor con inercia (lerp): al pasar sobre un nombre aparece la imagen y al hacer clic alterna.</p>
+      </a>
+    </div>
+  </details>
+
+  <details>
+    <summary><span class="cat-title" data-text="Páginas de prueba">Páginas de prueba</span> <span class="count">1 página</span></summary>
+    <div class="pages">
+      <a class="card" href="origami-pagina-de-referencia/">
+        <h2>Origami — página de referencia</h2>
+        <p>Interfaces táctiles esculpidas en papel doblado: componentes papercraft, catálogo de piezas y laboratorio de doblez.</p>
+      </a>
+    </div>
+  </details>
+</main>
+<footer>Repositorio: <a href="https://github.com/Criadomadueno/webs">github.com/Criadomadueno/webs</a></footer>
+
+<script>
+  (function () {
+    var btn = document.getElementById("themeBtn");
+    var menu = document.getElementById("themeMenu");
+    var options = menu.querySelectorAll("[data-set-theme]");
+    function mark() {
+      var current = document.documentElement.getAttribute("data-theme");
+      options.forEach(function (o) {
+        o.setAttribute("aria-checked", o.getAttribute("data-set-theme") === current ? "true" : "false");
+      });
+    }
+    function close() { menu.classList.remove("open"); btn.setAttribute("aria-expanded", "false"); }
+    btn.addEventListener("click", function (e) {
+      e.stopPropagation();
+      var open = menu.classList.toggle("open");
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+    document.addEventListener("click", function (e) { if (!menu.contains(e.target)) close(); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
+    options.forEach(function (o) {
+      o.addEventListener("click", function () {
+        var theme = o.getAttribute("data-set-theme");
+        document.documentElement.setAttribute("data-theme", theme);
+        try { localStorage.setItem("cajon-turing-tema", theme); } catch (e) {}
+        mark(); close();
+      });
+    });
+    mark();
+  })();
+
+  // Títulos de categoría por letras, para los efectos TYPO.LAB de cada frontend
+  (function () {
+    document.querySelectorAll(".cat-title").forEach(function (el) {
+      var text = el.getAttribute("data-text") || el.textContent;
+      el.setAttribute("aria-label", text);
+      el.style.setProperty("--len", text.length);
+      var bar = document.createElement("span");
+      bar.className = "win-bar";
+      bar.setAttribute("aria-hidden", "true");
+      bar.innerHTML = "<span>SYS.EXE</span><span>[X]</span>";
+      var body = document.createElement("span");
+      body.className = "win-body";
+      body.setAttribute("aria-hidden", "true");
+      Array.prototype.forEach.call(text, function (ch, i) {
+        if (ch === " ") { body.appendChild(document.createTextNode(" ")); return; }
+        var s = document.createElement("span");
+        s.className = "char";
+        s.style.setProperty("--char-index", i);
+        s.textContent = ch;
+        body.appendChild(s);
+      });
+      el.textContent = "";
+      el.appendChild(bar);
+      el.appendChild(body);
+    });
+  })();
+
+  // Acordeón exclusivo: al abrir una categoría se cierran las demás, para que
+  // el efecto tipográfico viva solo en la abierta y la anterior quede limpia.
+  // aria-expanded refleja el estado; el efecto CSS depende de details[open],
+  // así que al cerrar desaparece aunque queden hover o foco en el summary.
+  (function () {
+    var boxes = Array.prototype.slice.call(document.querySelectorAll("main details"));
+    function sync(box) {
+      var summary = box.querySelector("summary");
+      if (summary) summary.setAttribute("aria-expanded", box.open ? "true" : "false");
+    }
+    boxes.forEach(function (box) {
+      sync(box);
+      box.addEventListener("toggle", function () {
+        if (box.open) {
+          boxes.forEach(function (other) { if (other !== box && other.open) other.open = false; });
+        }
+        boxes.forEach(sync);
+      });
+    });
+  })();
+
+  // Hover + parallax en los botones de categoría
+  (function () {
+    var reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+    var fine = window.matchMedia("(hover: hover) and (pointer: fine)");
+    var boxes = Array.prototype.slice.call(document.querySelectorAll("main details"));
+    if (!boxes.length) return;
+    function reset(box) {
+      box.style.setProperty("--rx", "0deg");
+      box.style.setProperty("--ry", "0deg");
+      box.style.setProperty("--mx", "50%");
+      box.style.setProperty("--my", "50%");
+    }
+    boxes.forEach(function (box) {
+      var summary = box.querySelector("summary");
+      summary.addEventListener("pointermove", function (e) {
+        if (reduced.matches || !fine.matches) return;
+        var r = summary.getBoundingClientRect();
+        var x = (e.clientX - r.left) / r.width;
+        var y = (e.clientY - r.top) / r.height;
+        box.style.setProperty("--mx", (x * 100).toFixed(1) + "%");
+        box.style.setProperty("--my", (y * 100).toFixed(1) + "%");
+        box.style.setProperty("--ry", ((x - .5) * 7).toFixed(2) + "deg");
+        box.style.setProperty("--rx", ((.5 - y) * 9).toFixed(2) + "deg");
+      });
+      summary.addEventListener("pointerleave", function () { reset(box); });
+    });
+    // Parallax suave con el scroll: cada categoría se desplaza unos píxeles según su posición en pantalla
+    var ticking = false;
+    function parallax() {
+      ticking = false;
+      if (reduced.matches) { boxes.forEach(function (b) { b.style.setProperty("--sy", "0px"); }); return; }
+      var mid = window.innerHeight / 2;
+      boxes.forEach(function (box) {
+        var r = box.getBoundingClientRect();
+        var offset = (r.top + r.height / 2 - mid) / window.innerHeight;
+        var sy = Math.max(-10, Math.min(10, offset * -14));
+        box.style.setProperty("--sy", sy.toFixed(1) + "px");
+      });
+    }
+    function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(parallax); } }
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    if (reduced.addEventListener) reduced.addEventListener("change", parallax);
+    parallax();
+  })();
+</script>
+</body>
+</html>
