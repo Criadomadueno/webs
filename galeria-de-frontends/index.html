@@ -1,0 +1,1220 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Museo Vivo de Estilos UI / Frontend (70 Estilos)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Cinzel:wght@600;800&family=Comic+Neue:wght@700&family=Courier+Prime:wght@400;700&family=Fredoka:wght@500;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;700&family=Orbitron:wght@600;800&family=Playfair+Display:ital,wght@0,600;0,800;1,600&family=Press+Start+2P&family=Space+Grotesk:wght@500;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+  <style>
+    /* =========================================================
+       VARIABLES BASE (TEMA POR DEFECTO - CLEAN MODERN UI)
+       ========================================================= */
+    :root {
+      --bg-page: #f8fafc;
+      --bg-image: none;
+      --bg-size: auto;
+      --bg-header: rgba(255, 255, 255, 0.88);
+      --bg-card: #ffffff;
+      --bg-card-hover: #ffffff;
+      --bg-pill: #f1f5f9;
+      --bg-pill-active: #0f172a;
+      --text-pill-active: #ffffff;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --accent: #2563eb;
+      --accent-2: #7c3aed;
+      --btn-bg: #0f172a;
+      --btn-text: #ffffff;
+      --btn-border: transparent;
+      --btn-shadow: 0 2px 6px rgba(15, 23, 42, 0.12);
+      --card-border: 1px solid #e2e8f0;
+      --card-radius: 16px;
+      --btn-radius: 10px;
+      --card-shadow: 0 4px 20px rgba(15, 23, 42, 0.04);
+      --card-backdrop: none;
+      --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+      --font-heading: 'Inter', system-ui, -apple-system, sans-serif;
+      --grid-cols: repeat(auto-fill, minmax(310px, 1fr));
+      --grid-gap: 22px;
+      --card-transform: none;
+      --scanlines: none;
+      --text-effect: none;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background-color: var(--bg-page);
+      background-image: var(--bg-image);
+      background-size: var(--bg-size);
+      background-attachment: fixed;
+      color: var(--text-main);
+      font-family: var(--font-body);
+      line-height: 1.55;
+      min-height: 100vh;
+      transition: background-color 0.35s ease, color 0.35s ease;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background: var(--scanlines);
+      z-index: 9999;
+    }
+
+    /* HEADER & CONTROLES */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--bg-header);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: var(--card-border);
+      padding: 16px 24px;
+      transition: all 0.35s ease;
+    }
+
+    .header-inner {
+      max-width: 1360px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand h1 {
+      font-family: var(--font-heading);
+      font-size: clamp(1.25rem, 2.5vw, 1.75rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      text-shadow: var(--text-effect);
+    }
+
+    .brand p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .active-status {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .badge-active {
+      background: var(--bg-pill);
+      color: var(--text-main);
+      border: var(--card-border);
+      padding: 6px 14px;
+      border-radius: var(--btn-radius);
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .badge-active span {
+      color: var(--accent);
+      font-weight: 800;
+    }
+
+    .btn-reset {
+      background: var(--accent);
+      color: #fff;
+      border: var(--btn-border);
+      padding: 7px 14px;
+      border-radius: var(--btn-radius);
+      font-family: var(--font-body);
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: var(--btn-shadow);
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+
+    .btn-reset:hover { opacity: 0.9; transform: translateY(-1px); }
+
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .filter-btn {
+      background: var(--bg-pill);
+      color: var(--text-main);
+      border: var(--card-border);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: var(--font-body);
+      transition: all 0.2s ease;
+    }
+
+    .filter-btn.active {
+      background: var(--bg-pill-active);
+      color: var(--text-pill-active);
+      border-color: transparent;
+    }
+
+    .search-box {
+      padding: 7px 14px;
+      border-radius: var(--btn-radius);
+      border: var(--card-border);
+      background: var(--bg-card);
+      color: var(--text-main);
+      font-family: var(--font-body);
+      font-size: 0.85rem;
+      min-width: 230px;
+      outline: none;
+    }
+
+    /* MAIN GRID */
+    main {
+      max-width: 1360px;
+      margin: 28px auto 64px;
+      padding: 0 24px;
+    }
+
+    .count-bar {
+      margin-bottom: 16px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: var(--grid-cols);
+      gap: var(--grid-gap);
+      align-items: stretch;
+    }
+
+    /* TARJETAS */
+    .card {
+      background: var(--bg-card);
+      backdrop-filter: var(--card-backdrop);
+      -webkit-backdrop-filter: var(--card-backdrop);
+      border: var(--card-border);
+      border-radius: var(--card-radius);
+      box-shadow: var(--card-shadow);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      transition: all 0.3s ease;
+      transform: var(--card-transform);
+      position: relative;
+    }
+
+    .card:hover {
+      background: var(--bg-card-hover);
+      transform: translateY(-3px);
+    }
+
+    .card.is-current {
+      outline: 3px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .card-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .cat-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: var(--bg-pill);
+      color: var(--accent);
+    }
+
+    .num-tag {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .card h2 {
+      font-family: var(--font-heading);
+      font-size: 1.2rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+      line-height: 1.25;
+      text-shadow: var(--text-effect);
+    }
+
+    .card p {
+      font-size: 0.91rem;
+      color: var(--text-muted);
+    }
+
+    .btn-apply {
+      width: 100%;
+      padding: 10px 14px;
+      background: var(--btn-bg);
+      color: var(--btn-text);
+      border: var(--btn-border);
+      border-radius: var(--btn-radius);
+      box-shadow: var(--btn-shadow);
+      font-family: var(--font-body);
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-align: center;
+    }
+
+    .btn-apply:hover {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+    }
+
+    /* =========================================================
+       DEFINICIÓN DE LOS 70 TEMAS VISUALES (body[data-theme="..."])
+       ========================================================= */
+
+    /* 1. Flat Design */
+    body[data-theme="flat"] {
+      --bg-page: #ecf0f1; --bg-header: #2c3e50; --bg-card: #ffffff; --bg-pill: #bdc3c7;
+      --bg-pill-active: #e74c3c; --text-main: #2c3e50; --text-muted: #5d6d7e;
+      --accent: #e74c3c; --btn-bg: #1abc9c; --btn-text: #ffffff; --btn-shadow: none;
+      --card-border: none; --card-radius: 4px; --btn-radius: 4px; --card-shadow: none;
+    }
+    body[data-theme="flat"] header { color: #ffffff; }
+    body[data-theme="flat"] header p { color: #bdc3c7; }
+
+    /* 2. Flat 2.0 */
+    body[data-theme="flat2"] {
+      --bg-page: #f4f6f9; --bg-card: #ffffff; --accent: #3b82f6;
+      --btn-bg: linear-gradient(180deg, #4f94ff 0%, #2563eb 100%);
+      --btn-shadow: 0 4px 10px rgba(37, 99, 235, 0.28);
+      --card-shadow: 0 6px 16px rgba(15, 23, 42, 0.07); --card-radius: 12px;
+    }
+
+    /* 3. Material Design */
+    body[data-theme="material"] {
+      --bg-page: #f3edf7; --bg-header: #6750a4; --bg-card: #fffbfe;
+      --bg-pill: #e8def8; --bg-pill-active: #6750a4; --accent: #6750a4;
+      --btn-bg: #6750a4; --btn-radius: 999px; --card-radius: 20px; --card-border: none;
+      --card-shadow: 0 2px 6px rgba(0,0,0,0.12), 0 6px 16px rgba(0,0,0,0.08);
+    }
+    body[data-theme="material"] header { color: #fff; }
+    body[data-theme="material"] header p { color: #eaddff; }
+
+    /* 4. Fluent Design */
+    body[data-theme="fluent"] {
+      --bg-page: #e5eef8;
+      --bg-image: radial-gradient(circle at 15% 20%, #cde2fa 0%, transparent 45%), radial-gradient(circle at 85% 80%, #dbeafe 0%, transparent 50%);
+      --bg-header: rgba(255, 255, 255, 0.65); --bg-card: rgba(255, 255, 255, 0.72);
+      --card-backdrop: blur(16px); --card-border: 1px solid rgba(255, 255, 255, 0.85);
+      --accent: #0067c0; --btn-bg: #0067c0; --card-radius: 8px; --btn-radius: 6px;
+      --card-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+    }
+
+    /* 5. Swiss Style */
+    body[data-theme="swiss"] {
+      --bg-page: #f5f5f0; --bg-header: #f5f5f0; --bg-card: #ffffff;
+      --text-main: #111111; --text-muted: #222222; --accent: #e60012;
+      --btn-bg: #e60012; --btn-text: #ffffff; --card-border: 2px solid #111111;
+      --card-radius: 0px; --btn-radius: 0px; --card-shadow: none; --btn-shadow: none;
+      --grid-gap: 0px; --font-heading: 'Inter', sans-serif;
+    }
+
+    /* 6. Clean Minimalist */
+    body[data-theme="clean"] {
+      --bg-page: #ffffff; --bg-header: rgba(255,255,255,0.95); --bg-card: #ffffff;
+      --card-border: 1px solid #f1f5f9; --card-shadow: none; --btn-shadow: none;
+      --accent: #18181b; --btn-bg: #18181b; --card-radius: 8px;
+    }
+
+    /* 7. Esqueuomorfismo */
+    body[data-theme="skeuomorphism"] {
+      --bg-page: #c8c3b8;
+      --bg-image: repeating-linear-gradient(45deg, rgba(0,0,0,0.03) 0px, rgba(0,0,0,0.03) 2px, transparent 2px, transparent 6px);
+      --bg-header: linear-gradient(180deg, #5c6670 0%, #373e45 100%);
+      --bg-card: linear-gradient(180deg, #fdfcf9 0%, #ebe6dc 100%);
+      --text-main: #2b2620; --text-muted: #574f45; --accent: #8b4513;
+      --btn-bg: linear-gradient(180deg, #6db3f2 0%, #3672b5 50%, #1e5799 100%);
+      --btn-border: 1px solid #153e6e;
+      --btn-shadow: inset 0 1px 0 rgba(255,255,255,0.6), 0 3px 5px rgba(0,0,0,0.35);
+      --card-border: 1px solid #9e9689; --card-radius: 14px;
+      --card-shadow: inset 0 1px 0 #ffffff, 0 8px 18px rgba(0,0,0,0.25);
+    }
+    body[data-theme="skeuomorphism"] header { color: #fff; text-shadow: 0 -1px 1px #000; }
+    body[data-theme="skeuomorphism"] header p { color: #d0d7de; }
+
+    /* 8. Neumorfismo */
+    body[data-theme="neumorphism"] {
+      --bg-page: #e0e5ec; --bg-header: #e0e5ec; --bg-card: #e0e5ec; --bg-pill: #e0e5ec;
+      --bg-pill-active: #e0e5ec; --text-pill-active: #4f46e5;
+      --text-main: #31344b; --text-muted: #5a607f; --accent: #4f46e5;
+      --btn-bg: #e0e5ec; --btn-text: #4f46e5; --card-border: none;
+      --card-radius: 22px; --btn-radius: 14px;
+      --card-shadow: 9px 9px 18px #b8bec7, -9px -9px 18px #ffffff;
+      --btn-shadow: 5px 5px 10px #b8bec7, -5px -5px 10px #ffffff;
+    }
+
+    /* 9. Glassmorfismo */
+    body[data-theme="glassmorphism"] {
+      --bg-page: #1e1b4b;
+      --bg-image: radial-gradient(circle at 10% 20%, #ec4899 0%, transparent 40%), radial-gradient(circle at 90% 15%, #3b82f6 0%, transparent 45%), radial-gradient(circle at 50% 85%, #8b5cf6 0%, transparent 50%);
+      --bg-header: rgba(255, 255, 255, 0.12);
+      --bg-card: rgba(255, 255, 255, 0.16);
+      --bg-card-hover: rgba(255, 255, 255, 0.24);
+      --bg-pill: rgba(255, 255, 255, 0.18);
+      --text-main: #ffffff; --text-muted: rgba(255, 255, 255, 0.82); --accent: #f472b6;
+      --btn-bg: rgba(255, 255, 255, 0.25); --btn-border: 1px solid rgba(255, 255, 255, 0.45);
+      --card-backdrop: blur(18px); --card-border: 1px solid rgba(255, 255, 255, 0.32);
+      --card-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+    }
+
+    /* 10. Claymorfismo */
+    body[data-theme="claymorphism"] {
+      --bg-page: #dbeafe; --bg-header: #eff6ff; --bg-card: #ffffff;
+      --text-main: #1e3a8a; --text-muted: #475569; --accent: #f43f5e;
+      --btn-bg: #fb7185; --btn-text: #ffffff; --card-border: none;
+      --card-radius: 32px; --btn-radius: 20px;
+      --card-shadow: 12px 12px 24px rgba(147, 197, 253, 0.55), inset -6px -6px 14px rgba(147, 197, 253, 0.4), inset 6px 6px 14px #ffffff;
+      --btn-shadow: 6px 6px 14px rgba(244, 63, 94, 0.35), inset -3px -3px 8px rgba(190, 18, 60, 0.25), inset 3px 3px 8px rgba(255, 255, 255, 0.6);
+      --font-heading: 'Fredoka', sans-serif;
+    }
+
+    /* 11. Aurora UI */
+    body[data-theme="aurora"] {
+      --bg-page: #090d16;
+      --bg-image: radial-gradient(ellipse at 20% 0%, rgba(16, 185, 129, 0.35) 0%, transparent 50%), radial-gradient(ellipse at 80% 10%, rgba(139, 92, 246, 0.4) 0%, transparent 50%), radial-gradient(ellipse at 50% 90%, rgba(6, 182, 212, 0.3) 0%, transparent 55%);
+      --bg-header: rgba(9, 13, 22, 0.75); --bg-card: rgba(255, 255, 255, 0.06);
+      --bg-pill: rgba(255, 255, 255, 0.1); --text-main: #f8fafc; --text-muted: #94a3b8;
+      --accent: #34d399; --btn-bg: linear-gradient(135deg, #10b981, #8b5cf6);
+      --card-backdrop: blur(14px); --card-border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    /* 12. Brutalismo Web */
+    body[data-theme="brutalism"] {
+      --bg-page: #ffffff; --bg-header: #ffff00; --bg-card: #ffffff;
+      --bg-pill: #ffffff; --bg-pill-active: #0000ff; --text-main: #000000;
+      --text-muted: #000000; --accent: #0000ff; --btn-bg: #ff0000; --btn-text: #ffff00;
+      --btn-border: 3px solid #000000; --card-border: 3px solid #000000;
+      --card-radius: 0px; --btn-radius: 0px; --card-shadow: none; --btn-shadow: none;
+      --font-body: 'Courier Prime', monospace; --font-heading: 'Courier Prime', monospace;
+    }
+
+    /* 13. Neobrutalismo */
+    body[data-theme="neobrutalism"] {
+      --bg-page: #fef08a; --bg-header: #a7f3d0; --bg-card: #ffffff;
+      --bg-pill: #fbcfe8; --bg-pill-active: #000000; --text-main: #000000;
+      --text-muted: #1f2937; --accent: #ec4899; --btn-bg: #c084fc; --btn-text: #000000;
+      --btn-border: 3px solid #000000; --card-border: 3px solid #000000;
+      --card-radius: 8px; --btn-radius: 6px;
+      --card-shadow: 6px 6px 0px #000000; --btn-shadow: 4px 4px 0px #000000;
+      --font-heading: 'Space Grotesk', sans-serif;
+    }
+
+    /* 14. Anti-Design */
+    body[data-theme="antidesign"] {
+      --bg-page: #ff00ff;
+      --bg-image: repeating-linear-gradient(90deg, #00ff00 0, #00ff00 20px, #ff00ff 20px, #ff00ff 40px);
+      --bg-header: #000000; --bg-card: #ffff00; --text-main: #0000ff; --text-muted: #000000;
+      --accent: #ff0000; --btn-bg: #000000; --btn-text: #00ff00;
+      --card-border: 4px dashed #ff0000; --card-radius: 0px;
+      --card-shadow: -8px 8px 0 #0000ff; --card-transform: rotate(-0.8deg);
+      --font-heading: 'Syne', sans-serif;
+    }
+    body[data-theme="antidesign"] header { color: #00ff00; }
+
+    /* 15. Maximalismo */
+    body[data-theme="maximalism"] {
+      --bg-page: #311042;
+      --bg-image: radial-gradient(#f59e0b 2px, transparent 2px), radial-gradient(#ec4899 2px, #311042 2px);
+      --bg-size: 32px 32px;
+      --bg-header: #be185d; --bg-card: #fef3c7; --text-main: #4c1d95; --text-muted: #701a75;
+      --accent: #d97706; --btn-bg: linear-gradient(90deg, #ec4899, #f59e0b, #10b981);
+      --card-border: 4px double #7c3aed; --card-radius: 24px;
+      --card-shadow: 0 10px 0 #db2777, 0 16px 25px rgba(0,0,0,0.4);
+      --font-heading: 'Abril Fatface', serif;
+    }
+    body[data-theme="maximalism"] header { color: #fef08a; }
+
+    /* 16. Y2K Aesthetic */
+    body[data-theme="y2k"] {
+      --bg-page: #d8e2ff;
+      --bg-image: linear-gradient(135deg, #a5b4fc 0%, #f9a8d4 50%, #67e8f9 100%);
+      --bg-header: linear-gradient(180deg, #ffffff 0%, #cbd5e1 100%);
+      --bg-card: linear-gradient(180deg, #ffffff 0%, #e2e8f0 100%);
+      --text-main: #1e1b4b; --text-muted: #334155; --accent: #ec4899;
+      --btn-bg: linear-gradient(180deg, #f472b6 0%, #db2777 50%, #9d174d 100%);
+      --btn-radius: 999px; --card-radius: 20px; --card-border: 2px solid #ffffff;
+      --card-shadow: 0 6px 18px rgba(79, 70, 229, 0.25), inset 0 2px 4px #ffffff;
+      --font-heading: 'Orbitron', sans-serif;
+    }
+
+    /* 17. Retro / Vintage UI */
+    body[data-theme="retro"] {
+      --bg-page: #f3e9d2; --bg-header: #e6d5b8; --bg-card: #faf3e3;
+      --bg-pill: #e6d5b8; --bg-pill-active: #c85a32; --text-main: #3d2c2e;
+      --text-muted: #6b5344; --accent: #c85a32; --btn-bg: #2a6f68;
+      --card-border: 2px solid #cbb696; --card-radius: 10px;
+      --card-shadow: 4px 4px 0 #cbb696; --font-heading: 'Playfair Display', serif;
+    }
+
+    /* 18. Synthwave / Cyberpunk */
+    body[data-theme="synthwave"] {
+      --bg-page: #0b0320;
+      --bg-image: linear-gradient(rgba(255, 0, 128, 0.15) 1px, transparent 1px), linear-gradient(90deg, rgba(0, 255, 255, 0.15) 1px, transparent 1px);
+      --bg-size: 40px 40px;
+      --bg-header: rgba(18, 6, 46, 0.9); --bg-card: rgba(24, 9, 58, 0.88);
+      --bg-pill: #240b5c; --text-main: #00f3ff; --text-muted: #e2b8ff;
+      --accent: #ff007f; --btn-bg: transparent; --btn-text: #00f3ff;
+      --btn-border: 2px solid #00f3ff; --btn-shadow: 0 0 12px rgba(0, 243, 255, 0.5);
+      --card-border: 1px solid #ff007f; --card-shadow: 0 0 18px rgba(255, 0, 127, 0.35);
+      --font-heading: 'Orbitron', sans-serif; --text-effect: 0 0 8px rgba(0, 243, 255, 0.6);
+    }
+
+    /* 19. Vaporwave */
+    body[data-theme="vaporwave"] {
+      --bg-page: #ff9cee;
+      --bg-image: linear-gradient(180deg, #ff71ce 0%, #b967ff 50%, #01cdfe 100%);
+      --bg-header: rgba(255, 255, 255, 0.75); --bg-card: rgba(255, 255, 255, 0.82);
+      --text-main: #2b1055; --text-muted: #4a1c7c; --accent: #ff00a0;
+      --btn-bg: linear-gradient(90deg, #01cdfe, #ff71ce); --btn-text: #1a0633;
+      --card-border: 2px solid #01cdfe; --card-shadow: 6px 6px 0 #05ffa1;
+      --font-heading: 'Playfair Display', serif;
+    }
+
+    /* 20. Pixel Art / 8-Bit */
+    body[data-theme="pixel"] {
+      --bg-page: #202028; --bg-header: #14141a; --bg-card: #2c2c38;
+      --bg-pill: #3c3c4c; --bg-pill-active: #5ac54f; --text-main: #ffffff;
+      --text-muted: #b8b8d0; --accent: #5ac54f; --btn-bg: #e03c28;
+      --btn-border: 3px solid #ffffff; --card-border: 4px solid #ffffff;
+      --card-radius: 0px; --btn-radius: 0px; --card-shadow: 6px 6px 0 #000000;
+      --font-body: 'Courier Prime', monospace; --font-heading: 'Press Start 2P', monospace;
+    }
+    body[data-theme="pixel"] .card h2 { font-size: 0.92rem; line-height: 1.5; }
+
+    /* 21. Bento UI */
+    body[data-theme="bento"] {
+      --bg-page: #f5f5f7; --bg-card: #ffffff; --card-radius: 28px;
+      --card-border: 1px solid rgba(0,0,0,0.04);
+      --card-shadow: 0 4px 24px rgba(0,0,0,0.04); --grid-gap: 16px;
+      --accent: #0071e3; --btn-bg: #0071e3; --btn-radius: 999px;
+    }
+    body[data-theme="bento"] .card:nth-child(4n+1) { grid-column: span 2; background: #1d1d1f; color: #f5f5f7; }
+    body[data-theme="bento"] .card:nth-child(4n+1) p { color: #a1a1a6; }
+
+    /* 22. Card-Based UI */
+    body[data-theme="cards"] {
+      --bg-page: #eef2f6; --bg-card: #ffffff; --card-radius: 16px;
+      --card-shadow: 0 10px 25px -5px rgba(0,0,0,0.08);
+      --card-border: 1px solid #e2e8f0; --accent: #0284c7; --btn-bg: #0284c7;
+    }
+
+    /* 23. Editorial / Magazine */
+    body[data-theme="editorial"] {
+      --bg-page: #faf9f6; --bg-header: #faf9f6; --bg-card: transparent;
+      --text-main: #141414; --text-muted: #444444; --accent: #991b1b;
+      --btn-bg: transparent; --btn-text: #141414; --btn-border: 1px solid #141414;
+      --btn-shadow: none; --card-shadow: none; --card-radius: 0px;
+      --card-border: none; --font-heading: 'Playfair Display', serif;
+    }
+    body[data-theme="editorial"] .card { border-top: 2px solid #141414; border-bottom: 1px solid #d4d4d4; padding-left: 0; padding-right: 0; }
+
+    /* 24. Split-Screen */
+    body[data-theme="split"] {
+      --grid-cols: repeat(2, 1fr); --grid-gap: 0px; --card-radius: 0px;
+      --card-shadow: none; --card-border: 1px solid #cbd5e1;
+    }
+    body[data-theme="split"] .card:nth-child(odd) { background: #0f172a; color: #f8fafc; }
+    body[data-theme="split"] .card:nth-child(odd) p { color: #cbd5e1; }
+    body[data-theme="split"] .card:nth-child(odd) .btn-apply { background: #38bdf8; color: #0f172a; }
+
+    /* 25. Dark Mode */
+    body[data-theme="dark"] {
+      --bg-page: #09090b; --bg-header: rgba(9, 9, 11, 0.85); --bg-card: #18181b;
+      --bg-card-hover: #27272a; --bg-pill: #27272a; --bg-pill-active: #fafafa;
+      --text-pill-active: #09090b; --text-main: #fafafa; --text-muted: #a1a1aa;
+      --accent: #60a5fa; --btn-bg: #27272a; --btn-text: #fafafa;
+      --btn-border: 1px solid #3f3f46; --card-border: 1px solid #27272a;
+    }
+
+    /* 26. Spatial UI */
+    body[data-theme="spatial"] {
+      --bg-page: #1c1917;
+      --bg-image: radial-gradient(circle at 30% 20%, #44403c 0%, #1c1917 70%);
+      --bg-header: rgba(120, 113, 108, 0.28); --bg-card: rgba(255, 255, 255, 0.14);
+      --text-main: #ffffff; --text-muted: rgba(255,255,255,0.8); --accent: #ffffff;
+      --btn-bg: rgba(255, 255, 255, 0.28); --btn-radius: 999px; --card-radius: 34px;
+      --card-backdrop: blur(28px); --card-border: 1px solid rgba(255, 255, 255, 0.35);
+      --card-shadow: 0 20px 40px rgba(0,0,0,0.4), inset 0 1px 1px rgba(255,255,255,0.5);
+    }
+
+    /* 27. HUD / FUI */
+    body[data-theme="hud"] {
+      --bg-page: #020b12;
+      --bg-image: radial-gradient(circle at center, #062133 0%, #020b12 100%);
+      --bg-header: rgba(2, 18, 28, 0.9); --bg-card: rgba(6, 36, 54, 0.55);
+      --bg-pill: rgba(0, 229, 255, 0.12); --text-main: #00e5ff; --text-muted: #7dd3fc;
+      --accent: #f59e0b; --btn-bg: rgba(0, 229, 255, 0.15); --btn-text: #00e5ff;
+      --btn-border: 1px solid #00e5ff; --card-border: 1px solid rgba(0, 229, 255, 0.45);
+      --card-radius: 4px; --btn-radius: 2px;
+      --font-body: 'JetBrains Mono', monospace; --font-heading: 'Orbitron', sans-serif;
+    }
+
+    /* 28. Bio-morfismo */
+    body[data-theme="biomorphism"] {
+      --bg-page: #ecfdf5; --bg-header: #d1fae5; --bg-card: #ffffff;
+      --text-main: #064e3b; --text-muted: #047857; --accent: #059669;
+      --btn-bg: #10b981; --card-radius: 42px 18px 46px 22px; --btn-radius: 24px 10px 24px 10px;
+      --card-border: 2px solid #a7f3d0; --card-shadow: 0 12px 28px rgba(16, 185, 129, 0.12);
+    }
+
+    /* 29. Monospace / Terminal UI */
+    body[data-theme="terminal"] {
+      --bg-page: #0a0a0a; --bg-header: #0a0a0a; --bg-card: #0f0f0f;
+      --bg-pill: #171717; --bg-pill-active: #22c55e; --text-pill-active: #000000;
+      --text-main: #22c55e; --text-muted: #4ade80; --accent: #22c55e;
+      --btn-bg: #0a0a0a; --btn-text: #22c55e; --btn-border: 1px solid #22c55e;
+      --card-border: 1px dashed #22c55e; --card-radius: 0px; --btn-radius: 0px;
+      --font-body: 'JetBrains Mono', monospace; --font-heading: 'JetBrains Mono', monospace;
+    }
+
+    /* 30. Wireframe / Blueprint */
+    body[data-theme="blueprint"] {
+      --bg-page: #0f4c81;
+      --bg-image: linear-gradient(rgba(255,255,255,0.14) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.14) 1px, transparent 1px);
+      --bg-size: 24px 24px;
+      --bg-header: #0c3d68; --bg-card: rgba(15, 76, 129, 0.75);
+      --bg-pill: rgba(255,255,255,0.12); --text-main: #ffffff; --text-muted: #bae6fd;
+      --accent: #38bdf8; --btn-bg: transparent; --btn-text: #ffffff;
+      --btn-border: 1px solid #ffffff; --card-border: 1px solid rgba(255, 255, 255, 0.75);
+      --card-radius: 0px; --btn-radius: 0px; --font-body: 'JetBrains Mono', monospace;
+    }
+
+    /* 31. Ultra-Minimalism / Invisible UI */
+    body[data-theme="ultraminimal"] {
+      --bg-page: #ffffff; --bg-header: #ffffff; --bg-card: #ffffff;
+      --card-border: none; --card-shadow: none; --btn-shadow: none;
+      --accent: #000000; --btn-bg: transparent; --btn-text: #000000;
+      --btn-border: none; --text-muted: #737373; --grid-gap: 36px;
+    }
+    body[data-theme="ultraminimal"] .btn-apply { text-align: left; padding-left: 0; text-decoration: underline; }
+
+    /* 32. Swiss Brutalism */
+    body[data-theme="swissbrutal"] {
+      --bg-page: #e5e5e5; --bg-header: #000000; --bg-card: #ffffff;
+      --text-main: #000000; --text-muted: #171717; --accent: #dc2626;
+      --btn-bg: #000000; --btn-text: #ffffff; --card-border: 2px solid #000000;
+      --card-radius: 0px; --btn-radius: 0px; --card-shadow: none;
+      --font-heading: 'Inter', sans-serif;
+    }
+    body[data-theme="swissbrutal"] header { color: #ffffff; }
+
+    /* 33. Acrylmorphism */
+    body[data-theme="acryl"] {
+      --bg-page: #cbd5e1;
+      --bg-image: radial-gradient(circle at 20% 30%, #93c5fd, transparent 50%), radial-gradient(circle at 80% 70%, #fca5a5, transparent 50%);
+      --bg-header: rgba(248, 250, 252, 0.72); --bg-card: rgba(255, 255, 255, 0.68);
+      --card-backdrop: blur(22px) saturate(140%);
+      --card-border: 1px solid rgba(255,255,255,0.65); --card-radius: 12px;
+      --accent: #2563eb; --btn-bg: #2563eb;
+    }
+
+    /* 34. Liquid Glass / Holo UI */
+    body[data-theme="liquidglass"] {
+      --bg-page: #0f172a;
+      --bg-image: linear-gradient(125deg, #1e1b4b, #312e81, #0f172a);
+      --bg-header: rgba(255,255,255,0.1);
+      --bg-card: linear-gradient(135deg, rgba(255,255,255,0.22) 0%, rgba(255,255,255,0.06) 100%);
+      --text-main: #ffffff; --text-muted: #cbd5e1; --accent: #38bdf8;
+      --btn-bg: linear-gradient(90deg, rgba(56,189,248,0.4), rgba(244,114,182,0.4));
+      --btn-border: 1px solid rgba(255,255,255,0.5);
+      --card-backdrop: blur(24px); --card-radius: 26px;
+      --card-border: 1px solid rgba(255,255,255,0.4);
+      --card-shadow: 0 12px 32px rgba(0,0,0,0.35), inset 0 1px 2px rgba(255,255,255,0.7);
+    }
+
+    /* 35. Paper / Tactile UI */
+    body[data-theme="paper"] {
+      --bg-page: #f4f1ea; --bg-header: #efebe0; --bg-card: #fffdf9;
+      --text-main: #292524; --text-muted: #57534e; --accent: #b45309;
+      --btn-bg: #292524; --card-border: 1px solid #e7e5e4; --card-radius: 6px;
+      --card-shadow: 0 1px 2px rgba(0,0,0,0.06), 0 6px 12px rgba(41,37,36,0.06);
+      --font-heading: 'Playfair Display', serif;
+    }
+
+    /* 36. Grainy / Noise Gradient UI */
+    body[data-theme="grainy"] {
+      --bg-page: #1f1635;
+      --bg-image: radial-gradient(at 0% 0%, #fb7185 0px, transparent 55%), radial-gradient(at 100% 0%, #f59e0b 0px, transparent 50%), radial-gradient(at 50% 100%, #6366f1 0px, transparent 60%);
+      --bg-header: rgba(24, 16, 44, 0.72); --bg-card: rgba(255, 255, 255, 0.14);
+      --text-main: #fffbeb; --text-muted: #fde68a; --accent: #fbbf24;
+      --btn-bg: #fffbeb; --btn-text: #1f1635; --card-backdrop: blur(12px);
+      --card-border: 1px solid rgba(255, 251, 235, 0.25);
+    }
+
+    /* 37. Isometric UI */
+    body[data-theme="isometric"] {
+      --bg-page: #e0f2fe; --bg-card: #ffffff; --accent: #0284c7;
+      --btn-bg: #0284c7; --card-border: 2px solid #0369a1; --card-radius: 10px;
+      --card-shadow: 8px 8px 0 #7dd3fc, 14px 14px 0 #0284c7;
+      --btn-shadow: 4px 4px 0 #075985;
+    }
+
+    /* 38. Acid Graphics */
+    body[data-theme="acid"] {
+      --bg-page: #000000; --bg-header: #000000; --bg-card: #111111;
+      --bg-pill: #1f1f1f; --bg-pill-active: #ccff00; --text-pill-active: #000000;
+      --text-main: #ccff00; --text-muted: #d4d4d8; --accent: #ff00ff;
+      --btn-bg: #ccff00; --btn-text: #000000; --card-border: 2px solid #ccff00;
+      --card-radius: 28px 0px 28px 0px; --font-heading: 'Syne', sans-serif;
+    }
+
+    /* 39. Kinetic Typography */
+    body[data-theme="kinetic"] {
+      --bg-page: #111111; --bg-header: #111111; --bg-card: #1a1a1a;
+      --text-main: #ffffff; --text-muted: #a3a3a3; --accent: #f97316;
+      --btn-bg: #f97316; --font-heading: 'Syne', sans-serif;
+    }
+    body[data-theme="kinetic"] .card:hover h2 { letter-spacing: 0.06em; transform: skewX(-6deg); transition: all 0.25s ease; }
+
+    /* 40. Collage / Scrapbook */
+    body[data-theme="collage"] {
+      --bg-page: #e7dcc8;
+      --bg-image: radial-gradient(#c7b89e 1px, transparent 1px);
+      --bg-size: 16px 16px;
+      --bg-header: #fdf8ef; --bg-card: #fffdf7; --text-main: #27272a;
+      --text-muted: #52525b; --accent: #dc2626; --btn-bg: #dc2626;
+      --card-border: 2px dashed #78716c; --card-radius: 3px;
+      --card-shadow: 4px 6px 12px rgba(0,0,0,0.15);
+      --font-heading: 'Courier Prime', monospace;
+    }
+    body[data-theme="collage"] .card:nth-child(even) { transform: rotate(0.7deg); }
+    body[data-theme="collage"] .card:nth-child(odd) { transform: rotate(-0.6deg); }
+
+    /* 41. Glitch UI */
+    body[data-theme="glitch"] {
+      --bg-page: #09090b; --bg-header: #09090b; --bg-card: #121216;
+      --text-main: #ffffff; --text-muted: #a1a1aa; --accent: #ff0055;
+      --btn-bg: #00f0ff; --btn-text: #000000;
+      --card-border: 1px solid #3f3f46;
+      --card-shadow: -3px 0 0 #ff0055, 3px 0 0 #00f0ff;
+      --text-effect: -2px 0 #ff0055, 2px 0 #00f0ff;
+      --scanlines: repeating-linear-gradient(0deg, rgba(255,255,255,0.03) 0px, rgba(255,255,255,0.03) 1px, transparent 1px, transparent 3px);
+    }
+
+    /* 42. Frutiger Aero */
+    body[data-theme="frutigeraero"] {
+      --bg-page: #87ceeb;
+      --bg-image: linear-gradient(180deg, #38bdf8 0%, #bae6fd 55%, #86efac 100%);
+      --bg-header: linear-gradient(180deg, rgba(255,255,255,0.92) 0%, rgba(224,242,254,0.85) 100%);
+      --bg-card: linear-gradient(180deg, rgba(255,255,255,0.94) 0%, rgba(240,249,255,0.82) 100%);
+      --text-main: #0c4a6e; --text-muted: #0369a1; --accent: #16a34a;
+      --btn-bg: linear-gradient(180deg, #86efac 0%, #22c55e 50%, #15803d 100%);
+      --btn-radius: 999px; --card-radius: 18px;
+      --card-border: 2px solid #ffffff;
+      --card-shadow: 0 8px 20px rgba(3, 105, 161, 0.2), inset 0 2px 3px #ffffff;
+    }
+
+    /* 43. Frutiger Metro */
+    body[data-theme="frutigermetro"] {
+      --bg-page: #ffffff;
+      --bg-image: radial-gradient(circle at 90% 10%, #f97316 0%, transparent 25%), radial-gradient(circle at 10% 90%, #06b6d4 0%, transparent 30%);
+      --bg-header: #111827; --bg-card: #ffffff; --accent: #f97316;
+      --btn-bg: linear-gradient(90deg, #f97316, #ec4899);
+      --card-border: 2px solid #111827; --card-radius: 14px;
+    }
+    body[data-theme="frutigermetro"] header { color: #ffffff; }
+
+    /* 44. Win95 / Retro OS */
+    body[data-theme="win95"] {
+      --bg-page: #008080; --bg-header: #c0c0c0; --bg-card: #c0c0c0;
+      --bg-pill: #c0c0c0; --bg-pill-active: #000080; --text-main: #000000;
+      --text-muted: #222222; --accent: #000080; --btn-bg: #c0c0c0; --btn-text: #000000;
+      --card-radius: 0px; --btn-radius: 0px;
+      --card-border: 2px solid;
+      --card-shadow: inset 2px 2px 0 #ffffff, inset -2px -2px 0 #808080, 2px 2px 0 #000000;
+      --btn-shadow: inset 2px 2px 0 #ffffff, inset -2px -2px 0 #808080, 1px 1px 0 #000000;
+      --font-body: 'Courier Prime', monospace;
+    }
+
+    /* 45. Bauhaus UI */
+    body[data-theme="bauhaus"] {
+      --bg-page: #f4f1ea; --bg-header: #f4f1ea; --bg-card: #ffffff;
+      --text-main: #111111; --text-muted: #333333; --accent: #d92b2b;
+      --btn-bg: #1d4ed8; --card-border: 3px solid #111111;
+      --card-radius: 0px; --btn-radius: 999px; --card-shadow: 8px 8px 0 #eab308;
+    }
+
+    /* 46. Art Deco UI */
+    body[data-theme="artdeco"] {
+      --bg-page: #0d1b1e; --bg-header: #0d1b1e; --bg-card: #13262a;
+      --text-main: #f3e5ab; --text-muted: #cbd5e1; --accent: #d4af37;
+      --btn-bg: transparent; --btn-text: #d4af37; --btn-border: 2px solid #d4af37;
+      --card-border: 2px solid #d4af37; --card-radius: 2px; --btn-radius: 0px;
+      --font-heading: 'Cinzel', serif;
+    }
+
+    /* 47. Memphis Design */
+    body[data-theme="memphis"] {
+      --bg-page: #fbcfe8;
+      --bg-image: radial-gradient(#000000 1.5px, transparent 1.5px);
+      --bg-size: 20px 20px;
+      --bg-header: #fef08a; --bg-card: #ffffff; --text-main: #000000;
+      --accent: #06b6d4; --btn-bg: #22d3ee; --btn-text: #000000;
+      --btn-border: 3px solid #000000; --card-border: 3px solid #000000;
+      --card-shadow: 7px 7px 0 #a855f7; --font-heading: 'Fredoka', sans-serif;
+    }
+
+    /* 48. Newspaper / Broadsheet */
+    body[data-theme="newspaper"] {
+      --bg-page: #f2efe9; --bg-header: #f2efe9; --bg-card: #f2efe9;
+      --text-main: #1c1917; --text-muted: #44403c; --accent: #1c1917;
+      --btn-bg: #1c1917; --btn-text: #f2efe9; --card-border: 1px solid #1c1917;
+      --card-radius: 0px; --btn-radius: 0px; --card-shadow: none;
+      --font-body: 'Playfair Display', serif; --font-heading: 'Playfair Display', serif;
+    }
+
+    /* 49. Scrollytelling */
+    body[data-theme="scrollytelling"] {
+      --bg-page: #090d16; --bg-card: #111827; --text-main: #f9fafb;
+      --text-muted: #9ca3af; --accent: #818cf8; --btn-bg: #4f46e5;
+      --grid-cols: minmax(300px, 760px); --grid-gap: 44px;
+      --card-radius: 24px; --card-border: 1px solid #1f2937;
+      --card-shadow: 0 25px 50px -12px rgba(0,0,0,0.6);
+    }
+
+    /* 50. Spatial Canvas */
+    body[data-theme="canvas"] {
+      --bg-page: #f1f5f9;
+      --bg-image: radial-gradient(#94a3b8 1.5px, transparent 1.5px);
+      --bg-size: 22px 22px;
+      --bg-card: #ffffff; --card-border: 2px solid #3b82f6;
+      --card-radius: 10px; --card-shadow: 0 10px 25px rgba(59,130,246,0.15);
+      --accent: #3b82f6; --btn-bg: #3b82f6;
+    }
+
+    /* 51. Nordic / Scandi UI */
+    body[data-theme="nordic"] {
+      --bg-page: #f7f6f2; --bg-header: #f7f6f2; --bg-card: #ffffff;
+      --text-main: #2e3440; --text-muted: #4c566a; --accent: #5e81ac;
+      --btn-bg: #5e81ac; --card-border: 1px solid #e5e9f0; --card-radius: 14px;
+      --card-shadow: 0 4px 12px rgba(46,52,64,0.04);
+    }
+
+    /* 52. E-Ink / Kindle UI */
+    body[data-theme="eink"] {
+      --bg-page: #e8e6df; --bg-header: #e8e6df; --bg-card: #e8e6df;
+      --bg-pill: #dcd9d0; --bg-pill-active: #1a1a1a; --text-main: #1a1a1a;
+      --text-muted: #333333; --accent: #1a1a1a; --btn-bg: #1a1a1a;
+      --btn-text: #e8e6df; --card-border: 2px solid #1a1a1a;
+      --card-radius: 2px; --btn-radius: 2px; --card-shadow: none; --btn-shadow: none;
+      --font-body: 'Playfair Display', serif;
+    }
+
+    /* 53. Technical Manual / Spec Sheet */
+    body[data-theme="specsheet"] {
+      --bg-page: #f4f4f5; --bg-header: #e4e4e7; --bg-card: #ffffff;
+      --text-main: #18181b; --text-muted: #3f3f46; --accent: #ea580c;
+      --btn-bg: #18181b; --card-border: 1px solid #71717a;
+      --card-radius: 0px; --btn-radius: 0px; --card-shadow: none;
+      --font-body: 'JetBrains Mono', monospace;
+    }
+
+    /* 54. Micro-Grid / Swiss Modular */
+    body[data-theme="microgrid"] {
+      --bg-page: #e5e7eb; --bg-card: #ffffff; --grid-gap: 4px;
+      --card-radius: 0px; --btn-radius: 0px; --card-border: 1px solid #9ca3af;
+      --card-shadow: none; --accent: #111827; --btn-bg: #111827;
+    }
+
+    /* 55. Frosted Noir */
+    body[data-theme="frostednoir"] {
+      --bg-page: #050505;
+      --bg-image: radial-gradient(circle at 80% 20%, #27272a 0%, #050505 60%);
+      --bg-header: rgba(15,15,15,0.8); --bg-card: rgba(30,30,32,0.55);
+      --text-main: #f4f4f5; --text-muted: #a1a1aa; --accent: #e4e4e7;
+      --btn-bg: rgba(255,255,255,0.12); --card-backdrop: blur(20px);
+      --card-border: 1px solid rgba(255,255,255,0.12);
+    }
+
+    /* 56. Origami / Folded Paper */
+    body[data-theme="origami"] {
+      --bg-page: #e2e8f0; --bg-card: linear-gradient(135deg, #ffffff 50%, #f1f5f9 50%);
+      --accent: #e11d48; --btn-bg: #e11d48; --card-radius: 2px;
+      --card-border: 1px solid #cbd5e1;
+      --card-shadow: 0 10px 15px -3px rgba(0,0,0,0.1), 4px 4px 0 #cbd5e1;
+    }
+
+    /* 57. Embossed / Letterpress */
+    body[data-theme="letterpress"] {
+      --bg-page: #d6d3d1; --bg-header: #d6d3d1; --bg-card: #e7e5e4;
+      --text-main: #44403c; --text-muted: #57534e; --accent: #78716c;
+      --btn-bg: #d6d3d1; --btn-text: #292524;
+      --card-border: 1px solid #a8a29e;
+      --card-shadow: inset 0 2px 4px rgba(0,0,0,0.18), 0 1px 0 #ffffff;
+      --text-effect: 0 1px 0 rgba(255,255,255,0.8);
+      --font-heading: 'Playfair Display', serif;
+    }
+
+    /* 58. Ceramic / Matte Stone */
+    body[data-theme="ceramic"] {
+      --bg-page: #e6e2dc; --bg-header: #e6e2dc; --bg-card: #f2efe9;
+      --text-main: #3b3734; --text-muted: #6e6862; --accent: #8c6d53;
+      --btn-bg: #8c6d53; --card-radius: 26px; --btn-radius: 16px;
+      --card-border: 1px solid #dcd6cd;
+      --card-shadow: 0 8px 20px rgba(59,55,52,0.08), inset 0 2px 4px #ffffff;
+    }
+
+    /* 59. Pop Art / Comic UI */
+    body[data-theme="popart"] {
+      --bg-page: #fde047;
+      --bg-image: radial-gradient(#ef4444 2px, transparent 2px);
+      --bg-size: 14px 14px;
+      --bg-header: #3b82f6; --bg-card: #ffffff; --text-main: #000000;
+      --accent: #ef4444; --btn-bg: #ef4444; --btn-text: #fde047;
+      --btn-border: 3px solid #000000; --card-border: 4px solid #000000;
+      --card-radius: 4px; --card-shadow: 8px 8px 0 #000000;
+      --font-heading: 'Comic Neue', cursive;
+    }
+    body[data-theme="popart"] header { color: #fde047; text-shadow: 2px 2px 0 #000; }
+
+    /* 60. Risograph Print */
+    body[data-theme="risograph"] {
+      --bg-page: #faf5eb; --bg-header: #faf5eb; --bg-card: #faf5eb;
+      --text-main: #1d3557; --text-muted: #2b4c7e; --accent: #ff4d6d;
+      --btn-bg: #ff4d6d; --card-border: 2px solid #1d3557;
+      --card-shadow: 5px 5px 0 rgba(255, 77, 109, 0.75);
+      --font-heading: 'Space Grotesk', sans-serif;
+    }
+
+    /* 61. Cyber-Brutalism */
+    body[data-theme="cyberbrutal"] {
+      --bg-page: #09090b; --bg-header: #facc15; --bg-card: #18181b;
+      --text-main: #facc15; --text-muted: #e4e4e7; --accent: #facc15;
+      --btn-bg: #facc15; --btn-text: #000000;
+      --card-border: 3px solid #facc15; --card-radius: 0px; --btn-radius: 0px;
+      --card-shadow: 6px 6px 0 #facc15; --font-heading: 'Orbitron', sans-serif;
+    }
+    body[data-theme="cyberbrutal"] header { color: #000000; }
+
+    /* 62. Surreal / Dreamcore UI */
+    body[data-theme="dreamcore"] {
+      --bg-page: #c4b5fd;
+      --bg-image: radial-gradient(circle at 20% 20%, #fbcfe8, transparent 50%), radial-gradient(circle at 80% 80%, #bae6fd, transparent 50%);
+      --bg-header: rgba(255,255,255,0.6); --bg-card: rgba(255,255,255,0.75);
+      --text-main: #4c1d95; --text-muted: #6d28d9; --accent: #db2777;
+      --btn-bg: linear-gradient(135deg, #a78bfa, #f472b6);
+      --card-radius: 50px 20px 50px 20px; --card-border: 1px solid #ffffff;
+      --font-heading: 'Playfair Display', serif;
+    }
+
+    /* 63. Teletext / Ceefax UI */
+    body[data-theme="teletext"] {
+      --bg-page: #000000; --bg-header: #0000ff; --bg-card: #000000;
+      --text-main: #ffff00; --text-muted: #00ffff; --accent: #00ff00;
+      --btn-bg: #ff0000; --btn-text: #ffffff;
+      --card-border: 2px solid #00ffff; --card-radius: 0px; --btn-radius: 0px;
+      --font-body: 'Courier Prime', monospace; --font-heading: 'Courier Prime', monospace;
+    }
+    body[data-theme="teletext"] header { color: #ffffff; }
+
+    /* 64. Mac OS Classic (Platinum) */
+    body[data-theme="macos9"] {
+      --bg-page: #666699; --bg-header: #dddddd; --bg-card: #eeeeee;
+      --text-main: #000000; --text-muted: #333333; --accent: #333399;
+      --btn-bg: #dddddd; --btn-text: #000000; --btn-border: 1px solid #000000;
+      --card-border: 1px solid #000000; --card-radius: 4px; --btn-radius: 6px;
+      --card-shadow: inset 1px 1px 0 #ffffff, inset -1px -1px 0 #999999, 2px 2px 0 #000000;
+      --font-body: 'Courier Prime', monospace;
+    }
+
+    /* 65. Game Boy DMG-01 */
+    body[data-theme="gameboy"] {
+      --bg-page: #9bbc0f; --bg-header: #8bac0f; --bg-card: #9bbc0f;
+      --bg-pill: #8bac0f; --bg-pill-active: #0f380f; --text-pill-active: #9bbc0f;
+      --text-main: #0f380f; --text-muted: #306230; --accent: #0f380f;
+      --btn-bg: #0f380f; --btn-text: #9bbc0f;
+      --card-border: 4px solid #0f380f; --card-radius: 0px; --btn-radius: 0px;
+      --card-shadow: 4px 4px 0 #306230;
+      --font-body: 'Courier Prime', monospace; --font-heading: 'Press Start 2P', monospace;
+    }
+    body[data-theme="gameboy"] .card h2 { font-size: 0.9rem; line-height: 1.5; }
+
+    /* 66. Mid-Century Modern */
+    body[data-theme="midcentury"] {
+      --bg-page: #f5efe6; --bg-header: #e8dcc8; --bg-card: #fffdf9;
+      --text-main: #2b2d2f; --text-muted: #5c5852; --accent: #d95d39;
+      --btn-bg: #2e6f73; --card-border: 2px solid #d4a373; --card-radius: 16px;
+      --card-shadow: 5px 5px 0 #e09f3e;
+    }
+
+    /* 67. Kawaii / Pastel Pop */
+    body[data-theme="kawaii"] {
+      --bg-page: #ffe4e6; --bg-header: #fff1f2; --bg-card: #ffffff;
+      --bg-pill: #fce7f3; --bg-pill-active: #f472b6; --text-main: #831843;
+      --text-muted: #9d174d; --accent: #ec4899; --btn-bg: #f472b6;
+      --card-border: 3px solid #fbcfe8; --card-radius: 28px; --btn-radius: 999px;
+      --card-shadow: 0 6px 0 #fbcfe8; --font-heading: 'Fredoka', sans-serif;
+    }
+
+    /* 68. Wabi-Sabi / Zen UI */
+    body[data-theme="wabisabi"] {
+      --bg-page: #ebe7e0; --bg-header: #ebe7e0; --bg-card: #f5f2ec;
+      --text-main: #3a3632; --text-muted: #6b655e; --accent: #6b705c;
+      --btn-bg: #6b705c; --card-border: 1px solid #d4cec3;
+      --card-radius: 18px 8px 22px 10px; --card-shadow: none;
+      --font-heading: 'Playfair Display', serif;
+    }
+
+    /* 69. Dashboard / Data-Dense UI */
+    body[data-theme="dashboard"] {
+      --bg-page: #0f172a; --bg-header: #1e293b; --bg-card: #1e293b;
+      --text-main: #f8fafc; --text-muted: #94a3b8; --accent: #38bdf8;
+      --btn-bg: #0284c7; --grid-cols: repeat(auto-fill, minmax(260px, 1fr));
+      --grid-gap: 12px; --card-radius: 8px; --card-border: 1px solid #334155;
+    }
+    body[data-theme="dashboard"] .card { padding: 14px; }
+
+    /* 70. Zine / Punk DIY */
+    body[data-theme="zine"] {
+      --bg-page: #d4d4d8;
+      --bg-image: radial-gradient(#52525b 1px, transparent 1px);
+      --bg-size: 10px 10px;
+      --bg-header: #18181b; --bg-card: #fafafa; --text-main: #09090b;
+      --text-muted: #27272a; --accent: #dc2626; --btn-bg: #09090b;
+      --btn-text: #fafafa; --card-border: 3px solid #09090b;
+      --card-radius: 0px; --card-shadow: 5px 5px 0 #dc2626;
+      --font-body: 'Courier Prime', monospace; --font-heading: 'Syne', sans-serif;
+    }
+    body[data-theme="zine"] header { color: #fafafa; }
+  </style>
+</head>
+<body data-theme="default">
+
+  <header>
+    <div class="header-inner">
+      <div class="top-bar">
+        <div class="brand">
+          <h1>Museo Vivo de Estilos UI / Frontend</h1>
+          <p>Explora 70 estéticas de diseño web y transforma toda esta interfaz en tiempo real.</p>
+        </div>
+        <div class="active-status">
+          <div class="badge-active">Estilo activo: <span id="currentStyleName">Estándar Moderno</span></div>
+          <button class="btn-reset" id="resetBtn">Restaurar estilo base</button>
+        </div>
+      </div>
+
+      <div class="controls-row">
+        <div class="filters" id="categoryFilters">
+          <button class="filter-btn active" data-cat="Todos">Todos (70)</button>
+          <button class="filter-btn" data-cat="Minimalistas y Técnicos">Minimalistas y Técnicos</button>
+          <button class="filter-btn" data-cat="Textura y Profundidad">Textura y Profundidad</button>
+          <button class="filter-btn" data-cat="Disruptivos y Artísticos">Disruptivos y Artísticos</button>
+          <button class="filter-btn" data-cat="Retro y Nostalgia">Retro y Nostalgia</button>
+          <button class="filter-btn" data-cat="Estructurales y Culturales">Estructurales y Culturales</button>
+        </div>
+        <input type="search" class="search-box" id="searchInput" placeholder="Buscar estilo (ej. Bento, Aero, Y2K)..." />
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="count-bar" id="countBar">Mostrando 70 estilos de diseño UI</div>
+    <section class="grid" id="stylesGrid"></section>
+  </main>
+
+  <script>
+    const STYLES = [
+      // 1-28 Originales
+      { id: "flat", name: "Flat Design", cat: "Minimalistas y Técnicos", desc: "Elimina por completo sombras, degradados y relieves 3D. Apuesta por colores sólidos, iconos simples y tipografía limpia." },
+      { id: "flat2", name: "Flat 2.0 (Semi-Flat)", cat: "Minimalistas y Técnicos", desc: "Evolución del Flat Design que reintroduce sombras suaves, capas y degradados sutiles para mejorar la usabilidad." },
+      { id: "material", name: "Material Design", cat: "Minimalistas y Técnicos", desc: "Lenguaje de Google inspirado en tinta y papel digitales, con elevación realista mediante sombras y bordes redondeados." },
+      { id: "fluent", name: "Fluent Design", cat: "Minimalistas y Técnicos", desc: "Sistema de Microsoft que combina luz, profundidad, movimiento y materiales translúcidos adaptables." },
+      { id: "swiss", name: "Swiss Style (Internacional)", cat: "Minimalistas y Técnicos", desc: "Inspirado en el diseño gráfico suizo de los años 50: cuadrículas estrictas, alto contraste y acentos en rojo vivo." },
+      { id: "clean", name: "Clean / Minimalist UI", cat: "Minimalistas y Técnicos", desc: "Prioriza el contenido eliminando adornos innecesarios mediante espacio negativo y jerarquía tipográfica." },
+      { id: "skeuomorphism", name: "Esqueuomorfismo", cat: "Textura y Profundidad", desc: "Imita objetos y materiales del mundo real con brillos, biseles, texturas y sombras profundas." },
+      { id: "neumorphism", name: "Neumorfismo (Soft UI)", cat: "Textura y Profundidad", desc: "Elementos que parecen extruidos del propio fondo usando dos sombras opuestas (una clara y otra oscura) del mismo tono." },
+      { id: "glassmorphism", name: "Glassmorfismo", cat: "Textura y Profundidad", desc: "Paneles translúcidos tipo cristal esmerilado con desenfoque de fondo (backdrop-filter: blur) y bordes luminosos finos." },
+      { id: "claymorphism", name: "Claymorfismo", cat: "Textura y Profundidad", desc: "Estética de arcilla o plástico inflado en 3D lograda con esquinas muy redondeadas y sombras internas y externas suaves." },
+      { id: "aurora", name: "Aurora UI", cat: "Textura y Profundidad", desc: "Fondos oscuros o neutros iluminados por manchas orgánicas y difuminadas de color vibrante como una aurora boreal." },
+      { id: "brutalism", name: "Brutalismo Web", cat: "Disruptivos y Artísticos", desc: "Rechaza las convenciones estéticas: colores primarios puros, bordes negros duros, cero sombras y aspecto crudo." },
+      { id: "neobrutalism", name: "Neobrutalismo", cat: "Disruptivos y Artísticos", desc: "Versión moderna y pulida del brutalismo con colores pastel o neón vibrantes, bordes negros gruesos y sombras sólidas." },
+      { id: "antidesign", name: "Anti-Design", cat: "Disruptivos y Artísticos", desc: "Rompe deliberadamente las reglas de armonía con rotaciones, colores chocantes, bordes discontinuos y caos visual." },
+      { id: "maximalism", name: "Maximalismo", cat: "Disruptivos y Artísticos", desc: "Opuesto al minimalismo: satura la interfaz con patrones, tipografías expresivas, colores intensos y múltiples capas." },
+      { id: "y2k", name: "Y2K Aesthetic", cat: "Retro y Nostalgia", desc: "Nostalgia de finales de los 90 y principios de los 2000 con degradados iridiscentes, tonos metálicos y formas futuristas." },
+      { id: "retro", name: "Retro / Vintage UI", cat: "Retro y Nostalgia", desc: "Evoca décadas pasadas con paletas cálidas apagadas (crema, terracota, verde musgo) y tipografía serif clásica." },
+      { id: "synthwave", name: "Synthwave / Cyberpunk", cat: "Retro y Nostalgia", desc: "Estética futurista ochentera con fondos nocturnos, rejillas láser, neones magenta y cian y resplandores." },
+      { id: "vaporwave", name: "Vaporwave", cat: "Retro y Nostalgia", desc: "Mezcla nostalgia digital de los 90 con degradados rosa y azul pastel, verde menta y estética surrealista." },
+      { id: "pixel", name: "Pixel Art / 8-Bit UI", cat: "Retro y Nostalgia", desc: "Interfaces construidas con estética de videojuegos clásicos de baja resolución, bordes escalonados y fuentes pixeladas." },
+      { id: "bento", name: "Bento UI (Bento Grid)", cat: "Estructurales y Culturales", desc: "Organiza el contenido en cajas rectangulares modulares de distintos tamaños perfectamente alineadas como una caja bento." },
+      { id: "cards", name: "Card-Based UI", cat: "Estructurales y Culturales", desc: "Agrupa cada unidad de información en tarjetas independientes con elevación suave, ideales para diseños responsivos." },
+      { id: "editorial", name: "Editorial / Magazine UI", cat: "Estructurales y Culturales", desc: "Imita la maquetación de revistas impresas con filetes finos, mucho aire, fondos papel y titulares serif." },
+      { id: "split", name: "Split-Screen UI", cat: "Estructurales y Culturales", desc: "Divide la pantalla en bloques contrastados lado a lado para presentar información paralela o dual." },
+      { id: "dark", name: "Dark Mode / Dark UI", cat: "Minimalistas y Técnicos", desc: "Superficies gris carbón diseñadas para reducir la fatiga visual con jerarquía por tonos y bordes sutiles." },
+      { id: "spatial", name: "Spatial UI (visionOS)", cat: "Textura y Profundidad", desc: "Interfaces flotantes translúcidas pensadas para computación espacial, con bordes especulares y profundidad." },
+      { id: "hud", name: "HUD / FUI (Sci-Fi)", cat: "Disruptivos y Artísticos", desc: "Interfaces de ciencia ficción inspiradas en cabinas de pilotaje, telemetría, retículas y tipografía técnica." },
+      { id: "biomorphism", name: "Bio-morfismo / Organic UI", cat: "Estructurales y Culturales", desc: "Sustituye las esquinas rígidas por curvas fluidas y asimétricas que imitan formas orgánicas de la naturaleza." },
+
+      // 29-50 Ampliación
+      { id: "terminal", name: "Monospace / Terminal UI", cat: "Minimalistas y Técnicos", desc: "Imita una consola de comandos con tipografía monoespaciada, bordes discontinuos y estética hacker monocromática." },
+      { id: "blueprint", name: "Wireframe / Blueprint UI", cat: "Minimalistas y Técnicos", desc: "Estética de plano técnico arquitectónico en azul cian con cuadrícula de ingeniería y líneas blancas." },
+      { id: "ultraminimal", name: "Ultra-Minimalism / Invisible", cat: "Minimalistas y Técnicos", desc: "Elimina cajas, bordes y sombras para dejar únicamente tipografía limpia y enlaces subrayados." },
+      { id: "swissbrutal", name: "Swiss Brutalism", cat: "Minimalistas y Técnicos", desc: "Fusión entre el rigor tipográfico del estilo suizo y la contundencia cruda de los bordes negros del brutalismo." },
+      { id: "acryl", name: "Acrylmorphism (Acrílico)", cat: "Textura y Profundidad", desc: "Variante del glassmorfismo popularizada por Windows 11 con desenfoque satinado y sensación de lámina acrílica." },
+      { id: "liquidglass", name: "Liquid Glass / Holo UI", cat: "Textura y Profundidad", desc: "Superficies cristalinas con reflejos iridiscentes, bordes especulares brillantes y sensación de vidrio líquido." },
+      { id: "paper", name: "Paper / Tactile UI", cat: "Textura y Profundidad", desc: "Simula hojas de papel físico cálido con sombras sutiles de plegado y tipografía editorial." },
+      { id: "grainy", name: "Grainy / Noise Gradient UI", cat: "Textura y Profundidad", desc: "Degradados atmosféricos cálidos combinados con transparencias suaves de aspecto analógico." },
+      { id: "isometric", name: "Isometric UI", cat: "Textura y Profundidad", desc: "Simula profundidad y volumen en bloques escalonados mediante sombras proyectadas en ángulo constante." },
+      { id: "acid", name: "Acid Graphics", cat: "Disruptivos y Artísticos", desc: "Estética rave underground con verde ácido fluorescente sobre negro puro, formas líquidas y alto impacto." },
+      { id: "kinetic", name: "Kinetic Typography UI", cat: "Disruptivos y Artísticos", desc: "El texto es el protagonista visual y reacciona dinámicamente al pasar el cursor deformándose o desplazándose." },
+      { id: "collage", name: "Collage / Scrapbook UI", cat: "Disruptivos y Artísticos", desc: "Apariencia de cuaderno de recortes físico con tarjetas ligeramente inclinadas, bordes cosidos y papel crema." },
+      { id: "glitch", name: "Glitch UI", cat: "Disruptivos y Artísticos", desc: "Incorpora intencionalmente errores digitales, aberración cromática rojo/cian y líneas de escaneo CRT." },
+      { id: "frutigeraero", name: "Frutiger Aero", cat: "Retro y Nostalgia", desc: "Estética optimista de 2004-2013 con botones brillantes tipo gel, cielos azules, tonos verde hierba y frescura." },
+      { id: "frutigermetro", name: "Frutiger Metro", cat: "Retro y Nostalgia", desc: "Variante plana y vibrante de finales de los 2000 con bloques limpios y acentos energéticos naranja y cian." },
+      { id: "win95", name: "Win95 / Retro OS UI", cat: "Retro y Nostalgia", desc: "Recrea fielmente las ventanas grises (#C0C0C0) con biseles 3D esculpidos y barras azul marino de los 90." },
+      { id: "bauhaus", name: "Bauhaus UI", cat: "Retro y Nostalgia", desc: "Inspirado en la escuela alemana de los años 20: formas geométricas puras y colores primarios rojo, azul y amarillo." },
+      { id: "artdeco", name: "Art Deco UI", cat: "Retro y Nostalgia", desc: "Elegancia geométrica de los años 1920 con filetes dorados simétricos sobre fondos verde petróleo oscuro." },
+      { id: "memphis", name: "Memphis Design", cat: "Retro y Nostalgia", desc: "Estética ochentera juguetona con tramas de puntos, colores pastel y neón, bordes gruesos y sombras violetas." },
+      { id: "newspaper", name: "Newspaper / Broadsheet", cat: "Retro y Nostalgia", desc: "Imita la prensa impresa clásica en papel tono periódico, tinta negra y tipografía serif tradicional." },
+      { id: "scrollytelling", name: "Scrollytelling", cat: "Estructurales y Culturales", desc: "Disposición narrativa en columna central amplia pensada para guiar la lectura paso a paso verticalmente." },
+      { id: "canvas", name: "Spatial Canvas / Infinite", cat: "Estructurales y Culturales", desc: "Simula un tablero infinito punteado estilo Figma o Miro donde cada tarjeta es un nodo seleccionable." },
+
+      // 51-70 Nuevos estilos
+      { id: "nordic", name: "Nordic / Scandi UI", cat: "Minimalistas y Técnicos", desc: "Minimalismo cálido escandinavo con tonos piedra claros, azul pizarra suave y amplitud visual serena." },
+      { id: "eink", name: "E-Ink / Kindle UI", cat: "Minimalistas y Técnicos", desc: "Imita pantallas de tinta electrónica sin retroiluminación: contraste alto mate, cero sombras y lectura pausada." },
+      { id: "specsheet", name: "Technical Manual / Spec Sheet", cat: "Minimalistas y Técnicos", desc: "Estética de ficha técnica industrial con bordes rectos precisos, tipografía monoespaciada y acentos naranja." },
+      { id: "microgrid", name: "Micro-Grid / Swiss Modular", cat: "Minimalistas y Técnicos", desc: "Retícula ultracompacta con separación mínima entre módulos para maximizar la densidad estructural." },
+      { id: "frostednoir", name: "Frosted Noir", cat: "Textura y Profundidad", desc: "Glassmorfismo oscuro de lujo con cristales ahumados sobre fondo negro profundo y reflejos sutiles." },
+      { id: "origami", name: "Origami / Folded Paper", cat: "Textura y Profundidad", desc: "Superficies angulares con pliegues diagonales sutiles y sombras nítidas que evocan papiroflexia." },
+      { id: "letterpress", name: "Embossed / Letterpress", cat: "Textura y Profundidad", desc: "Simula impresión tipográfica en relieve hundido sobre cartulina gruesa de algodón." },
+      { id: "ceramic", name: "Ceramic / Matte Stone", cat: "Textura y Profundidad", desc: "Superficies táctiles de acabado mate porcelánico con bordes suavemente biselados y tonos tierra." },
+      { id: "popart", name: "Pop Art / Comic UI", cat: "Disruptivos y Artísticos", desc: "Inspirado en el cómic clásico y Roy Lichtenstein: tramas Ben-Day, colores primarios y viñetas con tinta negra." },
+      { id: "risograph", name: "Risograph Print", cat: "Disruptivos y Artísticos", desc: "Imita la impresión risográfica artesanal con tintas planas desfasadas en azul marino y rosa fluorescente." },
+      { id: "cyberbrutal", name: "Cyber-Brutalism", cat: "Disruptivos y Artísticos", desc: "Cruce agresivo entre estética distópica oscura y brutalismo industrial en amarillo alerta y negro." },
+      { id: "dreamcore", name: "Surreal / Dreamcore UI", cat: "Disruptivos y Artísticos", desc: "Atmósfera onírica etérea con degradados lavanda y rosa pastel, formas orgánicas y tipografía poética." },
+      { id: "teletext", name: "Teletext / Ceefax UI", cat: "Retro y Nostalgia", desc: "Homenaje al teletexto televisivo de los años 80 con colores RGB puros de 8 bits sobre fondo negro." },
+      { id: "macos9", name: "Mac OS Classic (Platinum)", cat: "Retro y Nostalgia", desc: "Recrea la interfaz Platinum de Mac OS 8/9 con ventanas grises nítidas, bordes finos negros y botones redondeados." },
+      { id: "gameboy", name: "Game Boy DMG-01", cat: "Retro y Nostalgia", desc: "Paleta monocromática exacta de 4 tonos verde oliva de la pantalla LCD original de Nintendo Game Boy." },
+      { id: "midcentury", name: "Mid-Century Modern", cat: "Retro y Nostalgia", desc: "Inspirado en el diseño industrial y gráfico de los años 50-60 con tonos teja, mostaza, crema y verde petróleo." },
+      { id: "kawaii", name: "Kawaii / Pastel Pop", cat: "Estructurales y Culturales", desc: "Estética pop japonesa dulce y amigable con tonos rosa pastel, bordes redondeados y tipografía juguetona." },
+      { id: "wabisabi", name: "Wabi-Sabi / Zen UI", cat: "Estructurales y Culturales", desc: "Filosofía estética japonesa basada en la imperfección natural, tonos arcilla y formas asimétricas tranquilas." },
+      { id: "dashboard", name: "Dashboard / Data-Dense UI", cat: "Estructurales y Culturales", desc: "Optimizado para paneles analíticos con tarjetas compactas, alto aprovechamiento del espacio y modo oscuro." },
+      { id: "zine", name: "Zine / Punk DIY", cat: "Estructurales y Culturales", desc: "Estética de fanzine fotocopiado independiente con alto contraste en blanco y negro y acentos rojo rebelde." }
+    ];
+
+    const gridEl = document.getElementById("stylesGrid");
+    const currentStyleNameEl = document.getElementById("currentStyleName");
+    const resetBtn = document.getElementById("resetBtn");
+    const filterBtns = document.querySelectorAll(".filter-btn");
+    const searchInput = document.getElementById("searchInput");
+    const countBar = document.getElementById("countBar");
+
+    let activeTheme = "default";
+    let activeCategory = "Todos";
+    let searchQuery = "";
+
+    function applyTheme(themeId, themeName) {
+      activeTheme = themeId;
+      document.body.setAttribute("data-theme", themeId);
+      currentStyleNameEl.textContent = themeName;
+      renderCards();
+    }
+
+    function renderCards() {
+      const q = searchQuery.trim().toLowerCase();
+      const filtered = STYLES.filter(style => {
+        const matchCat = activeCategory === "Todos" || style.cat === activeCategory;
+        const matchSearch = !q ||
+          style.name.toLowerCase().includes(q) ||
+          style.desc.toLowerCase().includes(q) ||
+          style.cat.toLowerCase().includes(q);
+        return matchCat && matchSearch;
+      });
+
+      countBar.textContent = `Mostrando ${filtered.length} de ${STYLES.length} estilos UI / Frontend`;
+      gridEl.innerHTML = "";
+
+      filtered.forEach((style, idx) => {
+        const originalIndex = STYLES.findIndex(s => s.id === style.id) + 1;
+        const isCurrent = activeTheme === style.id;
+
+        const card = document.createElement("article");
+        card.className = `card${isCurrent ? " is-current" : ""}`;
+        card.innerHTML = `
+          <div>
+            <div class="card-meta">
+              <span class="cat-tag">${style.cat}</span>
+              <span class="num-tag">#${String(originalIndex).padStart(2, "0")}</span>
+            </div>
+            <h2>${style.name}</h2>
+            <p>${style.desc}</p>
+          </div>
+          <button class="btn-apply" data-id="${style.id}" data-name="${style.name}">
+            ${isCurrent ? "✓ Estilo activo actualmente" : `Probar ${style.name}`}
+          </button>
+        `;
+
+        card.querySelector(".btn-apply").addEventListener("click", () => {
+          applyTheme(style.id, style.name);
+        });
+
+        gridEl.appendChild(card);
+      });
+    }
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        filterBtns.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeCategory = btn.getAttribute("data-cat");
+        renderCards();
+      });
+    });
+
+    searchInput.addEventListener("input", (e) => {
+      searchQuery = e.target.value;
+      renderCards();
+    });
+
+    resetBtn.addEventListener("click", () => {
+      applyTheme("default", "Estándar Moderno");
+    });
+
+    renderCards();
+  </script>
+</body>
+</html>
