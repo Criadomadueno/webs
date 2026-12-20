@@ -7,11 +7,21 @@
     <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
       <feGaussianBlur stdDeviation="1.6"/>
     </filter>
+    <!-- Silueta de la caja: recorta scanlines y halo a su forma,
+         para que el fondo exterior quede transparente -->
+    <clipPath id="caja">
+      <polygon points="7,25 16,13 58,13 58,45 49,57 7,57"/>
+    </clipPath>
   </defs>
-  <rect width="64" height="64" fill="#000"/>
-  <!-- Halo neón de consola -->
+  <!-- Contorno oscuro pegado a la caja: el verde neón se lee
+       también sobre pestañas claras, sin fondo cuadrado -->
   <polygon points="7,25 16,13 58,13 58,45 49,57 7,57" fill="none"
-           stroke="#33ff66" stroke-width="6" opacity=".45" filter="url(#glow)"/>
+           stroke="#021207" stroke-width="9" stroke-linejoin="round"/>
+  <!-- Halo neón de consola, recortado a la caja -->
+  <g clip-path="url(#caja)">
+    <polygon points="7,25 16,13 58,13 58,45 49,57 7,57" fill="none"
+             stroke="#33ff66" stroke-width="6" opacity=".45" filter="url(#glow)"/>
+  </g>
   <!-- Caja abierta: lateral, tapa y frente -->
   <polygon points="49,25 58,13 58,45 49,57" fill="#021a0a"
            stroke="#33ff66" stroke-width="4.5" stroke-linejoin="round"/>
@@ -26,6 +36,6 @@
             stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
   <line x1="32" y1="49" x2="44" y2="49" stroke="#8cffaa"
         stroke-width="4.5" stroke-linecap="round"/>
-  <!-- Scanlines CRT -->
-  <rect width="64" height="64" fill="url(#scan)"/>
+  <!-- Scanlines CRT, solo dentro de la caja -->
+  <rect width="64" height="64" fill="url(#scan)" clip-path="url(#caja)"/>
 </svg>
