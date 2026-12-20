@@ -1,0 +1,1602 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Anatomía del Frontend — Capas, UI, UX y Layout</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Cormorant Garamond (Editorial Serif), Plus Jakarta Sans (Humanist Sans), JetBrains Mono (Tech Mono) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            zen: {
+              paper: '#F7F5F0',
+              stone: '#EFECE6',
+              card: '#FDFCFA',
+              border: '#E2DDD5',
+              ink: '#2A2927',
+              muted: '#6E6B64',
+              moss: '#5E6F64',
+              clay: '#B86B4B',
+              sand: '#D8D1C5'
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Variables base del sistema Wabi-Sabi / Zen UI (Tema por defecto) */
+    :root, [data-theme="zen"] {
+      --bg-canvas: #F7F5F0;
+      --bg-rail: #F2EFE9;
+      --bg-surface: #FDFCFA;
+      --bg-inset: #EFECE6;
+      --border-subtle: #E2DDD5;
+      --text-primary: #2A2927;
+      --text-secondary: #6E6B64;
+      --accent-moss: #5E6F64;
+      --accent-clay: #B86B4B;
+      --ease-zen: cubic-bezier(0.22, 1, 0.36, 1);
+
+      /* Tokens estructurales del tema */
+      --theme-radius-card: 16px;
+      --theme-radius-btn: 12px;
+      --theme-shadow-card: 0 2px 12px rgba(42, 41, 39, 0.03);
+      --theme-shadow-elevated: 0 10px 28px rgba(42, 41, 39, 0.08);
+      --theme-shadow-btn: none;
+      --theme-shadow-btn-active: inset 0 1px 3px rgba(42, 41, 39, 0.08);
+      --theme-shadow-inset: none;
+      --theme-text-shadow: none;
+      --theme-rail-bg: rgba(242, 239, 233, 0.95);
+      --theme-canvas-pattern: none;
+    }
+
+    /* =====================================================================
+       TEMA GLOBAL 2: ESQUEUMORFISMO (SKEUOMORPHISM)
+       Texturas táctiles, biseles 3D, aluminio cepillado, cuero y sombras físicas
+       ===================================================================== */
+    [data-theme="skeuo"] {
+      --bg-canvas: #D5D2CA;
+      --bg-rail: #3A3632;
+      --bg-surface: #F3F0E8;
+      --bg-inset: #E2DFD7;
+      --border-subtle: #B5B0A4;
+      --text-primary: #23211E;
+      --text-secondary: #59554E;
+      --accent-moss: #3B6E52;
+      --accent-clay: #C84B28;
+      --ease-zen: cubic-bezier(0.25, 0.8, 0.25, 1);
+
+      --theme-radius-card: 12px;
+      --theme-radius-btn: 9px;
+      --theme-shadow-card:
+        0 4px 8px rgba(0, 0, 0, 0.14),
+        0 1px 2px rgba(0, 0, 0, 0.18),
+        inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      --theme-shadow-elevated:
+        0 16px 32px rgba(0, 0, 0, 0.28),
+        0 4px 8px rgba(0, 0, 0, 0.18),
+        inset 0 1px 0 rgba(255, 255, 255, 0.95);
+      --theme-shadow-btn:
+        0 2px 4px rgba(0, 0, 0, 0.18),
+        inset 0 1px 0 rgba(255, 255, 255, 0.85);
+      --theme-shadow-btn-active:
+        inset 0 2px 5px rgba(0, 0, 0, 0.32),
+        0 1px 0 rgba(255, 255, 255, 0.6);
+      --theme-shadow-inset:
+        inset 0 2px 5px rgba(0, 0, 0, 0.14),
+        0 1px 0 rgba(255, 255, 255, 0.75);
+      --theme-text-shadow: 0 1px 0 rgba(255, 255, 255, 0.85);
+      --theme-rail-bg: linear-gradient(180deg, #433E39 0%, #2C2926 100%);
+      --theme-canvas-pattern:
+        radial-gradient(rgba(0, 0, 0, 0.04) 1px, transparent 0),
+        linear-gradient(180deg, #DCD9D0 0%, #CCC8BE 100%);
+    }
+
+    body {
+      background-color: var(--bg-canvas);
+      background-image: var(--theme-canvas-pattern);
+      background-size: 16px 16px, 100% 100%;
+      color: var(--text-primary);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+      transition: background-color 0.4s var(--ease-zen), color 0.35s var(--ease-zen);
+    }
+
+    /* Adaptación semántica de clases Tailwind al motor de variables */
+    .bg-zen-card {
+      background-color: var(--bg-surface) !important;
+      box-shadow: var(--theme-shadow-card);
+      border-radius: var(--theme-radius-card);
+    }
+
+    .bg-zen-paper, .bg-\[\#F2EFE9\] {
+      background-color: var(--bg-inset) !important;
+      box-shadow: var(--theme-shadow-inset);
+    }
+
+    .border-zen-border {
+      border-color: var(--border-subtle) !important;
+    }
+
+    .text-zen-ink {
+      color: var(--text-primary) !important;
+      text-shadow: var(--theme-text-shadow);
+    }
+
+    .text-zen-muted {
+      color: var(--text-secondary) !important;
+    }
+
+    .text-zen-clay {
+      color: var(--accent-clay) !important;
+    }
+
+    .text-zen-moss {
+      color: var(--accent-moss) !important;
+    }
+
+    .bg-zen-clay {
+      background-color: var(--accent-clay) !important;
+    }
+
+    .bg-zen-moss {
+      background-color: var(--accent-moss) !important;
+    }
+
+    /* Rail Navigation adaptado a ambos temas */
+    #main-rail {
+      background: var(--theme-rail-bg);
+      border-color: var(--border-subtle);
+      transition: all 0.4s var(--ease-zen);
+    }
+
+    [data-theme="skeuo"] #main-rail {
+      border-color: #1F1D1B;
+      box-shadow: 4px 0 18px rgba(0, 0, 0, 0.25), inset -1px 0 0 rgba(255, 255, 255, 0.08);
+    }
+
+    /* Transiciones suaves Zen (300ms-400ms cubic-bezier) */
+    .zen-transition {
+      transition: all 0.36s var(--ease-zen);
+    }
+
+    /* Rail Navigation estados hover y active */
+    .rail-item {
+      position: relative;
+      border-radius: var(--theme-radius-btn);
+      transition: background-color 0.32s var(--ease-zen), color 0.32s var(--ease-zen), transform 0.25s var(--ease-zen), box-shadow 0.25s var(--ease-zen);
+    }
+
+    .rail-item:hover {
+      background-color: rgba(94, 111, 100, 0.08);
+    }
+
+    .rail-item:active {
+      transform: scale(0.97);
+    }
+
+    .rail-item.active {
+      background-color: var(--bg-surface);
+      color: var(--accent-clay);
+      box-shadow: 0 2px 10px rgba(42, 41, 39, 0.04);
+    }
+
+    /* Estados táctiles del Rail en Esqueumorfismo (Cuero oscuro + botones metálicos/LED) */
+    [data-theme="skeuo"] .rail-item {
+      color: #C7C1B8;
+      border: 1px solid transparent;
+    }
+
+    [data-theme="skeuo"] .rail-item:hover {
+      background: rgba(255, 255, 255, 0.07);
+      color: #FFFFFF;
+    }
+
+    [data-theme="skeuo"] .rail-item.active {
+      background: linear-gradient(180deg, #F6F3EC 0%, #DFDBD0 100%);
+      color: #23211E;
+      border: 1px solid #1E1C1A;
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.9);
+      box-shadow:
+        0 3px 8px rgba(0, 0, 0, 0.4),
+        inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    }
+
+    [data-theme="skeuo"] .rail-item:active {
+      transform: translateY(1px) scale(0.98);
+      box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.45);
+    }
+
+    /* Indicador vertical minimalista / LED físico para desktop */
+    @media (min-width: 768px) {
+      .rail-item.active::before {
+        content: '';
+        position: absolute;
+        left: 0;
+        top: 22%;
+        height: 56%;
+        width: 3px;
+        background-color: var(--accent-clay);
+        border-radius: 0 4px 4px 0;
+        transition: all 0.35s var(--ease-zen);
+      }
+
+      [data-theme="skeuo"] .rail-item.active::before {
+        left: 5px;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: radial-gradient(circle at 35% 35%, #FF8A65, #C84B28);
+        box-shadow: 0 0 6px rgba(200, 75, 40, 0.85), inset 0 1px 1px rgba(255, 255, 255, 0.7);
+      }
+    }
+
+    /* Indicador horizontal minimalista para móvil */
+    @media (max-width: 767px) {
+      .rail-item.active::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 25%;
+        width: 50%;
+        height: 3px;
+        background-color: var(--accent-clay);
+        border-radius: 4px 4px 0 0;
+      }
+    }
+
+    /* Botones táctiles en modo Esqueumorfismo */
+    [data-theme="skeuo"] button.cursor-pointer:not(.rail-item):not(#theme-switcher-btn) {
+      box-shadow: var(--theme-shadow-btn);
+    }
+
+    [data-theme="skeuo"] button.cursor-pointer:not(.rail-item):not(#theme-switcher-btn):active {
+      box-shadow: var(--theme-shadow-btn-active);
+      transform: translateY(1px);
+    }
+
+    [data-theme="skeuo"] .bg-zen-ink {
+      background: linear-gradient(180deg, #47433E 0%, #262421 100%) !important;
+      color: #F7F5F0 !important;
+      border: 1px solid #181715;
+      text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.6);
+      box-shadow: 0 3px 6px rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.2) !important;
+    }
+
+    /* Botón Selector de Frontend en la cabecera del Rail */
+    #theme-switcher-btn {
+      border-radius: var(--theme-radius-btn);
+      transition: all 0.3s var(--ease-zen);
+    }
+
+    [data-theme="zen"] #theme-switcher-btn {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      box-shadow: 0 2px 8px rgba(42, 41, 39, 0.04);
+    }
+
+    [data-theme="zen"] #theme-switcher-btn:hover {
+      border-color: var(--accent-clay);
+      transform: translateY(-1px);
+    }
+
+    [data-theme="skeuo"] #theme-switcher-btn {
+      background: linear-gradient(180deg, #5A544E 0%, #383430 100%);
+      border: 1px solid #1E1C1A;
+      color: #F5F2EB;
+      text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.7);
+      box-shadow:
+        0 3px 8px rgba(0, 0, 0, 0.45),
+        inset 0 1px 0 rgba(255, 255, 255, 0.22);
+    }
+
+    [data-theme="skeuo"] #theme-switcher-btn:hover {
+      background: linear-gradient(180deg, #665F58 0%, #423D38 100%);
+    }
+
+    [data-theme="skeuo"] #theme-switcher-btn:active {
+      transform: translateY(1px);
+      box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.6);
+    }
+
+    /* Menú emergente del selector de Frontends */
+    #theme-dropdown {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--theme-radius-card);
+      box-shadow: var(--theme-shadow-elevated);
+      transform-origin: top left;
+      transition: opacity 0.25s var(--ease-zen), transform 0.25s var(--ease-zen);
+    }
+
+    #theme-dropdown.closed {
+      opacity: 0;
+      transform: scale(0.95) translateY(-4px);
+      pointer-events: none;
+    }
+
+    #theme-dropdown.open {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+      pointer-events: auto;
+    }
+
+    /* Animación de entrada de vista sin scroll excesivo */
+    .view-panel {
+      animation: fadeSlideUp 0.42s var(--ease-zen) forwards;
+    }
+
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Estratos interactivos (Diagrama de capas) */
+    .strata-card {
+      transition: transform 0.38s var(--ease-zen), border-color 0.35s var(--ease-zen), background-color 0.35s var(--ease-zen), box-shadow 0.35s var(--ease-zen);
+    }
+
+    .strata-card:hover {
+      transform: translateX(4px);
+      border-color: #C7BFB2;
+    }
+
+    .strata-card.selected {
+      border-color: var(--accent-clay) !important;
+      background-color: var(--bg-surface) !important;
+      transform: translateX(8px);
+      box-shadow: var(--theme-shadow-elevated);
+    }
+
+    /* Acordeón Zen ("que el efecto se vaya al cerrar") */
+    .accordion-content {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.38s var(--ease-zen), opacity 0.32s var(--ease-zen);
+      opacity: 0;
+    }
+
+    .accordion-item.open .accordion-content {
+      grid-template-rows: 1fr;
+      opacity: 1;
+    }
+
+    .accordion-inner {
+      overflow: hidden;
+    }
+
+    .accordion-item.open .accordion-icon {
+      transform: rotate(45deg);
+      color: var(--accent-clay);
+    }
+
+    /* ==========================================================
+       ESTILOS DEL LABORATORIO EN VIVO (SKINS / UI VS LAYOUTS)
+       ========================================================== */
+    /* Skin 1: Wabi-Sabi Paper */
+    .sim-skin-zen {
+      --sim-bg: #F7F5F0;
+      --sim-surface: #FDFCFA;
+      --sim-border: #E2DDD5;
+      --sim-text: #2A2927;
+      --sim-muted: #6E6B64;
+      --sim-accent: #5E6F64;
+      --sim-accent-soft: rgba(94, 111, 100, 0.12);
+      --sim-font: 'Plus Jakarta Sans', sans-serif;
+      --sim-radius: 14px;
+      --sim-shadow: 0 4px 16px rgba(42, 41, 39, 0.04);
+    }
+
+    /* Skin 2: Consola CRT */
+    .sim-skin-crt {
+      --sim-bg: #0A0F0A;
+      --sim-surface: #0F170F;
+      --sim-border: #1F4D1F;
+      --sim-text: #33FF00;
+      --sim-muted: #22AA00;
+      --sim-accent: #33FF00;
+      --sim-accent-soft: rgba(51, 255, 0, 0.14);
+      --sim-font: 'JetBrains Mono', monospace;
+      --sim-radius: 2px;
+      --sim-shadow: 0 0 18px rgba(51, 255, 0, 0.12);
+    }
+
+    .sim-skin-crt::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%);
+      background-size: 100% 4px;
+      pointer-events: none;
+      border-radius: inherit;
+    }
+
+    /* Skin 3: Isometric / Editorial */
+    .sim-skin-iso {
+      --sim-bg: #EAE8E1;
+      --sim-surface: #FFFFFF;
+      --sim-border: #1E1E1E;
+      --sim-text: #141414;
+      --sim-muted: #525252;
+      --sim-accent: #D95338;
+      --sim-accent-soft: rgba(217, 83, 56, 0.12);
+      --sim-font: 'Cormorant Garamond', Georgia, serif;
+      --sim-radius: 0px;
+      --sim-shadow: 4px 4px 0px #1E1E1E;
+    }
+
+    /* Skin 4: Esqueumorfismo (Skeuomorphism) en el Laboratorio */
+    .sim-skin-skeuo {
+      --sim-bg: #CFCBC2;
+      --sim-surface: #F4F1EA;
+      --sim-border: #9E998E;
+      --sim-text: #22201D;
+      --sim-muted: #59554D;
+      --sim-accent: #C84B28;
+      --sim-accent-soft: rgba(200, 75, 40, 0.14);
+      --sim-font: 'Plus Jakarta Sans', sans-serif;
+      --sim-radius: 10px;
+      --sim-shadow: 0 4px 10px rgba(0, 0, 0, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    }
+
+    .sim-canvas {
+      background-color: var(--sim-bg);
+      color: var(--sim-text);
+      font-family: var(--sim-font);
+      border-color: var(--sim-border);
+      transition: all 0.4s var(--ease-zen);
+    }
+
+    .sim-card {
+      background-color: var(--sim-surface);
+      border: 1px solid var(--sim-border);
+      border-radius: var(--sim-radius);
+      box-shadow: var(--sim-shadow);
+      transition: all 0.38s var(--ease-zen);
+    }
+
+    .sim-badge {
+      background-color: var(--sim-accent-soft);
+      color: var(--sim-accent);
+      border-radius: var(--sim-radius);
+    }
+
+    /* Barra de desplazamiento sutil */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #B8B0A2;
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #968E80;
+    }
+  </style>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+</head>
+<body data-theme="zen" class="min-h-screen flex flex-col md:flex-row selection:bg-zen-moss/20 selection:text-zen-ink">
+
+  <!-- =====================================================================
+       RAIL NAVIGATION (Patrón estructural principal de la aplicación)
+       Barra lateral estrecha en escritorio / Barra inferior compacta en móvil
+       ===================================================================== -->
+  <nav id="main-rail" aria-label="Navegación principal por capas" 
+       class="fixed bottom-0 left-0 right-0 z-40 md:static md:w-24 lg:w-28 md:min-h-screen backdrop-blur-md border-t md:border-t-0 md:border-r flex md:flex-col justify-between items-center px-2 py-1.5 md:py-6 md:px-2 shrink-0">
+    
+    <!-- SELECTOR INTERACTIVO DE FRONTENDS (Reemplaza el antiguo sello estático ZEN-UI) -->
+    <div class="relative flex items-center justify-center shrink-0 mr-1 md:mr-0">
+      <button id="theme-switcher-btn"
+              onclick="toggleThemeMenu(event)"
+              aria-haspopup="true"
+              aria-expanded="false"
+              aria-label="Seleccionar estilo visual de Frontend"
+              title="Cambiar capa visual (Skin / UI) de toda la web"
+              class="flex flex-col items-center justify-center gap-1 px-2.5 py-2 md:w-20 lg:w-22 cursor-pointer">
+        <!-- Icono dinámico del tema activo -->
+        <div id="active-theme-icon" class="w-7 h-7 rounded-full border border-current/20 flex items-center justify-center">
+          <span class="w-2.5 h-2.5 rounded-full bg-zen-clay"></span>
+        </div>
+        <!-- Etiqueta + Flecha indicadora -->
+        <div class="flex items-center gap-0.5">
+          <span id="active-theme-short" class="font-mono text-[10px] font-medium tracking-wider uppercase">Zen·UI</span>
+          <svg id="theme-chevron" class="w-3 h-3 opacity-75 transition-transform duration-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </div>
+      </button>
+
+      <!-- Menú Desplegable de Frontends / Skins -->
+      <div id="theme-dropdown"
+           role="menu"
+           class="closed fixed md:absolute bottom-16 left-3 md:bottom-auto md:top-0 md:left-full md:ml-3 w-72 p-2.5 z-50">
+        <div class="px-2.5 py-1.5 border-b border-zen-border mb-1.5 flex items-center justify-between">
+          <span class="font-mono text-[10px] uppercase tracking-widest text-zen-muted">Capa UI · Elegir Frontend</span>
+          <span class="font-mono text-[10px] text-zen-clay">Skin</span>
+        </div>
+
+        <div class="space-y-1.5">
+          <!-- Opción 1: Wabi-Sabi / Zen UI -->
+          <button onclick="applyGlobalTheme('zen')" id="theme-opt-zen" role="menuitem"
+                  class="w-full text-left p-2.5 rounded-xl border border-zen-clay bg-zen-paper/70 hover:bg-zen-paper zen-transition flex items-start gap-3 cursor-pointer">
+            <span class="w-8 h-8 rounded-lg bg-[#F7F5F0] border border-[#D8D1C5] flex items-center justify-center shrink-0 mt-0.5">
+              <span class="w-2.5 h-2.5 rounded-full bg-[#B86B4B]"></span>
+            </span>
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center justify-between gap-1">
+                <span class="text-xs font-semibold text-zen-ink">Wabi-Sabi / Zen UI</span>
+                <span id="check-zen" class="font-mono text-[10px] text-zen-clay font-bold">Activo</span>
+              </div>
+              <p class="text-[11px] text-zen-muted leading-snug mt-0.5">
+                Papel Washi cálido, tinta Sumi, calma orgánica y bordes suaves.
+              </p>
+            </div>
+          </button>
+
+          <!-- Opción 2: Esqueumorfismo -->
+          <button onclick="applyGlobalTheme('skeuo')" id="theme-opt-skeuo" role="menuitem"
+                  class="w-full text-left p-2.5 rounded-xl border border-transparent hover:border-zen-border hover:bg-zen-paper/50 zen-transition flex items-start gap-3 cursor-pointer">
+            <span class="w-8 h-8 rounded-lg bg-gradient-to-b from-[#5A544E] to-[#2C2926] border border-[#1E1C1A] shadow-inner flex items-center justify-center shrink-0 mt-0.5">
+              <span class="w-2.5 h-2.5 rounded-full bg-gradient-to-br from-[#FF8A65] to-[#C84B28] shadow-[0_0_5px_#C84B28]"></span>
+            </span>
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center justify-between gap-1">
+                <span class="text-xs font-semibold text-zen-ink">Esqueumorfismo</span>
+                <span id="check-skeuo" class="font-mono text-[10px] text-zen-moss font-bold hidden">Activo</span>
+              </div>
+              <p class="text-[11px] text-zen-muted leading-snug mt-0.5">
+                Relieves táctiles 3D, cuero oscuro, aluminio cepillado, biseles y LEDs físicos.
+              </p>
+            </div>
+          </button>
+        </div>
+
+        <div class="mt-2 pt-2 border-t border-zen-border px-2 text-[10px] text-zen-muted leading-tight">
+          Cambiar este selector modifica solo la <strong>capa UI</strong>; el <strong>Layout</strong> y el contenido siguen intactos.
+        </div>
+      </div>
+    </div>
+
+    <!-- Ítems del Rail Navigation -->
+    <ul class="flex md:flex-col justify-around md:justify-center items-center w-full gap-1 md:gap-3" role="tablist">
+      <!-- Tab 1: Las Capas -->
+      <li class="w-full flex justify-center">
+        <button onclick="switchSection('capas')" id="nav-capas" role="tab" aria-selected="true"
+                class="rail-item active group w-full max-w-[76px] py-2 md:py-3 px-1 rounded-xl flex flex-col items-center justify-center gap-1 text-zen-muted hover:text-zen-ink cursor-pointer">
+          <svg class="w-5 h-5 stroke-[1.6]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+            <polyline points="2 17 12 22 22 17"></polyline>
+            <polyline points="2 12 12 17 22 12"></polyline>
+          </svg>
+          <span class="text-[11px] font-medium tracking-tight">Capas</span>
+        </button>
+      </li>
+
+      <!-- Tab 2: Laboratorio UI vs Layout -->
+      <li class="w-full flex justify-center">
+        <button onclick="switchSection('laboratorio')" id="nav-laboratorio" role="tab" aria-selected="false"
+                class="rail-item group w-full max-w-[76px] py-2 md:py-3 px-1 rounded-xl flex flex-col items-center justify-center gap-1 text-zen-muted hover:text-zen-ink cursor-pointer">
+          <svg class="w-5 h-5 stroke-[1.6]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+            <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
+            <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
+            <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+          </svg>
+          <span class="text-[11px] font-medium tracking-tight">Lab Vivo</span>
+        </button>
+      </li>
+
+      <!-- Tab 3: Patrones de Layout -->
+      <li class="w-full flex justify-center">
+        <button onclick="switchSection('patrones')" id="nav-patrones" role="tab" aria-selected="false"
+                class="rail-item group w-full max-w-[76px] py-2 md:py-3 px-1 rounded-xl flex flex-col items-center justify-center gap-1 text-zen-muted hover:text-zen-ink cursor-pointer">
+          <svg class="w-5 h-5 stroke-[1.6]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+            <line x1="9" y1="3" x2="9" y2="21"></line>
+          </svg>
+          <span class="text-[11px] font-medium tracking-tight">Patrones</span>
+        </button>
+      </li>
+
+      <!-- Tab 4: Código & Reto -->
+      <li class="w-full flex justify-center">
+        <button onclick="switchSection('codigo')" id="nav-codigo" role="tab" aria-selected="false"
+                class="rail-item group w-full max-w-[76px] py-2 md:py-3 px-1 rounded-xl flex flex-col items-center justify-center gap-1 text-zen-muted hover:text-zen-ink cursor-pointer">
+          <svg class="w-5 h-5 stroke-[1.6]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="16 18 22 12 16 6"></polyline>
+            <polyline points="8 6 2 12 8 18"></polyline>
+          </svg>
+          <span class="text-[11px] font-medium tracking-tight">Código</span>
+        </button>
+      </li>
+    </ul>
+
+    <!-- Nota pedagógica inferior (solo desktop) -->
+    <div class="hidden md:flex flex-col items-center text-center px-1">
+      <span class="text-[10px] text-zen-muted leading-tight">Sin scroll<br>infinito</span>
+    </div>
+  </nav>
+
+  <!-- =====================================================================
+       ÁREA PRINCIPAL DE CONTENIDO (Cambia dinámicamente sin recargar)
+       ===================================================================== -->
+  <main class="flex-1 min-w-0 pb-24 md:pb-10 px-4 sm:px-8 lg:px-14 pt-6 md:pt-10 max-w-6xl mx-auto">
+
+    <!-- Cabecera contextual serena -->
+    <header class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 mb-8 border-b border-zen-border">
+      <div>
+        <div class="flex items-center gap-2 mb-1.5">
+          <span class="inline-block w-2 h-2 rounded-full bg-zen-moss"></span>
+          <span class="font-mono text-xs uppercase tracking-widest text-zen-moss">Guía Interactiva · Arquitectura Web</span>
+        </div>
+        <h1 class="font-serif text-3xl sm:text-4xl lg:text-[42px] font-semibold text-zen-ink leading-tight">
+          El Esqueleto del Frontend por Capas
+        </h1>
+      </div>
+      <div class="bg-zen-card border border-zen-border rounded-xl px-3.5 py-2 text-xs text-zen-muted max-w-xs">
+        <span class="font-medium text-zen-ink">Observa el contenedor:</span> Estás navegando mediante un patrón <span class="font-mono text-zen-clay">Rail Navigation</span> con skin <span id="header-skin-name" class="font-mono text-zen-moss">Wabi-Sabi</span>.
+      </div>
+    </header>
+
+    <!-- Aviso pedagógico discreto (Toast) al cambiar el tema global desde el Rail -->
+    <div id="theme-toast" role="status" aria-live="polite"
+         class="fixed top-4 right-4 z-50 max-w-sm bg-zen-card border border-zen-clay rounded-2xl px-4 py-3 shadow-lg transition-all duration-300 opacity-0 translate-y-[-12px] pointer-events-none flex items-start gap-3">
+      <span class="w-2.5 h-2.5 rounded-full bg-zen-clay mt-1.5 shrink-0"></span>
+      <div class="text-xs leading-relaxed">
+        <div id="toast-title" class="font-semibold text-zen-ink">Has cambiado la capa de UI (Skin)</div>
+        <p id="toast-body" class="text-zen-muted mt-0.5">La estructura (Layout) y el contenido (AI) siguen intactos.</p>
+      </div>
+    </div>
+
+    <!-- ===================================================================
+         SECCIÓN 1: VISIÓN GENERAL / DIAGRAMA INTERACTIVO EN CAPAS
+         =================================================================== -->
+    <section id="section-capas" class="view-panel space-y-8">
+      <div class="max-w-3xl">
+        <p class="text-base sm:text-lg text-zen-ink/90 leading-relaxed">
+          «Piensa en capas: <strong class="font-semibold text-zen-ink">Frontend</strong> es todo lo que el usuario ve y toca en el navegador: HTML, CSS y JavaScript. Pero dentro de él conviven distintas disciplinas con responsabilidades muy claras.»
+        </p>
+        <p class="text-sm text-zen-muted mt-2">
+          Haz clic sobre cada estrato de la izquierda para inspeccionar su función, qué preguntas responde y ejemplos reales.
+        </p>
+      </div>
+
+      <!-- Contenedor Master-Detail para explorar las 5 capas -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        
+        <!-- Columna Izquierda: Pila de Capas (Estratos) -->
+        <div class="lg:col-span-5 space-y-2.5" id="strata-list">
+          <!-- Renderizado dinámico por JS para limpieza y estado activo -->
+        </div>
+
+        <!-- Columna Derecha: Ficha detallada de la capa seleccionada -->
+        <div class="lg:col-span-7 bg-zen-card border border-zen-border rounded-2xl p-6 sm:p-8 shadow-xs min-h-[360px] flex flex-col justify-between zen-transition" id="layer-inspector">
+          <!-- Contenido dinámico de la capa -->
+        </div>
+
+      </div>
+
+      <!-- Síntesis visual inferior (La frase clave) -->
+      <div class="bg-[#F2EFE9] border border-zen-border rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <div class="space-y-1">
+          <span class="font-mono text-[11px] uppercase tracking-wider text-zen-clay">En síntesis · Conexión de capas</span>
+          <p class="text-sm sm:text-base text-zen-ink leading-relaxed">
+            «El <strong>Rail Navigation</strong> es un <span class="underline decoration-zen-clay/50 underline-offset-4">patrón de diseño</span>; elegirlo para evitar el scroll largo es una decisión de <span class="underline decoration-zen-moss/60 underline-offset-4">UX</span>; darle colores tierra y papel de arroz es <span class="underline decoration-zen-ink/40 underline-offset-4">UI</span>; y todo ello se programa en el <strong>Frontend</strong>.»
+          </p>
+        </div>
+        <button onclick="switchSection('laboratorio')" class="shrink-0 px-4 py-2.5 rounded-xl bg-zen-ink text-zen-card text-xs font-medium hover:bg-zen-moss zen-transition cursor-pointer">
+          Probar en el Laboratorio →
+        </button>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SECCIÓN 2: LABORATORIO INTERACTIVO "UI VS LAYOUT" EN VIVO
+         =================================================================== -->
+    <section id="section-laboratorio" class="view-panel hidden space-y-6">
+      <div class="max-w-3xl">
+        <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-zen-ink">Laboratorio: Piel (UI) frente a Esqueleto (Layout)</h2>
+        <p class="text-sm sm:text-base text-zen-muted mt-1.5 leading-relaxed">
+          «Cuando cambias de <em>Isometric</em> a <em>Consola</em>, eso es cambiar el tema o <strong>skin (UI)</strong>; cuando pasas de scroll largo a rail, eso es cambiar el <strong>layout y la navegación (UX)</strong>. El contenido (Arquitectura de la Información) sigue siendo el mismo.»
+        </p>
+      </div>
+
+      <!-- Panel de Control Dual (2 Ejes Independientes) -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 bg-zen-card border border-zen-border rounded-2xl p-4 sm:p-5">
+        
+        <!-- Eje 1: Selector de UI (Skin) -->
+        <div class="space-y-2.5">
+          <div class="flex items-center justify-between">
+            <label class="font-mono text-xs uppercase tracking-wider text-zen-clay font-medium">1. Capa UI (Skin / Aspecto Visual)</label>
+            <span class="text-[11px] text-zen-muted">Colores, tipografía, bordes</span>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2" id="ui-selector-group">
+            <button onclick="setLabUI('zen')" data-ui="zen" class="lab-ui-btn px-2.5 py-2.5 rounded-xl border border-zen-clay bg-zen-paper text-zen-ink text-xs font-medium zen-transition cursor-pointer">
+              Wabi-Sabi
+            </button>
+            <button onclick="setLabUI('skeuo')" data-ui="skeuo" class="lab-ui-btn px-2.5 py-2.5 rounded-xl border border-zen-border bg-zen-card text-zen-muted hover:text-zen-ink text-xs font-medium zen-transition cursor-pointer">
+              Esqueumorf.
+            </button>
+            <button onclick="setLabUI('crt')" data-ui="crt" class="lab-ui-btn px-2.5 py-2.5 rounded-xl border border-zen-border bg-zen-card text-zen-muted hover:text-zen-ink text-xs font-medium zen-transition cursor-pointer">
+              Consola CRT
+            </button>
+            <button onclick="setLabUI('iso')" data-ui="iso" class="lab-ui-btn px-2.5 py-2.5 rounded-xl border border-zen-border bg-zen-card text-zen-muted hover:text-zen-ink text-xs font-medium zen-transition cursor-pointer">
+              Isometric
+            </button>
+          </div>
+        </div>
+
+        <!-- Eje 2: Selector de Layout (Patrón Estructural) -->
+        <div class="space-y-2.5">
+          <div class="flex items-center justify-between">
+            <label class="font-mono text-xs uppercase tracking-wider text-zen-moss font-medium">2. Capa Layout (Esqueleto / UX)</label>
+            <span class="text-[11px] text-zen-muted">Distribución espacial</span>
+          </div>
+          <div class="grid grid-cols-3 gap-2" id="layout-selector-group">
+            <button onclick="setLabLayout('rail')" data-layout="rail" class="lab-layout-btn px-3 py-2.5 rounded-xl border border-zen-moss bg-zen-moss/10 text-zen-ink text-xs font-medium zen-transition cursor-pointer">
+              Rail Nav
+            </button>
+            <button onclick="setLabLayout('bento')" data-layout="bento" class="lab-layout-btn px-3 py-2.5 rounded-xl border border-zen-border bg-zen-card text-zen-muted hover:text-zen-ink text-xs font-medium zen-transition cursor-pointer">
+              Bento Grid
+            </button>
+            <button onclick="setLabLayout('master')" data-layout="master" class="lab-layout-btn px-3 py-2.5 rounded-xl border border-zen-border bg-zen-card text-zen-muted hover:text-zen-ink text-xs font-medium zen-transition cursor-pointer">
+              Master-Detail
+            </button>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Diagnóstico Pedagógico Dinámico -->
+      <div id="lab-diagnosis" class="bg-[#F2EFE9] border border-zen-border rounded-xl px-4 py-3 text-xs sm:text-sm text-zen-ink flex items-center gap-3">
+        <!-- Se actualiza automáticamente al pulsar los botones -->
+      </div>
+
+      <!-- Lienzo Simulador Interactivo (Mini-Portal) -->
+      <div id="lab-simulator" class="sim-canvas sim-skin-zen relative border rounded-2xl p-4 sm:p-6 min-h-[340px] overflow-hidden">
+        <!-- Contenido renderizado según el layout activo -->
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SECCIÓN 3: EXPLORADOR DE PATRONES DE DISEÑO / LAYOUT
+         =================================================================== -->
+    <section id="section-patrones" class="view-panel hidden space-y-6">
+      <div class="max-w-3xl">
+        <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-zen-ink">Patrones de Layout: Soluciones con Nombre Propio</h2>
+        <p class="text-sm sm:text-base text-zen-muted mt-1.5 leading-relaxed">
+          En lugar de inventar cómo colocar las cajas desde cero en cada proyecto, el diseño de interfaces cuenta con patrones estructurales probados que resuelven problemas concretos de UX.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        
+        <!-- Patrón 1: Rail Navigation -->
+        <article class="bg-zen-card border border-zen-border rounded-2xl p-6 flex flex-col justify-between hover:border-zen-moss/60 zen-transition">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-xs px-2.5 py-1 rounded-md bg-zen-moss/10 text-zen-moss">Patrón 01</span>
+              <span class="text-xs text-zen-clay font-medium">Activo en esta web</span>
+            </div>
+            <h3 class="font-serif text-2xl font-semibold text-zen-ink">Rail Navigation</h3>
+            
+            <!-- Wireframe esquemático SVG -->
+            <div class="bg-zen-paper border border-zen-border rounded-xl p-3 h-32 flex gap-2.5">
+              <div class="w-8 bg-zen-moss/20 border border-zen-moss/40 rounded-lg flex flex-col items-center py-2 gap-2">
+                <span class="w-3 h-3 rounded-full bg-zen-clay"></span>
+                <span class="w-3 h-1.5 rounded-xs bg-zen-moss/50"></span>
+                <span class="w-3 h-1.5 rounded-xs bg-zen-moss/50"></span>
+              </div>
+              <div class="flex-1 bg-zen-card border border-zen-border rounded-lg p-2.5 flex flex-col justify-between">
+                <div class="w-1/2 h-2.5 bg-zen-ink/15 rounded-xs"></div>
+                <div class="space-y-1.5">
+                  <div class="w-full h-2 bg-zen-ink/10 rounded-xs"></div>
+                  <div class="w-4/5 h-2 bg-zen-ink/10 rounded-xs"></div>
+                </div>
+              </div>
+            </div>
+
+            <p class="text-sm text-zen-muted leading-relaxed">
+              Una franja vertical estrecha fija en el borde izquierdo que aloja de 3 a 7 destinos principales con icono y etiqueta breve.
+            </p>
+          </div>
+
+          <div class="pt-4 mt-4 border-t border-zen-border space-y-2 text-xs">
+            <p class="text-zen-ink"><strong class="font-medium">Problema UX que resuelve:</strong> Elimina el scroll largo y permite saltar entre vistas en un clic dejando el 90% de la pantalla libre.</p>
+            <p class="font-mono text-[11px] text-zen-muted">CSS: display: flex; nav { width: 6rem; }</p>
+          </div>
+        </article>
+
+        <!-- Patrón 2: Bento Grid -->
+        <article class="bg-zen-card border border-zen-border rounded-2xl p-6 flex flex-col justify-between hover:border-zen-moss/60 zen-transition">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-xs px-2.5 py-1 rounded-md bg-zen-moss/10 text-zen-moss">Patrón 02</span>
+              <span class="text-xs text-zen-muted">Modularidad</span>
+            </div>
+            <h3 class="font-serif text-2xl font-semibold text-zen-ink">Bento Grid</h3>
+            
+            <!-- Wireframe esquemático -->
+            <div class="bg-zen-paper border border-zen-border rounded-xl p-3 h-32 grid grid-cols-3 grid-rows-2 gap-2">
+              <div class="col-span-2 row-span-2 bg-zen-card border border-zen-border rounded-lg p-2 flex flex-col justify-between">
+                <span class="w-2.5 h-2.5 rounded-full bg-zen-moss/60"></span>
+                <div class="w-2/3 h-2 bg-zen-ink/15 rounded-xs"></div>
+              </div>
+              <div class="bg-zen-clay/15 border border-zen-clay/30 rounded-lg"></div>
+              <div class="bg-zen-card border border-zen-border rounded-lg"></div>
+            </div>
+
+            <p class="text-sm text-zen-muted leading-relaxed">
+              Inspirado en las cajas de comida japonesas (<em>bentō</em>). Organiza bloques de distinto tamaño en una cuadrícula asimétrica pero perfectamente alineada.
+            </p>
+          </div>
+
+          <div class="pt-4 mt-4 border-t border-zen-border space-y-2 text-xs">
+            <p class="text-zen-ink"><strong class="font-medium">Problema UX que resuelve:</strong> Comunica jerarquía visual de un vistazo; las tarjetas más grandes indican mayor importancia sin saturar.</p>
+            <p class="font-mono text-[11px] text-zen-muted">CSS: display: grid; grid-column: span 2;</p>
+          </div>
+        </article>
+
+        <!-- Patrón 3: Master-Detail -->
+        <article class="bg-zen-card border border-zen-border rounded-2xl p-6 flex flex-col justify-between hover:border-zen-moss/60 zen-transition">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-xs px-2.5 py-1 rounded-md bg-zen-moss/10 text-zen-moss">Patrón 03</span>
+              <span class="text-xs text-zen-muted">Exploración</span>
+            </div>
+            <h3 class="font-serif text-2xl font-semibold text-zen-ink">Master-Detail</h3>
+            
+            <!-- Wireframe esquemático -->
+            <div class="bg-zen-paper border border-zen-border rounded-xl p-3 h-32 grid grid-cols-12 gap-2">
+              <div class="col-span-5 flex flex-col gap-1.5">
+                <div class="h-1/3 bg-zen-clay/20 border border-zen-clay/40 rounded-md"></div>
+                <div class="h-1/3 bg-zen-card border border-zen-border rounded-md"></div>
+                <div class="h-1/3 bg-zen-card border border-zen-border rounded-md"></div>
+              </div>
+              <div class="col-span-7 bg-zen-card border border-zen-border rounded-lg p-2.5 flex flex-col justify-between">
+                <div class="w-3/4 h-2.5 bg-zen-ink/20 rounded-xs"></div>
+                <div class="space-y-1">
+                  <div class="w-full h-1.5 bg-zen-ink/10 rounded-xs"></div>
+                  <div class="w-full h-1.5 bg-zen-ink/10 rounded-xs"></div>
+                  <div class="w-2/3 h-1.5 bg-zen-ink/10 rounded-xs"></div>
+                </div>
+              </div>
+            </div>
+
+            <p class="text-sm text-zen-muted leading-relaxed">
+              Divide la pantalla en dos paneles sincronizados: una lista maestra (<em>Master</em>) a la izquierda y el visor detallado (<em>Detail</em>) a la derecha.
+            </p>
+          </div>
+
+          <div class="pt-4 mt-4 border-t border-zen-border space-y-2 text-xs">
+            <p class="text-zen-ink"><strong class="font-medium">Problema UX que resuelve:</strong> Evita ir y volver entre páginas al consultar listas (correos, apuntes, las capas de la Sección 1).</p>
+            <p class="font-mono text-[11px] text-zen-muted">CSS: grid-template-columns: 1fr 2fr;</p>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SECCIÓN 4: ANATOMÍA DEL CÓDIGO (ACORDEÓN ZEN) + RETO INTERACTIVO
+         =================================================================== -->
+    <section id="section-codigo" class="view-panel hidden space-y-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        
+        <!-- Columna Izquierda: Acordeón Zen sobre HTML, CSS y JS -->
+        <div class="lg:col-span-6 space-y-4">
+          <div>
+            <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-zen-ink">Cómo se traduce al Código</h2>
+            <p class="text-sm text-zen-muted mt-1">
+              Las tres tecnologías del navegador materializan cada capa conceptual. Prueba este acordeón Zen: observa cómo al cerrar un panel, su estado activo desaparece limpiamente.
+            </p>
+          </div>
+
+          <div class="space-y-3" id="zen-accordion">
+            <!-- Ítem 1: HTML -->
+            <div class="accordion-item open bg-zen-card border border-zen-border rounded-2xl overflow-hidden zen-transition">
+              <button onclick="toggleAccordion(this)" class="w-full px-5 py-4 text-left flex items-center justify-between gap-4 cursor-pointer hover:bg-zen-paper/60 zen-transition">
+                <div class="flex items-center gap-3">
+                  <span class="font-mono text-xs px-2 py-0.5 rounded-md bg-zen-clay/15 text-zen-clay font-medium">HTML</span>
+                  <span class="font-medium text-sm sm:text-base text-zen-ink">Arquitectura de la Información y Semántica</span>
+                </div>
+                <span class="accordion-icon text-xl font-light text-zen-muted zen-transition">+</span>
+              </button>
+              <div class="accordion-content">
+                <div class="accordion-inner px-5 pb-5 pt-1 text-sm text-zen-muted space-y-2.5 border-t border-zen-border/60">
+                  <p>
+                    El HTML no sabe de colores ni de posiciones; define <strong>qué es cada cosa y en qué orden lógico existe</strong>. Aquí vive tu Arquitectura de la Información.
+                  </p>
+                  <pre class="bg-zen-paper border border-zen-border rounded-xl p-3 font-mono text-xs text-zen-ink overflow-x-auto">&lt;nav aria-label="Principal"&gt;...&lt;/nav&gt;
+&lt;main&gt;
+  &lt;section id="capas"&gt;...&lt;/section&gt;
+&lt;/main&gt;</pre>
+                </div>
+              </div>
+            </div>
+
+            <!-- Ítem 2: CSS -->
+            <div class="accordion-item bg-zen-card border border-zen-border rounded-2xl overflow-hidden zen-transition">
+              <button onclick="toggleAccordion(this)" class="w-full px-5 py-4 text-left flex items-center justify-between gap-4 cursor-pointer hover:bg-zen-paper/60 zen-transition">
+                <div class="flex items-center gap-3">
+                  <span class="font-mono text-xs px-2 py-0.5 rounded-md bg-zen-moss/15 text-zen-moss font-medium">CSS</span>
+                  <span class="font-medium text-sm sm:text-base text-zen-ink">Layout (Esqueleto) + UI (Piel Visual)</span>
+                </div>
+                <span class="accordion-icon text-xl font-light text-zen-muted zen-transition">+</span>
+              </button>
+              <div class="accordion-content">
+                <div class="accordion-inner px-5 pb-5 pt-1 text-sm text-zen-muted space-y-2.5 border-t border-zen-border/60">
+                  <p>
+                    El CSS cumple una doble misión: construye la geometría del <strong>Layout</strong> (<code>flex</code>, <code>grid</code>) y viste el <strong>UI</strong> mediante variables de color, tipografía y transiciones suaves.
+                  </p>
+                  <pre class="bg-zen-paper border border-zen-border rounded-xl p-3 font-mono text-xs text-zen-ink overflow-x-auto">/* Layout */
+body { display: flex; }
+/* UI (Skin) */
+:root { --bg-paper: #F7F5F0; --ink: #2A2927; }</pre>
+                </div>
+              </div>
+            </div>
+
+            <!-- Ítem 3: JavaScript -->
+            <div class="accordion-item bg-zen-card border border-zen-border rounded-2xl overflow-hidden zen-transition">
+              <button onclick="toggleAccordion(this)" class="w-full px-5 py-4 text-left flex items-center justify-between gap-4 cursor-pointer hover:bg-zen-paper/60 zen-transition">
+                <div class="flex items-center gap-3">
+                  <span class="font-mono text-xs px-2 py-0.5 rounded-md bg-zen-ink/10 text-zen-ink font-medium">JS</span>
+                  <span class="font-medium text-sm sm:text-base text-zen-ink">Comportamiento y Sensación UX</span>
+                </div>
+                <span class="accordion-icon text-xl font-light text-zen-muted zen-transition">+</span>
+              </button>
+              <div class="accordion-content">
+                <div class="accordion-inner px-5 pb-5 pt-1 text-sm text-zen-muted space-y-2.5 border-t border-zen-border/60">
+                  <p>
+                    JavaScript gobierna la <strong>UX dinámica</strong>: cambia de vista en el rail sin recargar la página, actualiza el indicador activo y limpia los efectos visuales al cerrar un elemento.
+                  </p>
+                  <pre class="bg-zen-paper border border-zen-border rounded-xl p-3 font-mono text-xs text-zen-ink overflow-x-auto">function switchSection(id) {
+  // Limpia estados previos y activa el nuevo
+}</pre>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Columna Derecha: Mini-Reto de Diagnóstico ("¿Qué capa estamos tocando?") -->
+        <div class="lg:col-span-6 bg-zen-card border border-zen-border rounded-2xl p-6 sm:p-7 space-y-5">
+          <div class="flex items-center justify-between border-b border-zen-border pb-4">
+            <div>
+              <span class="font-mono text-[11px] uppercase tracking-wider text-zen-clay">Práctica · Comprueba tu criterio</span>
+              <h3 class="font-serif text-2xl font-semibold text-zen-ink mt-0.5">¿Qué capa estamos tocando?</h3>
+            </div>
+            <span id="quiz-progress" class="font-mono text-xs px-2.5 py-1 rounded-full bg-zen-paper border border-zen-border text-zen-muted">1 / 4</span>
+          </div>
+
+          <div id="quiz-container" class="space-y-4">
+            <!-- Renderizado dinámico de preguntas -->
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    /* =========================================================================
+       SELECTOR GLOBAL DE FRONTENDS / SKINS (Wabi-Sabi vs Esqueumorfismo)
+       ========================================================================= */
+    let currentGlobalTheme = 'zen';
+    let toastTimeout = null;
+
+    const globalThemeMeta = {
+      zen: {
+        shortLabel: 'Zen·UI',
+        fullName: 'Wabi-Sabi / Zen UI',
+        toastDesc: 'Piel orgánica de papel Washi y tinta Sumi. El Layout (Rail) y los contenidos (AI) permanecen idénticos.'
+      },
+      skeuo: {
+        shortLabel: 'Skeuo·UI',
+        fullName: 'Esqueumorfismo',
+        toastDesc: 'Piel táctil con relieves 3D, cuero oscuro y biseles físicos. El Layout (Rail) y los contenidos (AI) permanecen idénticos.'
+      }
+    };
+
+    function toggleThemeMenu(event) {
+      if (event) event.stopPropagation();
+      const dropdown = document.getElementById('theme-dropdown');
+      const btn = document.getElementById('theme-switcher-btn');
+      const chevron = document.getElementById('theme-chevron');
+      const isClosed = dropdown.classList.contains('closed');
+
+      if (isClosed) {
+        dropdown.classList.remove('closed');
+        dropdown.classList.add('open');
+        btn.setAttribute('aria-expanded', 'true');
+        chevron.style.transform = 'rotate(180deg)';
+      } else {
+        closeThemeMenu();
+      }
+    }
+
+    function closeThemeMenu() {
+      const dropdown = document.getElementById('theme-dropdown');
+      const btn = document.getElementById('theme-switcher-btn');
+      const chevron = document.getElementById('theme-chevron');
+      if (!dropdown) return;
+      dropdown.classList.remove('open');
+      dropdown.classList.add('closed');
+      btn.setAttribute('aria-expanded', 'false');
+      chevron.style.transform = 'rotate(0deg)';
+    }
+
+    function applyGlobalTheme(themeKey) {
+      currentGlobalTheme = themeKey;
+      document.body.setAttribute('data-theme', themeKey);
+
+      const meta = globalThemeMeta[themeKey];
+      document.getElementById('active-theme-short').textContent = meta.shortLabel;
+      document.getElementById('header-skin-name').textContent = meta.fullName;
+
+      // Actualizar icono del botón del Rail según el tema
+      const iconBox = document.getElementById('active-theme-icon');
+      if (themeKey === 'skeuo') {
+        iconBox.innerHTML = `<span class="w-3 h-3 rounded-full bg-gradient-to-br from-[#FF8A65] to-[#C84B28] shadow-[0_0_6px_#C84B28] border border-black/40"></span>`;
+      } else {
+        iconBox.innerHTML = `<span class="w-2.5 h-2.5 rounded-full bg-zen-clay"></span>`;
+      }
+
+      // Actualizar estado activo dentro del menú desplegable
+      const optZen = document.getElementById('theme-opt-zen');
+      const optSkeuo = document.getElementById('theme-opt-skeuo');
+      const checkZen = document.getElementById('check-zen');
+      const checkSkeuo = document.getElementById('check-skeuo');
+
+      if (themeKey === 'zen') {
+        optZen.classList.add('border-zen-clay', 'bg-zen-paper/70');
+        optZen.classList.remove('border-transparent');
+        checkZen.classList.remove('hidden');
+
+        optSkeuo.classList.remove('border-zen-clay', 'bg-zen-paper/70');
+        optSkeuo.classList.add('border-transparent');
+        checkSkeuo.classList.add('hidden');
+      } else {
+        optSkeuo.classList.add('border-zen-clay', 'bg-zen-paper/70');
+        optSkeuo.classList.remove('border-transparent');
+        checkSkeuo.classList.remove('hidden');
+
+        optZen.classList.remove('border-zen-clay', 'bg-zen-paper/70');
+        optZen.classList.add('border-transparent');
+        checkZen.classList.add('hidden');
+      }
+
+      // Sincronizar también el laboratorio vivo para coherencia didáctica
+      setLabUI(themeKey);
+      closeThemeMenu();
+      showThemeToast(meta.fullName, meta.toastDesc);
+    }
+
+    function showThemeToast(themeName, desc) {
+      const toast = document.getElementById('theme-toast');
+      const titleEl = document.getElementById('toast-title');
+      const bodyEl = document.getElementById('toast-body');
+      if (!toast) return;
+
+      titleEl.textContent = `Capa UI cambiada a: ${themeName}`;
+      bodyEl.textContent = desc;
+
+      toast.classList.remove('opacity-0', 'translate-y-[-12px]', 'pointer-events-none');
+      toast.classList.add('opacity-100', 'translate-y-0');
+
+      if (toastTimeout) clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-[-12px]', 'pointer-events-none');
+        toast.classList.remove('opacity-100', 'translate-y-0');
+      }, 4200);
+    }
+
+    // Cerrar el menú desplegable si el usuario hace clic fuera
+    document.addEventListener('click', (e) => {
+      const dropdown = document.getElementById('theme-dropdown');
+      const btn = document.getElementById('theme-switcher-btn');
+      if (dropdown && btn && !dropdown.contains(e.target) && !btn.contains(e.target)) {
+        closeThemeMenu();
+      }
+    });
+
+    /* =========================================================================
+       LABORATORIO INTERACTIVO: UI (SKIN) VS LAYOUT (PATRÓN)
+       ========================================================================= */
+    let labState = {
+      ui: 'zen',       // 'zen' | 'skeuo' | 'crt' | 'iso'
+      layout: 'rail',  // 'rail' | 'bento' | 'master'
+      activeTopic: 0
+    };
+
+    const labModules = [
+      {
+        code: 'MOD_01',
+        title: 'Núcleo Semántico',
+        subtitle: 'Estructura HTML5',
+        detail: 'Define los encabezados, artículos y botones. No cambia aunque cambies de tema visual o de distribución.'
+      },
+      {
+        code: 'MOD_02',
+        title: 'Sistema de Diseño',
+        subtitle: 'Variables CSS & Tokens',
+        detail: 'Controla la paleta cromática, el radio de los bordes y la tipografía que estás viendo ahora mismo.'
+      },
+      {
+        code: 'MOD_03',
+        title: 'Estado Interactivo',
+        subtitle: 'Lógica JavaScript',
+        detail: 'Gestiona qué módulo está seleccionado y actualiza la vista al instante sin recargar la página.'
+      }
+    ];
+
+    const uiLabels = {
+      zen: { name: 'Wabi-Sabi Paper', desc: 'tonos piedra cálida, bordes orgánicos y calma visual' },
+      skeuo: { name: 'Esqueumorfismo', desc: 'relieves táctiles 3D, biseles metálicos, sombras profundas y texturas físicas' },
+      crt: { name: 'Consola CRT', desc: 'fósforo verde #33FF00, scanlines retro y tipografía monoespaciada' },
+      iso: { name: 'Isometric / Editorial', desc: 'geometría marcada, alto contraste y sombras duras' }
+    };
+
+    const layoutLabels = {
+      rail: { name: 'Rail Navigation', desc: 'barra lateral estrecha con cambio de vista sin scroll' },
+      bento: { name: 'Bento Grid', desc: 'cuadrícula modular asimétrica con jerarquía visual' },
+      master: { name: 'Master-Detail', desc: 'lista maestra sincronizada con un panel de detalle' }
+    };
+
+    /* =========================================================================
+       NAVEGACIÓN PRINCIPAL DEL RAIL (Sin scroll excesivo)
+       ========================================================================= */
+    function switchSection(sectionId) {
+      document.querySelectorAll('.view-panel').forEach(panel => {
+        panel.classList.add('hidden');
+      });
+
+      const target = document.getElementById(`section-${sectionId}`);
+      if (target) {
+        target.classList.remove('hidden');
+        target.style.animation = 'none';
+        target.offsetHeight; // Forzar reflow para reiniciar transición limpia
+        target.style.animation = null;
+      }
+
+      document.querySelectorAll('.rail-item').forEach(btn => {
+        btn.classList.remove('active', 'text-zen-clay');
+        btn.setAttribute('aria-selected', 'false');
+      });
+
+      const activeBtn = document.getElementById(`nav-${sectionId}`);
+      if (activeBtn) {
+        activeBtn.classList.add('active');
+        activeBtn.setAttribute('aria-selected', 'true');
+      }
+    }
+
+    /* =========================================================================
+       DATOS Y RENDERIZADO DEL DIAGRAMA INTERACTIVO DE CAPAS (SECCIÓN 1)
+       ========================================================================= */
+    const layersData = [
+      {
+        id: 'frontend',
+        level: 'Capa 0 · El Contenedor Global',
+        title: 'Frontend (HTML + CSS + JS)',
+        tag: 'Todo el ecosistema',
+        question: '¿Qué ocurre dentro del navegador del usuario?',
+        summary: 'Es el territorio completo donde viven todas las demás capas. Todo lo que el usuario ve, lee, pulsa o escucha en su pantalla se construye combinando estructura (HTML), estilo/disposición (CSS) e interactividad (JavaScript).',
+        examples: [
+          'El documento HTML que estructura esta guía.',
+          'Las hojas de estilo CSS que posicionan el Rail y dan color.',
+          'El código JavaScript que cambia de pestaña sin recargar.'
+        ],
+        metaphor: 'Es el edificio entero con sus cimientos, tabiques, pintura e instalaciones eléctricas.'
+      },
+      {
+        id: 'ui',
+        level: 'Capa 1 · La Piel Visual',
+        title: 'UI (Interfaz de Usuario)',
+        tag: 'Aspecto & Estética',
+        question: '¿Cómo luce y qué atmósfera transmite?',
+        summary: 'Define la apariencia superficial y estética de los elementos: la paleta cromática, las tipografías, el redondeo de las esquinas, los contrastes, las sombras y los efectos visuales.',
+        examples: [
+          'Los tonos papel Washi (#F7F5F0), tinta Sumi y acentos musgo/arcilla.',
+          'Cambiar de un tema "Wabi-Sabi" a "Esqueumorfismo" o "Consola CRT".',
+          'El grosor de los bordes y la tipografía editorial Cormorant.'
+        ],
+        metaphor: 'Es la pintura de las paredes, los materiales, la iluminación y el mobiliario decorativo.'
+      },
+      {
+        id: 'ux',
+        level: 'Capa 2 · La Sensación y el Flujo',
+        title: 'UX (Experiencia de Usuario)',
+        tag: 'Comportamiento & Uso',
+        question: '¿Cómo se siente navegar y qué esfuerzo requiere?',
+        summary: 'Se ocupa de la comodidad, la claridad y la respuesta humana al interactuar. Decide cómo fluye la atención, evita fricciones innecesarias y cuida cada micro-interacción.',
+        examples: [
+          'Evitar un scroll interminable agrupando vistas en un Rail.',
+          'Que al cerrar un acordeón desaparezca su brillo y no deje ruido visual.',
+          'Transiciones suaves (360ms) que acompañan la vista sin brusquedad.'
+        ],
+        metaphor: 'Es la ergonomía de la casa: que las puertas abran hacia el lado cómodo y los interruptores estén a mano.'
+      },
+      {
+        id: 'ai',
+        level: 'Capa 3 · El Orden del Contenido',
+        title: 'Arquitectura de la Información',
+        tag: 'Jerarquía & Sentido',
+        question: '¿Qué contenido existe, cómo se agrupa y dónde va?',
+        summary: 'Es la disciplina que organiza, clasifica y etiqueta los contenidos antes de pensar en colores o cajas. Garantiza que el usuario entienda de un vistazo qué encontrará en cada lugar.',
+        examples: [
+          'Dividir esta web en 4 bloques lógicos: Capas, Lab Vivo, Patrones y Código.',
+          'Decidir qué etiqueta lleva cada botón del menú lateral.',
+          'Jerarquizar título, subtítulo, ejemplo y metáfora en cada ficha.'
+        ],
+        metaphor: 'Es el inventario y la organización de las habitaciones: cocina, estudio, salón y archivo.'
+      },
+      {
+        id: 'layout',
+        level: 'Capa 4 · La Geometría Espacial',
+        title: 'Patrones de Diseño / Layout',
+        tag: 'Estructura Espacial',
+        question: '¿Cómo se distribuyen las cajas en el espacio de pantalla?',
+        summary: 'Son soluciones estructurales con nombre propio que resuelven problemas recurrentes de distribución. Elegir un patrón de layout es una decisión estratégica de UX que se materializa con CSS.',
+        examples: [
+          'Rail Navigation: barra lateral estrecha + área principal amplia.',
+          'Bento Grid: cuadrícula modular de tarjetas de distintos tamaños.',
+          'Master-Detail: lista de elementos a la izquierda y visor a la derecha.'
+        ],
+        metaphor: 'Es el plano arquitectónico que decide dónde van los muros maestros y cómo se conectan las estancias.'
+      }
+    ];
+
+    let activeLayerIndex = 0;
+
+    function renderLayers() {
+      const listContainer = document.getElementById('strata-list');
+      const inspector = document.getElementById('layer-inspector');
+      if (!listContainer || !inspector) return;
+
+      listContainer.innerHTML = layersData.map((layer, idx) => {
+        const isSelected = idx === activeLayerIndex;
+        return `
+          <button onclick="selectLayer(${idx})"
+                  class="strata-card w-full text-left p-4 rounded-2xl border cursor-pointer flex items-center justify-between gap-3 ${isSelected ? 'selected border-zen-clay bg-zen-card' : 'border-zen-border bg-zen-card/60'}">
+            <div>
+              <span class="font-mono text-[10px] uppercase tracking-wider ${isSelected ? 'text-zen-clay' : 'text-zen-muted'}">${layer.level}</span>
+              <h3 class="font-serif text-xl font-semibold text-zen-ink mt-0.5">${layer.title}</h3>
+            </div>
+            <span class="font-mono text-[11px] px-2.5 py-1 rounded-lg shrink-0 ${isSelected ? 'bg-zen-clay/15 text-zen-clay font-medium' : 'bg-zen-paper text-zen-muted'}">
+              ${layer.tag}
+            </span>
+          </button>
+        `;
+      }).join('');
+
+      const current = layersData[activeLayerIndex];
+      inspector.innerHTML = `
+        <div class="space-y-5 view-panel">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-zen-border pb-4">
+            <div>
+              <span class="font-mono text-xs text-zen-clay uppercase tracking-wider">${current.level}</span>
+              <h2 class="font-serif text-3xl font-semibold text-zen-ink mt-1">${current.title}</h2>
+            </div>
+            <span class="font-mono text-xs px-3 py-1 rounded-full bg-zen-moss/10 text-zen-moss border border-zen-moss/20">
+              ${current.question}
+            </span>
+          </div>
+
+          <p class="text-sm sm:text-base text-zen-ink/90 leading-relaxed">
+            ${current.summary}
+          </p>
+
+          <div class="space-y-2.5">
+            <h4 class="font-mono text-xs uppercase tracking-wider text-zen-muted">Ejemplos concretos en esta interfaz:</h4>
+            <ul class="space-y-2">
+              ${current.examples.map(ex => `
+                <li class="flex items-start gap-2.5 text-sm text-zen-ink">
+                  <span class="w-1.5 h-1.5 rounded-full bg-zen-moss mt-2 shrink-0"></span>
+                  <span>${ex}</span>
+                </li>
+              `).join('')}
+            </ul>
+          </div>
+        </div>
+
+        <div class="mt-6 pt-4 border-t border-zen-border bg-zen-paper/70 rounded-xl p-4 flex items-start gap-3">
+          <span class="font-mono text-xs text-zen-clay font-semibold shrink-0 mt-0.5">Analogía:</span>
+          <p class="text-xs sm:text-sm text-zen-muted italic leading-relaxed">${current.metaphor}</p>
+        </div>
+      `;
+    }
+
+    function selectLayer(index) {
+      activeLayerIndex = index;
+      renderLayers();
+    }
+
+    function setLabUI(uiKey) {
+      labState.ui = uiKey;
+      document.querySelectorAll('.lab-ui-btn').forEach(btn => {
+        const active = btn.dataset.ui === uiKey;
+        btn.className = active
+          ? 'lab-ui-btn px-2.5 py-2.5 rounded-xl border border-zen-clay bg-zen-paper text-zen-ink text-xs font-medium zen-transition cursor-pointer'
+          : 'lab-ui-btn px-2.5 py-2.5 rounded-xl border border-zen-border bg-zen-card text-zen-muted hover:text-zen-ink text-xs font-medium zen-transition cursor-pointer';
+      });
+      renderLab();
+    }
+
+    function setLabLayout(layoutKey) {
+      labState.layout = layoutKey;
+      document.querySelectorAll('.lab-layout-btn').forEach(btn => {
+        const active = btn.dataset.layout === layoutKey;
+        btn.className = active
+          ? 'lab-layout-btn px-3 py-2.5 rounded-xl border border-zen-moss bg-zen-moss/10 text-zen-ink text-xs font-medium zen-transition cursor-pointer'
+          : 'lab-layout-btn px-3 py-2.5 rounded-xl border border-zen-border bg-zen-card text-zen-muted hover:text-zen-ink text-xs font-medium zen-transition cursor-pointer';
+      });
+      renderLab();
+    }
+
+    function selectLabTopic(idx) {
+      labState.activeTopic = idx;
+      renderLab();
+    }
+
+    function renderLab() {
+      const sim = document.getElementById('lab-simulator');
+      const diag = document.getElementById('lab-diagnosis');
+      if (!sim || !diag) return;
+
+      // Aplicar clase de Skin (UI)
+      sim.className = `sim-canvas sim-skin-${labState.ui} relative border rounded-2xl p-4 sm:p-6 min-h-[340px] overflow-hidden`;
+
+      // Actualizar diagnóstico pedagógico
+      const uInfo = uiLabels[labState.ui];
+      const lInfo = layoutLabels[labState.layout];
+      diag.innerHTML = `
+        <span class="w-2.5 h-2.5 rounded-full bg-zen-clay shrink-0"></span>
+        <p>
+          <strong>Diagnóstico:</strong> Estás aplicando el patrón <span class="underline decoration-zen-moss font-medium">${lInfo.name}</span> (${lInfo.desc}) vestido con el skin <span class="underline decoration-zen-clay font-medium">${uInfo.name}</span> (${uInfo.desc}).
+        </p>
+      `;
+
+      const currentMod = labModules[labState.activeTopic];
+
+      // Renderizar estructura según el Layout elegido
+      if (labState.layout === 'rail') {
+        sim.innerHTML = `
+          <div class="flex flex-col sm:flex-row gap-4 h-full min-h-[280px]">
+            <!-- Mini Rail lateral -->
+            <div class="sim-card p-2 flex sm:flex-col justify-around sm:justify-start gap-2 sm:w-24 shrink-0">
+              ${labModules.map((m, i) => `
+                <button onclick="selectLabTopic(${i})"
+                        class="p-2 text-center text-xs cursor-pointer transition-opacity ${labState.activeTopic === i ? 'sim-badge font-bold' : 'opacity-70 hover:opacity-100'}">
+                  <div class="text-[10px] opacity-75">0${i + 1}</div>
+                  <div class="truncate">${m.code.split('_')[1]}</div>
+                </button>
+              `).join('')}
+            </div>
+            <!-- Área de contenido -->
+            <div class="sim-card flex-1 p-5 sm:p-6 flex flex-col justify-between">
+              <div class="space-y-2">
+                <span class="sim-badge inline-block px-2.5 py-0.5 text-[11px] font-medium">${currentMod.code} · Vista Rail</span>
+                <h4 class="text-xl sm:text-2xl font-bold">${currentMod.title}</h4>
+                <p class="text-xs opacity-75">${currentMod.subtitle}</p>
+                <p class="text-sm pt-2 leading-relaxed">${currentMod.detail}</p>
+              </div>
+              <div class="pt-4 mt-4 border-t border-current/15 flex justify-between items-center text-[11px] opacity-75">
+                <span>Patrón: Rail Navigation</span>
+                <span>Skin: ${uInfo.name}</span>
+              </div>
+            </div>
+          </div>
+        `;
+      } else if (labState.layout === 'bento') {
+        sim.innerHTML = `
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 min-h-[280px]">
+            <!-- Bloque principal grande (Span 2) -->
+            <div class="sim-card sm:col-span-2 p-5 flex flex-col justify-between">
+              <div class="space-y-2">
+                <span class="sim-badge inline-block px-2.5 py-0.5 text-[11px] font-medium">${labModules[0].code} · Destacado</span>
+                <h4 class="text-xl font-bold">${labModules[0].title}</h4>
+                <p class="text-sm leading-relaxed opacity-90">${labModules[0].detail}</p>
+              </div>
+              <div class="text-[11px] opacity-70 pt-3">Bloque principal (grid-column: span 2)</div>
+            </div>
+            <!-- Columna derecha apilada -->
+            <div class="flex flex-col gap-4">
+              <div class="sim-card flex-1 p-4 flex flex-col justify-between">
+                <div>
+                  <span class="sim-badge inline-block px-2 py-0.5 text-[10px] mb-1">${labModules[1].code}</span>
+                  <h5 class="font-bold text-sm">${labModules[1].title}</h5>
+                </div>
+                <p class="text-xs opacity-80 mt-2">${labModules[1].subtitle}</p>
+              </div>
+              <div class="sim-card flex-1 p-4 flex flex-col justify-between">
+                <div>
+                  <span class="sim-badge inline-block px-2 py-0.5 text-[10px] mb-1">${labModules[2].code}</span>
+                  <h5 class="font-bold text-sm">${labModules[2].title}</h5>
+                </div>
+                <p class="text-xs opacity-80 mt-2">${labModules[2].subtitle}</p>
+              </div>
+            </div>
+          </div>
+        `;
+      } else if (labState.layout === 'master') {
+        sim.innerHTML = `
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-4 min-h-[280px]">
+            <!-- Lista Master (Izquierda) -->
+            <div class="sm:col-span-5 flex flex-col gap-2.5">
+              ${labModules.map((m, i) => `
+                <button onclick="selectLabTopic(${i})"
+                        class="sim-card p-3.5 text-left cursor-pointer ${labState.activeTopic === i ? 'ring-2 ring-current' : 'opacity-75 hover:opacity-100'}">
+                  <div class="text-[10px] opacity-70">${m.code}</div>
+                  <div class="font-bold text-sm">${m.title}</div>
+                </button>
+              `).join('')}
+            </div>
+            <!-- Panel Detail (Derecha) -->
+            <div class="sim-card sm:col-span-7 p-5 flex flex-col justify-between">
+              <div class="space-y-2">
+                <span class="sim-badge inline-block px-2.5 py-0.5 text-[11px]">Detalle activo · ${currentMod.code}</span>
+                <h4 class="text-xl font-bold">${currentMod.title}</h4>
+                <p class="text-xs opacity-75">${currentMod.subtitle}</p>
+                <p class="text-sm pt-2 leading-relaxed">${currentMod.detail}</p>
+              </div>
+              <div class="text-[11px] opacity-70 pt-4 border-t border-current/15">
+                Selecciona otro elemento en la lista Master para inspeccionarlo.
+              </div>
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    /* =========================================================================
+       ACORDEÓN ZEN (Limpia el estado al cerrar)
+       ========================================================================= */
+    function toggleAccordion(buttonEl) {
+      const item = buttonEl.closest('.accordion-item');
+      const isOpen = item.classList.contains('open');
+
+      // Cerrar todos los demás para mantener serenidad visual
+      document.querySelectorAll('#zen-accordion .accordion-item').forEach(el => {
+        el.classList.remove('open');
+      });
+
+      // Si estaba cerrado, abrirlo; si estaba abierto, queda cerrado y limpio
+      if (!isOpen) {
+        item.classList.add('open');
+      }
+    }
+
+    /* =========================================================================
+       RETO INTERACTIVO: "¿QUÉ CAPA ESTAMOS TOCANDO?"
+       ========================================================================= */
+    const quizQuestions = [
+      {
+        scenario: 'Cambias la paleta de colores de verde fósforo estilo consola retro a tonos papel de arroz y terracota.',
+        options: ['UI (Interfaz de Usuario)', 'Arquitectura de la Información', 'Patrón de Layout'],
+        correct: 0,
+        explanation: '¡Exacto! Estás cambiando el aspecto visual (skin/piel) sin alterar la estructura ni el orden de los contenidos.'
+      },
+      {
+        scenario: 'Sustituyes una página con un scroll vertical interminable de 5000px por una barra lateral fija con iconos.',
+        options: ['Solo Tipografía (UI)', 'Layout y UX (Rail Navigation)', 'Base de datos Backend'],
+        correct: 1,
+        explanation: '¡Correcto! Elegir un Rail Navigation es adoptar un patrón de Layout para mejorar la experiencia de navegación (UX).'
+      },
+      {
+        scenario: 'Decides agrupar los contenidos en 4 secciones temáticas y definir qué etiqueta lleva cada botón del menú.',
+        options: ['Arquitectura de la Información', 'Efectos visuales CSS', 'Renderizado 3D'],
+        correct: 0,
+        explanation: '¡Muy bien! Ordenar, categorizar y nombrar los contenidos es pura Arquitectura de la Información.'
+      },
+      {
+        scenario: 'Programas en JavaScript que al cerrar una tarjeta desplegable desaparezca por completo su brillo y borde activo.',
+        options: ['UX (Micro-interacción y limpieza)', 'Arquitectura de servidores', 'Patrón Bento Grid'],
+        correct: 0,
+        explanation: '¡Así es! Cuidar cómo responde y se limpia la interfaz tras cada gesto humano es diseño de UX implementado en JS.'
+      }
+    ];
+
+    let currentQuizIdx = 0;
+    let selectedOption = null;
+
+    function renderQuiz() {
+      const container = document.getElementById('quiz-container');
+      const progress = document.getElementById('quiz-progress');
+      if (!container || !progress) return;
+
+      const q = quizQuestions[currentQuizIdx];
+      progress.textContent = `${currentQuizIdx + 1} / ${quizQuestions.length}`;
+
+      container.innerHTML = `
+        <div class="bg-zen-paper border border-zen-border rounded-xl p-4 text-sm sm:text-base text-zen-ink leading-relaxed">
+          «${q.scenario}»
+        </div>
+
+        <div class="space-y-2">
+          ${q.options.map((opt, idx) => {
+            let btnStyle = 'border-zen-border bg-zen-card hover:bg-zen-paper text-zen-ink';
+            if (selectedOption !== null) {
+              if (idx === q.correct) {
+                btnStyle = 'border-zen-moss bg-zen-moss/15 text-zen-ink font-medium';
+              } else if (idx === selectedOption) {
+                btnStyle = 'border-zen-clay bg-zen-clay/15 text-zen-ink';
+              } else {
+                btnStyle = 'border-zen-border bg-zen-card opacity-50';
+              }
+            }
+            return `
+              <button onclick="answerQuiz(${idx})"
+                      class="w-full text-left px-4 py-3 rounded-xl border text-sm zen-transition cursor-pointer flex items-center justify-between ${btnStyle}">
+                <span>${opt}</span>
+                ${selectedOption !== null && idx === q.correct ? '<span class="font-mono text-xs text-zen-moss">✓ Correcto</span>' : ''}
+              </button>
+            `;
+          }).join('')}
+        </div>
+
+        ${selectedOption !== null ? `
+          <div class="p-3.5 rounded-xl bg-[#F2EFE9] border border-zen-border text-xs sm:text-sm text-zen-ink space-y-3 view-panel">
+            <p>${q.explanation}</p>
+            <div class="flex justify-end">
+              <button onclick="nextQuiz()" class="px-4 py-2 rounded-lg bg-zen-ink text-zen-card text-xs font-medium hover:bg-zen-moss zen-transition cursor-pointer">
+                ${currentQuizIdx < quizQuestions.length - 1 ? 'Siguiente escenario →' : 'Reiniciar práctica ↺'}
+              </button>
+            </div>
+          </div>
+        ` : ''}
+      `;
+    }
+
+    function answerQuiz(idx) {
+      if (selectedOption !== null) return;
+      selectedOption = idx;
+      renderQuiz();
+    }
+
+    function nextQuiz() {
+      selectedOption = null;
+      currentQuizIdx = (currentQuizIdx + 1) % quizQuestions.length;
+      renderQuiz();
+    }
+
+    /* Inicialización limpia al cargar */
+    window.addEventListener('DOMContentLoaded', () => {
+      renderLayers();
+      renderLab();
+      renderQuiz();
+    });
+  </script>
+</body>
+</html>

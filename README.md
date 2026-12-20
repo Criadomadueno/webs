@@ -15,6 +15,9 @@ Cada página vive en su propia carpeta con un `index.html`, y el `index.html` de
 - [`calculadora-vlsm-ospf/`](calculadora-vlsm-ospf/) — Calculadora visual VLSM y OSPF (ASIR)
 - [`laboratorio-sql/`](laboratorio-sql/) — Laboratorio visual de SQL (ASIR)
 - [`arquitectura-microprocesador/`](arquitectura-microprocesador/) — Arquitectura completa del microprocesador y la placa base en 3D
+- [`estructura-del-frontend/`](estructura-del-frontend/) — Estructura del frontend: capas, UI, UX y layout
+- [`diccionario-de-layouts/`](diccionario-de-layouts/) — Diccionario de layouts: patrones de navegación y organización
 - [`galeria-de-frontends/`](galeria-de-frontends/) — Museo vivo de estilos UI / frontend (70 estilos)
-- [`efectos-tipograficos-hover/`](efectos-tipograficos-hover/) — TYPO.LAB: efectos tipográficos en hover
+- [`efectos-tipograficos-hover/`](efectos-tipograficos-hover/) — Efectos tipográficos en hover
 - [`multimedia-en-hover/`](multimedia-en-hover/) — Vista previa multimedia que sigue al cursor en hover
+- [`origami-pagina-de-referencia/`](origami-pagina-de-referencia/) — Origami, página de referencia (Páginas de prueba)
