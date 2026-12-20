@@ -236,6 +236,75 @@
     background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.4); color: #fff; border-radius: 14px;
     box-shadow: 0 12px 30px rgba(0,0,0,.3), inset 0 1px 0 rgba(255,255,255,.5);
   }
+
+  /* ===== Hover atractivo + parallax en botones de categoría ===== */
+  main { perspective: 1200px; }
+  details {
+    --mx: 50%; --my: 50%; --rx: 0deg; --ry: 0deg; --sy: 0px;
+    transform: translateY(var(--sy)) rotateX(var(--rx)) rotateY(var(--ry));
+    transform-style: preserve-3d; will-change: transform;
+    transition: transform .45s cubic-bezier(.2,.8,.25,1), box-shadow .35s ease, background .35s ease, border-color .35s ease;
+  }
+  details:hover, details:focus-within { transition-duration: .18s, .35s, .35s, .35s; }
+  summary { position: relative; overflow: hidden; isolation: isolate; }
+  summary::after {
+    content: ""; position: absolute; inset: -60% -20%; z-index: -1; pointer-events: none;
+    background: radial-gradient(420px circle at var(--mx) var(--my), var(--shine, rgba(255,255,255,.45)), transparent 65%);
+    opacity: 0; transition: opacity .35s ease;
+  }
+  details:hover summary::after, details:focus-within summary::after { opacity: 1; }
+  summary .cat-title { display: inline-block; transform: translateZ(28px); transition: transform .3s ease, letter-spacing .3s ease; }
+  summary .count { transform: translateZ(18px); transition: transform .3s ease; }
+  summary::before { display: inline-block; transform: translateZ(22px); transition: transform .3s cubic-bezier(.34,1.56,.64,1); }
+  details:hover summary .cat-title { transform: translateZ(38px) scale(1.035); }
+  details:hover summary .count { transform: translateZ(26px) scale(1.08); }
+  details:hover summary::before { transform: translateZ(30px) scale(1.35) rotate(-6deg); }
+  details:active summary .cat-title { transform: translateZ(20px) scale(.98); }
+  @media (prefers-reduced-motion: reduce) {
+    details, summary .cat-title, summary .count, summary::before, summary::after { transition: none !important; }
+    details { transform: none !important; }
+    details:hover summary .cat-title, details:hover summary .count, details:hover summary::before { transform: none; }
+  }
+
+  /* Hover por tema */
+  [data-theme="isometric"] details { --shine: rgba(27,127,191,.20); }
+  [data-theme="isometric"] details:hover {
+    transform: translateY(calc(var(--sy) - 7px)) rotateX(var(--rx)) rotateY(var(--ry));
+    box-shadow: 14px 16px 0 #7fb6e4, 26px 28px 0 rgba(22,50,79,.16);
+    border-color: #1b7fbf;
+  }
+  [data-theme="consola"] details { --shine: rgba(51,255,102,.22); }
+  [data-theme="consola"] details:hover {
+    transform: translateY(calc(var(--sy) - 3px)) rotateX(var(--rx)) rotateY(var(--ry));
+    border-color: rgba(51,255,102,.95);
+    box-shadow: 0 0 34px rgba(51,255,102,.45), inset 0 0 30px rgba(51,255,102,.12);
+  }
+  [data-theme="consola"] details:hover summary { background: rgba(51,255,102,.13); text-shadow: 0 0 10px rgba(51,255,102,.95), 0 0 26px rgba(51,255,102,.5); }
+  [data-theme="memphis"] details { --shine: rgba(255,77,109,.22); }
+  [data-theme="memphis"] details:hover {
+    transform: translateY(calc(var(--sy) - 6px)) rotateX(var(--rx)) rotateY(var(--ry)) rotate(-.5deg);
+    box-shadow: 14px 14px 0 #ff4d6d, 22px 22px 0 #191919;
+  }
+  [data-theme="memphis"] details:nth-of-type(2n):hover { box-shadow: 14px 14px 0 #00a8a8, 22px 22px 0 #191919; }
+  [data-theme="memphis"] details:nth-of-type(3n):hover { box-shadow: 14px 14px 0 #4361ee, 22px 22px 0 #191919; }
+  [data-theme="vaporwave"] details { --shine: rgba(255,113,206,.35); }
+  [data-theme="vaporwave"] details:hover {
+    transform: translateY(calc(var(--sy) - 6px)) rotateX(var(--rx)) rotateY(var(--ry));
+    border-color: #01cdfe;
+    box-shadow: 0 0 36px rgba(255,113,206,.85), 0 0 64px rgba(1,205,254,.45), inset 0 0 30px rgba(255,113,206,.25);
+  }
+  [data-theme="brutalism"] details { --shine: rgba(0,0,0,.10); transition-timing-function: steps(2, end); }
+  [data-theme="brutalism"] details:hover {
+    transform: translate(calc(-6px), calc(var(--sy) - 6px)) rotateX(var(--rx)) rotateY(var(--ry));
+    box-shadow: 12px 12px 0 #000; background: #ffff00;
+  }
+  [data-theme="brutalism"] details:hover summary { text-decoration: underline; text-decoration-thickness: 5px; }
+  [data-theme="spatial"] details { --shine: rgba(255,255,255,.38); }
+  [data-theme="spatial"] details:hover {
+    transform: translateY(calc(var(--sy) - 8px)) rotateX(var(--rx)) rotateY(var(--ry)) scale(1.012);
+    background: rgba(255,255,255,.18); border-color: rgba(255,255,255,.65);
+    box-shadow: 0 36px 80px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.7);
+  }
 </style>
 </head>
 <body>
@@ -263,7 +332,7 @@
 </header>
 <main>
   <details>
-    <summary>Redes <span class="count">2 páginas</span></summary>
+    <summary><span class="cat-title">Redes</span> <span class="count">2 páginas</span></summary>
     <div class="pages">
       <a class="card" href="switch-ethernet/">
         <h2>Switch Ethernet RJ-45</h2>
@@ -277,7 +346,7 @@
   </details>
 
   <details>
-    <summary>Hardware <span class="count">3 páginas</span></summary>
+    <summary><span class="cat-title">Hardware</span> <span class="count">3 páginas</span></summary>
     <div class="pages">
       <a class="card" href="arquitectura-microprocesador/">
         <h2>Arquitectura completa del microprocesador</h2>
@@ -295,7 +364,7 @@
   </details>
 
   <details>
-    <summary>Bases de datos <span class="count">1 página</span></summary>
+    <summary><span class="cat-title">Bases de datos</span> <span class="count">1 página</span></summary>
     <div class="pages">
       <a class="card" href="laboratorio-sql/">
         <h2>Laboratorio visual de SQL</h2>
@@ -305,7 +374,7 @@
   </details>
 
   <details>
-    <summary>Ciencia <span class="count">1 página</span></summary>
+    <summary><span class="cat-title">Ciencia</span> <span class="count">1 página</span></summary>
     <div class="pages">
       <a class="card" href="ondas-electromagneticas/">
         <h2>Ondas electromagnéticas</h2>
@@ -315,7 +384,7 @@
   </details>
 
   <details>
-    <summary>Diseño e interfaces <span class="count">1 página</span></summary>
+    <summary><span class="cat-title">Diseño e interfaces</span> <span class="count">1 página</span></summary>
     <div class="pages">
       <a class="card" href="galeria-de-frontends/">
         <h2>Galería de frontends</h2>
@@ -354,6 +423,52 @@
       });
     });
     mark();
+  })();
+
+  // Hover + parallax en los botones de categoría
+  (function () {
+    var reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+    var fine = window.matchMedia("(hover: hover) and (pointer: fine)");
+    var boxes = Array.prototype.slice.call(document.querySelectorAll("main details"));
+    if (!boxes.length) return;
+    function reset(box) {
+      box.style.setProperty("--rx", "0deg");
+      box.style.setProperty("--ry", "0deg");
+      box.style.setProperty("--mx", "50%");
+      box.style.setProperty("--my", "50%");
+    }
+    boxes.forEach(function (box) {
+      var summary = box.querySelector("summary");
+      summary.addEventListener("pointermove", function (e) {
+        if (reduced.matches || !fine.matches) return;
+        var r = summary.getBoundingClientRect();
+        var x = (e.clientX - r.left) / r.width;
+        var y = (e.clientY - r.top) / r.height;
+        box.style.setProperty("--mx", (x * 100).toFixed(1) + "%");
+        box.style.setProperty("--my", (y * 100).toFixed(1) + "%");
+        box.style.setProperty("--ry", ((x - .5) * 7).toFixed(2) + "deg");
+        box.style.setProperty("--rx", ((.5 - y) * 9).toFixed(2) + "deg");
+      });
+      summary.addEventListener("pointerleave", function () { reset(box); });
+    });
+    // Parallax suave con el scroll: cada categoría se desplaza unos píxeles según su posición en pantalla
+    var ticking = false;
+    function parallax() {
+      ticking = false;
+      if (reduced.matches) { boxes.forEach(function (b) { b.style.setProperty("--sy", "0px"); }); return; }
+      var mid = window.innerHeight / 2;
+      boxes.forEach(function (box) {
+        var r = box.getBoundingClientRect();
+        var offset = (r.top + r.height / 2 - mid) / window.innerHeight;
+        var sy = Math.max(-10, Math.min(10, offset * -14));
+        box.style.setProperty("--sy", sy.toFixed(1) + "px");
+      });
+    }
+    function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(parallax); } }
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    if (reduced.addEventListener) reduced.addEventListener("change", parallax);
+    parallax();
   })();
 </script>
 </body>
