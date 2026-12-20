@@ -438,68 +438,67 @@
             box-shadow: 0 8px 18px -4px rgba(37, 99, 235, 0.38);
         }
 
-        /* Selector de estilo en la barra superior */
-        .style-switcher-group {
-            border-radius: 9999px !important;
-        }
-
-        body.theme-cyber .style-switcher-group,
-        body.theme-victorian .style-switcher-group {
-            border-radius: var(--box-radius) !important;
-        }
-
-        .style-switcher-btn {
-            font-size: 11px;
-            padding: 4px 10px;
-            font-weight: 800;
+        /* Selector de estilo: cuadradito fijo en la esquina superior derecha
+           (mismo patrón que el portal; verde/negro CRT en Cyber y
+           adaptado por variables a Victoriano y Floating) */
+        .theme-picker { position: fixed; top: .8rem; right: .8rem; z-index: 60; }
+        .theme-btn {
+            width: 48px; height: 48px; display: grid; place-items: center; cursor: pointer;
+            background: var(--bg-panel); color: var(--accent-primary);
             border: 2px solid var(--accent-primary);
-            background-color: var(--bg-card);
-            color: var(--accent-primary);
-            cursor: pointer;
-            transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+            box-shadow: 3px 3px 0 var(--shadow-sm-color);
+            transition: background-color .25s ease, color .25s ease;
         }
-
-        .style-switcher-btn.selected {
-            background-color: var(--accent-primary);
-            color: var(--text-inverse);
+        .theme-btn svg { width: 24px; height: 24px; overflow: visible; }
+        .theme-btn svg path { transition: transform .25s ease; }
+        /* Hover sutil: colores invertidos y capas del icono separándose.
+           Solo con ratón fino o foco de teclado, para que en móvil el
+           toque no deje el efecto pegado. */
+        @media (hover: hover) and (pointer: fine) {
+            .theme-btn:hover { background: var(--accent-primary); color: var(--text-inverse); }
+            .theme-btn:hover svg path:nth-child(1) { transform: translateY(-1.6px); }
+            .theme-btn:hover svg path:nth-child(3) { transform: translateY(1.6px); }
         }
-
-        body.theme-victorian .style-switcher-btn {
-            border-color: #8a6427;
-            font-family: 'Cinzel Decorative', serif;
+        .theme-btn:focus-visible { background: var(--accent-primary); color: var(--text-inverse); outline: 3px dashed var(--accent-secondary); outline-offset: 2px; }
+        .theme-btn:focus-visible svg path:nth-child(1) { transform: translateY(-1.6px); }
+        .theme-btn:focus-visible svg path:nth-child(3) { transform: translateY(1.6px); }
+        @media (prefers-reduced-motion: reduce) {
+            .theme-btn, .theme-btn svg path { transition: none; }
+            .theme-btn:hover svg path, .theme-btn:focus-visible svg path { transform: none; }
         }
-
-        body.theme-victorian .style-switcher-btn.selected {
-            background-color: #6b1d2f;
-            color: #f7f1e3;
-            border-color: #6b1d2f;
+        .theme-menu {
+            position: absolute; top: 56px; right: 0; width: 250px; max-width: calc(100vw - 1.6rem);
+            padding: .5rem; display: none; flex-direction: column; gap: .25rem;
+            background: var(--bg-panel); color: var(--accent-primary);
+            border: 2px solid var(--accent-primary);
+            box-shadow: 6px 6px 0 var(--shadow-sm-color);
+            font-family: var(--font-body);
         }
-
-        body.theme-floating .style-switcher-group {
-            background-color: #f1f5f9;
-            border: 1px solid rgba(15, 23, 42, 0.08);
-            padding: 3px;
+        .theme-menu.open { display: flex; }
+        .theme-menu p { font-size: .72rem; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; opacity: .75; padding: .35rem .6rem .15rem; margin: 0; }
+        .theme-option {
+            display: flex; align-items: center; gap: .6rem; width: 100%; text-align: left;
+            padding: .6rem; min-height: 46px; border: 2px solid transparent;
+            background: transparent; color: inherit; font: inherit; font-size: .85rem;
+            font-weight: 700; cursor: pointer;
         }
-
-        body.theme-floating .style-switcher-btn {
-            border-radius: 9999px !important;
-            border: none;
-            background-color: transparent;
-            color: #475569;
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            font-weight: 700;
-            padding: 5px 12px;
-        }
-
-        body.theme-floating .style-switcher-btn:hover {
-            color: #0f172a;
-            background-color: rgba(255, 255, 255, 0.7);
-        }
-
-        body.theme-floating .style-switcher-btn.selected {
-            background-color: #ffffff;
-            color: #2563eb;
-            box-shadow: 0 4px 10px -2px rgba(15, 23, 42, 0.12);
+        .theme-option:hover, .theme-option:focus-visible { border-color: var(--accent-primary); background: var(--bg-highlight); outline: none; }
+        .theme-option .swatch { width: 22px; height: 22px; flex: none; border: 1px solid var(--border-muted); }
+        .theme-option .check { margin-left: auto; font-weight: 900; visibility: hidden; }
+        .theme-option.selected .check { visibility: visible; }
+        .theme-option.selected { font-weight: 900; }
+        body.theme-victorian .theme-option { font-family: 'Cinzel Decorative', serif; font-size: .78rem; }
+        body.theme-floating .theme-btn { border-radius: 14px !important; border-color: rgba(37, 99, 235, .45); box-shadow: 0 10px 24px -8px rgba(37, 99, 235, .35); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+        body.theme-floating .theme-menu { border-radius: 16px !important; border-color: rgba(15, 23, 42, .1); box-shadow: 0 18px 40px rgba(15, 23, 42, .18); }
+        body.theme-floating .theme-option { border-radius: 10px !important; }
+        /* Aire a la derecha de la cabecera para que el cuadradito no tape
+           la insignia, también en móvil */
+        header#main-header .max-w-7xl { padding-right: 4.6rem; }
+        @media (max-width: 640px) {
+            .theme-picker { top: .55rem; right: .55rem; }
+            .theme-btn { width: 44px; height: 44px; }
+            .theme-menu { top: 52px; }
+            header#main-header .max-w-7xl { padding-right: 4rem; }
         }
 
         /* Ajustes específicos de contraste y refinamiento en tema Floating */
@@ -736,8 +735,23 @@
     </div>
 
     <!-- ==========================================================================
-         BARRA SUPERIOR HUD / TELEMETRÍA + SELECTOR DE ESTILO EN TIEMPO REAL
+         BARRA SUPERIOR HUD / TELEMETRÍA (el estilo se elige en el cuadradito de la esquina)
          ========================================================================== -->
+    <!-- Selector de estilo: cuadradito en la esquina superior derecha -->
+    <div class="theme-picker">
+        <button class="theme-btn" id="themeBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Elegir estilo de frontend" title="Elegir estilo de frontend">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 3 21 8 12 13 3 8Z"/><path d="M3 12.5 12 17.5 21 12.5"/><path d="M3 17 12 22 21 17"/>
+            </svg>
+        </button>
+        <div class="theme-menu" id="themeMenu" role="menu" aria-label="Estilos de frontend">
+            <p>Estilo</p>
+            <button class="theme-option selected" id="btn-style-cyber" type="button" role="menuitemradio" aria-checked="true" data-style="cyber" title="Cambiar a interfaz Cyberpunk Neobrutalista"><span class="swatch" style="background:linear-gradient(135deg,#050505 50%,#00ff41 50%)"></span>⚡ CYBER_NEOBRUTAL<span class="check">✓</span></button>
+            <button class="theme-option" id="btn-style-victorian" type="button" role="menuitemradio" aria-checked="false" data-style="victorian" title="Cambiar a tratado científico Victoriano Siglo XIX"><span class="swatch" style="background:linear-gradient(135deg,#f5eedc 50%,#6b1d2f 50%)"></span>❦ VICTORIANO_XIX<span class="check">✓</span></button>
+            <button class="theme-option" id="btn-style-floating" type="button" role="menuitemradio" aria-checked="false" data-style="floating" title="Cambiar a interfaz luminosa de Composición Flotante"><span class="swatch" style="background:linear-gradient(135deg,#f4f6fb 50%,#2563eb 50%)"></span>☁ FLOATING_UI<span class="check">✓</span></button>
+        </div>
+    </div>
+
     <header id="main-header" class="border-b-4 border-neon-green bg-void-black sticky top-0 z-40 transition-all duration-300">
         <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
             <div class="flex items-center gap-3">
@@ -747,20 +761,6 @@
                 <span id="sys-status-badge" class="hidden xl:inline-block text-xs text-electric-green border border-dark-green px-2 py-1 bg-card-black floating-pill-tag">
                     [SYS.ONLINE // C = 299,792,458 M/S]
                 </span>
-            </div>
-
-            <!-- Selector Interactivo de Estilo de Frontend (3 Estilos en Tiempo Real) -->
-            <div class="style-switcher-group flex flex-wrap items-center gap-1.5 bg-panel-black border-2 border-dark-green p-1" role="group" aria-label="Selector de estilo visual">
-                <span class="text-[10px] font-bold px-1.5 hidden sm:inline text-electric-green uppercase">ESTILO:</span>
-                <button id="btn-style-cyber" class="style-switcher-btn selected" title="Cambiar a interfaz Cyberpunk Neobrutalista">
-                    ⚡ CYBER_NEOBRUTAL
-                </button>
-                <button id="btn-style-victorian" class="style-switcher-btn" title="Cambiar a tratado científico Victoriano Siglo XIX">
-                    ❦ VICTORIANO_XIX
-                </button>
-                <button id="btn-style-floating" class="style-switcher-btn" title="Cambiar a interfaz luminosa de Composición Flotante">
-                    ☁ FLOATING_UI
-                </button>
             </div>
 
         </div>
@@ -2221,14 +2221,16 @@
             // Limpiar clases y atributos de tema previos
             body.classList.remove('theme-cyber', 'theme-victorian', 'theme-floating');
             body.removeAttribute('data-theme');
-            btnStyleCyber.classList.remove('selected');
-            btnStyleVictorian.classList.remove('selected');
-            btnStyleFloating.classList.remove('selected');
+            [btnStyleCyber, btnStyleVictorian, btnStyleFloating].forEach(b => {
+                b.classList.remove('selected');
+                b.setAttribute('aria-checked', 'false');
+            });
 
             if (themeName === 'victorian') {
                 body.classList.add('theme-victorian');
                 body.setAttribute('data-theme', 'victorian');
                 btnStyleVictorian.classList.add('selected');
+                btnStyleVictorian.setAttribute('aria-checked', 'true');
 
                 document.getElementById('brand-badge').textContent = 'ROYAL SOCIETY // MAXWELL MDCCCLXV';
                 document.getElementById('sys-status-badge').textContent = '[PHILOSOPHICAL TRANSACTIONS • A.D. 1865]';
@@ -2241,6 +2243,7 @@
                 body.classList.add('theme-floating');
                 body.setAttribute('data-theme', 'floating');
                 btnStyleFloating.classList.add('selected');
+                btnStyleFloating.setAttribute('aria-checked', 'true');
 
                 document.getElementById('brand-badge').textContent = 'WaveLab Studio 3D';
                 document.getElementById('sys-status-badge').textContent = 'Motor Físico Activo • c = 2.998 × 10⁸ m/s';
@@ -2253,6 +2256,7 @@
                 body.classList.add('theme-cyber');
                 body.setAttribute('data-theme', 'cyber');
                 btnStyleCyber.classList.add('selected');
+                btnStyleCyber.setAttribute('aria-checked', 'true');
 
                 document.getElementById('brand-badge').textContent = 'EM_WAVE_SIM_v2.6';
                 document.getElementById('sys-status-badge').textContent = '[SYS.ONLINE // C = 299,792,458 M/S]';
@@ -2264,9 +2268,36 @@
             }
         }
 
-        btnStyleCyber.addEventListener('click', () => setFrontendStyle('cyber'));
-        btnStyleVictorian.addEventListener('click', () => setFrontendStyle('victorian'));
-        btnStyleFloating.addEventListener('click', () => setFrontendStyle('floating'));
+        // Cuadradito de la esquina: menú de estilos, cierra al tocar
+        // fuera o con Escape, y la elección se recuerda entre visitas.
+        const themeBtn = document.getElementById('themeBtn');
+        const themeMenu = document.getElementById('themeMenu');
+        const closeThemeMenu = () => {
+            themeMenu.classList.remove('open');
+            themeBtn.setAttribute('aria-expanded', 'false');
+        };
+        themeBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const open = themeMenu.classList.toggle('open');
+            themeBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        });
+        document.addEventListener('click', (e) => {
+            if (!themeMenu.contains(e.target)) closeThemeMenu();
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeThemeMenu();
+        });
+        [btnStyleCyber, btnStyleVictorian, btnStyleFloating].forEach(btn => {
+            btn.addEventListener('click', () => {
+                setFrontendStyle(btn.dataset.style);
+                try { localStorage.setItem('ondas-electromagneticas-estilo', btn.dataset.style); } catch (e) {}
+                closeThemeMenu();
+            });
+        });
+        try {
+            const savedStyle = localStorage.getItem('ondas-electromagneticas-estilo');
+            if (['cyber', 'victorian', 'floating'].includes(savedStyle)) setFrontendStyle(savedStyle);
+        } catch (e) {}
 
 
         /**
