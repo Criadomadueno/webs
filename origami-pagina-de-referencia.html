@@ -1,0 +1,1514 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ORIGAMI CRAFT // Paper UI & Interactive Studio</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Fraunces (Editorial Serif), Plus Jakarta Sans (Clean UI), JetBrains Mono (Technical Crease Specs) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,400&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            paperBase: '#F7F3EB',
+            paperCard: '#FFFFFF',
+            paperWarm: '#EFE9DC',
+            paperEdge: '#DFD7C8',
+            inkDark: '#1E1E24',
+            inkMuted: '#5C5B66',
+            origamiCoral: '#E85D4A',
+            origamiTeal: '#2A9D8F',
+            origamiGold: '#E9C46A',
+            origamiCobalt: '#3D5A80',
+          },
+          fontFamily: {
+            serif: ['"Fraunces"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    :root {
+      --paper-base: #F7F3EB;
+      --paper-card: #FFFFFF;
+      --paper-warm: #EFE9DC;
+      --paper-edge: #DFD7C8;
+      --ink-dark: #1E1E24;
+      --coral: #E85D4A;
+      --teal: #2A9D8F;
+      --gold: #E9C46A;
+      --cobalt: #3D5A80;
+      --ease-fold: cubic-bezier(0.22, 1, 0.36, 1);
+      --shadow-multiplier: 1;
+    }
+
+    /* High-depth mode toggle state */
+    body.deep-folds {
+      --shadow-multiplier: 1.75;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      background-color: var(--paper-base);
+      color: var(--ink-dark);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+    }
+
+    @media (min-width: 768px) {
+      html, body {
+        width: 100vw;
+        height: 100vh;
+        overflow: hidden;
+      }
+    }
+
+    /* Subtle tactile cardstock grain overlay */
+    .paper-grain::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 60;
+      opacity: 0.25;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='paperNoise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23paperNoise)' opacity='0.22'/%3E%3C/svg%3E");
+    }
+
+    /* =========================================================================
+       1. LEFT NAVIGATION RAIL & SMALL SQUARE FOLDED-PAPER BUTTONS
+       ========================================================================= */
+    .app-shell {
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      min-height: 100vh;
+    }
+
+    @media (min-width: 768px) {
+      .app-shell {
+        flex-direction: row;
+        width: 100vw;
+        height: 100vh;
+      }
+    }
+
+    .nav-rail {
+      background: linear-gradient(180deg, #EFE9DC 0%, #E7DFCF 100%);
+      border-bottom: 1.5px solid rgba(30, 30, 36, 0.12);
+      z-index: 40;
+      box-shadow: 0 4px 16px rgba(30, 30, 36, 0.08);
+    }
+
+    @media (min-width: 768px) {
+      .nav-rail {
+        width: 76px;
+        min-width: 76px;
+        height: 100vh;
+        border-bottom: none;
+        border-right: 1.5px solid rgba(30, 30, 36, 0.14);
+        box-shadow: calc(6px * var(--shadow-multiplier)) 0 calc(20px * var(--shadow-multiplier)) rgba(30, 30, 36, 0.1);
+      }
+    }
+
+    /* Small Square Origami Tile Button (48x48 / 50x50) */
+    .origami-sq-btn {
+      position: relative;
+      width: 48px;
+      height: 48px;
+      border-radius: 6px;
+      background: #FFFFFF;
+      border: 1.5px solid rgba(30, 30, 36, 0.16);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.45s var(--ease-fold), box-shadow 0.45s var(--ease-fold), background-color 0.35s ease, border-color 0.35s ease;
+      box-shadow:
+        0 calc(3px * var(--shadow-multiplier)) calc(6px * var(--shadow-multiplier)) rgba(30, 30, 36, 0.1),
+        inset 0 -2px 0 rgba(30, 30, 36, 0.06);
+      overflow: hidden;
+    }
+
+    /* Diagonal Paper Crease Sheen across the square tile */
+    .origami-sq-btn::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.7) 0%, rgba(255, 255, 255, 0) 49%, rgba(30, 30, 36, 0.05) 50%, rgba(30, 30, 36, 0.01) 100%);
+      pointer-events: none;
+    }
+
+    /* Folded Triangular Dog-Ear Flap on Top-Right Corner of Square Button */
+    .origami-sq-btn::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 0;
+      height: 0;
+      border-style: solid;
+      border-width: 0 11px 11px 0;
+      border-color: transparent #E7DFCF transparent transparent;
+      box-shadow: -1.5px 1.5px 2.5px rgba(30, 30, 36, 0.18);
+      transition: border-width 0.35s var(--ease-fold), border-color 0.35s ease;
+    }
+
+    .origami-sq-btn:hover {
+      transform: translateY(-2px) scale(1.04);
+      box-shadow:
+        0 calc(8px * var(--shadow-multiplier)) calc(14px * var(--shadow-multiplier)) rgba(30, 30, 36, 0.15),
+        inset 0 -2px 0 rgba(30, 30, 36, 0.08);
+    }
+
+    .origami-sq-btn:hover::after {
+      border-width: 0 15px 15px 0;
+    }
+
+    /* Active State: Button pops out and shifts color to vivid origami paper */
+    .origami-sq-btn.is-active {
+      transform: translateX(3px) scale(1.06);
+      border-color: #1E1E24;
+      color: #FFFFFF;
+      box-shadow:
+        -3px calc(6px * var(--shadow-multiplier)) calc(14px * var(--shadow-multiplier)) rgba(30, 30, 36, 0.22),
+        inset 0 -2px 0 rgba(0, 0, 0, 0.18);
+    }
+
+    .origami-sq-btn.is-active[data-accent="coral"] {
+      background-color: #E85D4A;
+    }
+    .origami-sq-btn.is-active[data-accent="teal"] {
+      background-color: #2A9D8F;
+    }
+    .origami-sq-btn.is-active[data-accent="gold"] {
+      background-color: #E9C46A;
+      color: #1E1E24;
+    }
+    .origami-sq-btn.is-active[data-accent="cobalt"] {
+      background-color: #3D5A80;
+    }
+
+    .origami-sq-btn.is-active::after {
+      border-width: 0 14px 14px 0;
+      border-color: transparent rgba(255, 255, 255, 0.38) transparent transparent;
+    }
+
+    /* =========================================================================
+       2. HORIZONTAL ACCORDION PANELS (SPLIT-SCREEN BLADE LAYOUT)
+       ========================================================================= */
+    .accordion-stage {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      width: 100%;
+    }
+
+    @media (min-width: 768px) {
+      .accordion-stage {
+        flex-direction: row;
+        height: 100vh;
+        overflow: hidden;
+      }
+    }
+
+    .paper-panel {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      background-color: var(--paper-base);
+      border-bottom: 1.5px solid rgba(30, 30, 36, 0.12);
+      transition: flex 0.72s var(--ease-fold), background-color 0.45s ease, box-shadow 0.72s var(--ease-fold);
+      overflow: hidden;
+    }
+
+    @media (min-width: 768px) {
+      .paper-panel {
+        flex-direction: row;
+        flex: 0 0 60px;
+        height: 100vh;
+        border-bottom: none;
+        border-left: 1.5px solid rgba(30, 30, 36, 0.14);
+        /* Directional layered paper cast shadow */
+        box-shadow:
+          calc(-8px * var(--shadow-multiplier)) 0 calc(20px * var(--shadow-multiplier)) -6px rgba(30, 30, 36, 0.14),
+          inset calc(10px * var(--shadow-multiplier)) 0 calc(16px * var(--shadow-multiplier)) -12px rgba(30, 30, 36, 0.18);
+      }
+
+      .paper-panel.is-active {
+        flex: 1 1 auto;
+        background-color: #F7F3EB;
+        box-shadow:
+          calc(-14px * var(--shadow-multiplier)) 0 calc(30px * var(--shadow-multiplier)) -8px rgba(30, 30, 36, 0.2),
+          inset calc(14px * var(--shadow-multiplier)) 0 calc(22px * var(--shadow-multiplier)) -14px rgba(30, 30, 36, 0.12);
+      }
+
+      .paper-panel:not(.is-active):hover {
+        flex: 0 0 72px;
+        background-color: #EFE9DC;
+      }
+    }
+
+    /* Collapsed Accordion Spine Strip */
+    .panel-spine {
+      cursor: pointer;
+      user-select: none;
+      position: relative;
+      z-index: 20;
+      background: linear-gradient(180deg, rgba(255,255,255,0.65) 0%, rgba(239,233,220,0.85) 100%);
+      transition: background-color 0.35s ease;
+    }
+
+    @media (min-width: 768px) {
+      .panel-spine {
+        width: 60px;
+        min-width: 60px;
+        height: 100%;
+        border-right: 1px dashed rgba(30, 30, 36, 0.16);
+      }
+    }
+
+    .vertical-spine-title {
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+    }
+
+    /* Folded Corner Triangle Accent on Spine Top */
+    .spine-corner-flap {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 0;
+      height: 0;
+      border-style: solid;
+      border-width: 0 16px 16px 0;
+      border-color: transparent rgba(30, 30, 36, 0.12) transparent transparent;
+      transition: border-color 0.4s ease;
+    }
+
+    .paper-panel.is-active .spine-corner-flap[data-accent="coral"] {
+      border-color: transparent #E85D4A transparent transparent;
+    }
+    .paper-panel.is-active .spine-corner-flap[data-accent="teal"] {
+      border-color: transparent #2A9D8F transparent transparent;
+    }
+    .paper-panel.is-active .spine-corner-flap[data-accent="gold"] {
+      border-color: transparent #E9C46A transparent transparent;
+    }
+    .paper-panel.is-active .spine-corner-flap[data-accent="cobalt"] {
+      border-color: transparent #3D5A80 transparent transparent;
+    }
+
+    /* Panel Inner Scrollable Content */
+    .panel-body {
+      flex: 1;
+      opacity: 0;
+      transform: translateX(18px);
+      transition: opacity 0.55s var(--ease-fold), transform 0.68s var(--ease-fold), max-height 0.65s var(--ease-fold);
+      pointer-events: none;
+      max-height: 0;
+      overflow: hidden;
+    }
+
+    .paper-panel.is-active .panel-body {
+      opacity: 1;
+      transform: translateX(0);
+      pointer-events: auto;
+      max-height: 4000px;
+    }
+
+    @media (min-width: 768px) {
+      .panel-body {
+        max-height: none;
+        height: 100vh;
+        overflow-y: auto;
+        min-width: 540px;
+      }
+    }
+
+    /* Custom Paper Scrollbar */
+    .panel-body::-webkit-scrollbar {
+      width: 6px;
+    }
+    .panel-body::-webkit-scrollbar-track {
+      background: rgba(223, 215, 200, 0.45);
+    }
+    .panel-body::-webkit-scrollbar-thumb {
+      background: rgba(30, 30, 36, 0.25);
+      border-radius: 3px;
+    }
+    .panel-body::-webkit-scrollbar-thumb:hover {
+      background: #E85D4A;
+    }
+
+    /* =========================================================================
+       3. TACTILE ORIGAMI UI COMPONENTS (DOG-EAR CARDS, CREASE BUTTONS, SWITCHES)
+       ========================================================================= */
+    .origami-card {
+      position: relative;
+      background: #FFFFFF;
+      border: 1.5px solid rgba(30, 30, 36, 0.14);
+      border-radius: 8px;
+      box-shadow:
+        0 calc(8px * var(--shadow-multiplier)) calc(20px * var(--shadow-multiplier)) -6px rgba(30, 30, 36, 0.12),
+        0 2px 4px rgba(30, 30, 36, 0.05);
+      transition: transform 0.45s var(--ease-fold), box-shadow 0.45s var(--ease-fold);
+      overflow: hidden;
+    }
+
+    .origami-card:hover {
+      transform: translateY(-3px);
+      box-shadow:
+        0 calc(14px * var(--shadow-multiplier)) calc(28px * var(--shadow-multiplier)) -8px rgba(30, 30, 36, 0.16),
+        0 4px 8px rgba(30, 30, 36, 0.06);
+    }
+
+    /* Folded Dog-Ear Corner */
+    .dog-ear-corner {
+      position: relative;
+    }
+    .dog-ear-corner::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 0;
+      height: 0;
+      border-style: solid;
+      border-width: 0 24px 24px 0;
+      border-color: transparent #F7F3EB transparent transparent;
+      box-shadow: -3px 3px 5px rgba(30, 30, 36, 0.14);
+      transition: border-width 0.35s var(--ease-fold);
+      pointer-events: none;
+    }
+    .dog-ear-corner:hover::after {
+      border-width: 0 32px 32px 0;
+    }
+
+    /* Tactile 3D Paper Push Button */
+    .paper-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      font-weight: 600;
+      border-radius: 6px;
+      border: 1.5px solid #1E1E24;
+      box-shadow: 0 4px 0 #1E1E24, 0 6px 12px rgba(30, 30, 36, 0.15);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, background-color 0.25s ease;
+      cursor: pointer;
+    }
+    .paper-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 5px 0 #1E1E24, 0 8px 16px rgba(30, 30, 36, 0.18);
+    }
+    .paper-btn:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 #1E1E24, 0 2px 4px rgba(30, 30, 36, 0.12);
+    }
+
+    /* Origami Folded Switch */
+    .origami-switch {
+      width: 56px;
+      height: 30px;
+      background: #EFE9DC;
+      border: 1.5px solid #1E1E24;
+      border-radius: 6px;
+      position: relative;
+      cursor: pointer;
+      transition: background-color 0.35s var(--ease-fold);
+      box-shadow: inset 0 2px 4px rgba(30, 30, 36, 0.12);
+    }
+    .origami-switch[aria-checked="true"] {
+      background: #2A9D8F;
+    }
+    .origami-switch-flap {
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 22px;
+      height: 22px;
+      background: #FFFFFF;
+      border: 1.5px solid #1E1E24;
+      border-radius: 4px;
+      box-shadow: 2px 2px 0 rgba(30, 30, 36, 0.2);
+      transition: transform 0.38s var(--ease-fold);
+    }
+    .origami-switch[aria-checked="true"] .origami-switch-flap {
+      transform: translateX(26px) rotate(90deg);
+    }
+
+    /* Inner Accordion FAQ Item */
+    .faq-fold-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.45s var(--ease-fold), padding 0.45s var(--ease-fold);
+    }
+    .faq-fold-item.is-open .faq-fold-content {
+      max-height: 260px;
+    }
+    .faq-fold-item.is-open .faq-chevron {
+      transform: rotate(180deg);
+    }
+  </style>
+</head>
+<body class="paper-grain">
+
+  <div class="app-shell">
+
+    <!-- =====================================================================
+         LEFT NAVIGATION RAIL WITH SMALL SQUARE FOLDED-PAPER BUTTONS
+         ===================================================================== -->
+    <nav class="nav-rail flex md:flex-col items-center justify-between px-4 py-2.5 md:py-5 md:px-0 select-none" aria-label="Navegación Principal Origami">
+      
+      <!-- Top Brand Folded Emblem -->
+      <div class="flex items-center gap-2.5 md:flex-col">
+        <button onclick="activateSection(0)" title="ORIGAMI CRAFT — Inicio" class="w-11 h-11 rounded-md bg-inkDark text-paperBase flex items-center justify-center shadow-md hover:scale-105 transition-transform relative overflow-hidden">
+          <svg viewBox="0 0 36 36" class="w-6 h-6" fill="none">
+            <polygon points="6,26 18,6 30,26 18,21" fill="#E85D4A"/>
+            <polygon points="18,6 30,26 18,21" fill="#F7F3EB"/>
+            <polygon points="6,26 18,21 18,30" fill="#2A9D8F"/>
+            <line x1="18" y1="6" x2="18" y2="30" stroke="#1E1E24" stroke-width="1.2"/>
+          </svg>
+        </button>
+        <span class="md:hidden font-serif font-bold text-base tracking-tight">ORIGAMI CRAFT</span>
+      </div>
+
+      <!-- Center Stack of Small Square Folded-Paper Buttons -->
+      <div class="flex md:flex-col items-center gap-2.5 sm:gap-3.5" role="tablist">
+        
+        <!-- Square Button 01: Estudio & UI Kit -->
+        <button class="origami-sq-btn is-active" data-index="0" data-accent="coral" role="tab" aria-selected="true" title="01 · Estudio & Paper UI Kit">
+          <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8">
+            <polygon points="4,16 12,4 20,16 12,13" stroke-linejoin="round"/>
+            <line x1="12" y1="4" x2="12" y2="20" stroke-dasharray="2 2"/>
+          </svg>
+        </button>
+
+        <!-- Square Button 02: Catálogo de Pliegues -->
+        <button class="origami-sq-btn" data-index="1" data-accent="teal" role="tab" aria-selected="false" title="02 · Catálogo de Pliegues">
+          <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8">
+            <polygon points="3,18 9,7 15,15 21,6 21,18" stroke-linejoin="round"/>
+            <line x1="9" y1="7" x2="9" y2="18" stroke-dasharray="2 2"/>
+            <line x1="15" y1="15" x2="15" y2="18"/>
+          </svg>
+        </button>
+
+        <!-- Square Button 03: Laboratorio de Doblez -->
+        <button class="origami-sq-btn" data-index="2" data-accent="gold" role="tab" aria-selected="false" title="03 · Laboratorio de Doblez 3D">
+          <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8">
+            <polygon points="12,3 21,9 18,20 6,20 3,9" stroke-linejoin="round"/>
+            <polyline points="3,9 12,13 21,9"/>
+            <line x1="12" y1="13" x2="12" y2="20"/>
+          </svg>
+        </button>
+
+        <!-- Square Button 04: Componentes & Tokens -->
+        <button class="origami-sq-btn" data-index="3" data-accent="cobalt" role="tab" aria-selected="false" title="04 · Tokens & Sistema de Papel">
+          <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8">
+            <rect x="4" y="4" width="16" height="16" rx="2"/>
+            <polyline points="14,4 14,10 20,10"/>
+            <line x1="8" y1="14" x2="16" y2="14"/>
+          </svg>
+        </button>
+
+      </div>
+
+      <!-- Bottom Depth / Elevation Shadow Toggle Square Button -->
+      <div class="flex items-center gap-2 md:flex-col">
+        <button id="btn-toggle-depth" title="Alternar Relieve de Sombra (Pliegue Plano / Profundo)" class="w-10 h-10 rounded-md bg-paperCard border border-inkDark/20 flex items-center justify-center text-inkDark hover:bg-origamiGold/40 transition-colors shadow-sm">
+          <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2">
+            <polygon points="12,2 22,8 12,14 2,8"/>
+            <polyline points="2,14 12,20 22,14"/>
+          </svg>
+        </button>
+        <span id="depth-badge" class="hidden md:block font-mono text-[9px] text-inkMuted tracking-wider uppercase">RELIEVE 1X</span>
+      </div>
+
+    </nav>
+
+    <!-- =====================================================================
+         HORIZONTAL ACCORDION PANELS STAGE
+         ===================================================================== -->
+    <main class="accordion-stage">
+
+      <!-- ===================================================================
+           PANEL 01: ESTUDIO & PAPER UI KIT PLAYGROUND
+           =================================================================== -->
+      <section class="paper-panel is-active" data-panel="0">
+        <!-- Collapsed Vertical Spine -->
+        <div class="panel-spine flex md:flex-col items-center justify-between px-4 py-3 md:py-6 md:px-0" role="button" tabindex="0">
+          <div class="spine-corner-flap" data-accent="coral"></div>
+          <div class="flex md:flex-col items-center gap-2.5">
+            <span class="font-mono text-xs font-bold text-origamiCoral">01</span>
+            <span class="w-3 md:w-0.5 h-0.5 md:h-4 bg-origamiCoral"></span>
+            <span class="md:hidden font-serif font-bold text-base">Estudio & Paper UI Kit</span>
+          </div>
+          <div class="hidden md:flex flex-1 items-center justify-center py-4">
+            <span class="vertical-spine-title font-serif text-base font-bold tracking-[0.16em] uppercase text-inkDark whitespace-nowrap">
+              01 · Estudio & Paper UI Kit
+            </span>
+          </div>
+          <span class="font-mono text-xs text-inkMuted panel-chevron">−</span>
+        </div>
+
+        <!-- Expanded Panel Content -->
+        <div class="panel-body p-6 sm:p-8 lg:p-10">
+          <div class="max-w-4xl mx-auto">
+            
+            <!-- Top Breadcrumb Bar -->
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-dashed border-inkDark/20">
+              <div class="flex items-center gap-2">
+                <span class="px-2 py-0.5 text-[11px] font-mono font-semibold bg-origamiCoral text-white rounded">ORIGAMI CRAFT v2.4</span>
+                <span class="font-mono text-xs text-inkMuted">SISTEMA DE INTERFAZ PLEGADA</span>
+              </div>
+              <span class="font-mono text-xs text-inkMuted">CARTOULINA 240G // MARFIL CÁLIDO</span>
+            </div>
+
+            <!-- Hero Paper Sculpture Banner -->
+            <div class="mt-6 grid grid-cols-1 lg:grid-cols-12 gap-7 items-center">
+              <div class="lg:col-span-7">
+                <h1 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold leading-[1.1] text-inkDark">
+                  Interfaces táctiles esculpidas en <span class="text-origamiCoral italic font-normal">papel doblado</span>.
+                </h1>
+                <p class="mt-4 text-sm sm:text-base text-inkMuted leading-relaxed">
+                  Combinamos una barra de navegación lateral de mosaicos cuadrados con paneles acordeón articulados. Cada botón, tarjeta y pestaña responde con la física, las sombras proyectadas y los pliegues en montaña y valle del papercraft artesanal.
+                </p>
+
+                <div class="mt-6 flex flex-wrap gap-3">
+                  <button onclick="activateSection(1)" class="paper-btn px-5 py-2.5 bg-origamiCoral text-white text-xs font-mono uppercase tracking-wider">
+                    Explorar Piezas Origami →
+                  </button>
+                  <button onclick="activateSection(2)" class="paper-btn px-5 py-2.5 bg-paperCard text-inkDark text-xs font-mono uppercase tracking-wider">
+                    Abrir Simulador de Doblez
+                  </button>
+                </div>
+              </div>
+
+              <!-- Geometric Origami Crane Illustration Card -->
+              <div class="lg:col-span-5">
+                <div class="origami-card dog-ear-corner p-5 bg-paperWarm/70">
+                  <div class="flex items-center justify-between font-mono text-[10px] text-inkMuted mb-2">
+                    <span>ESCULTURA // GRULLA TSURU</span>
+                    <span class="text-origamiCoral font-semibold">14 FACETAS</span>
+                  </div>
+                  <svg viewBox="0 0 260 200" class="w-full h-auto bg-paperCard rounded border border-inkDark/10 p-2">
+                    <!-- Decorative Sun Circle -->
+                    <circle cx="185" cy="58" r="28" fill="#E9C46A" fill-opacity="0.45"/>
+                    <!-- Left Wing -->
+                    <polygon points="125,112 52,42 108,125" fill="#E85D4A" stroke="#1E1E24" stroke-width="1.4" stroke-linejoin="round"/>
+                    <!-- Tail -->
+                    <polygon points="108,125 32,96 95,142" fill="#3D5A80" stroke="#1E1E24" stroke-width="1.4" stroke-linejoin="round"/>
+                    <!-- Body Center Facet -->
+                    <polygon points="108,125 155,112 135,152 95,142" fill="#FFFFFF" stroke="#1E1E24" stroke-width="1.4" stroke-linejoin="round"/>
+                    <!-- Right Back Wing -->
+                    <polygon points="128,112 165,32 155,112" fill="#2A9D8F" stroke="#1E1E24" stroke-width="1.4" stroke-linejoin="round"/>
+                    <!-- Neck & Head -->
+                    <polygon points="155,112 204,68 186,120" fill="#EFE9DC" stroke="#1E1E24" stroke-width="1.4" stroke-linejoin="round"/>
+                    <polygon points="204,68 232,76 198,84" fill="#E85D4A" stroke="#1E1E24" stroke-width="1.4" stroke-linejoin="round"/>
+                    <!-- Crease Dashed Accent -->
+                    <line x1="108" y1="125" x2="155" y2="112" stroke="#1E1E24" stroke-width="1.2" stroke-dasharray="3 2"/>
+                  </svg>
+                </div>
+              </div>
+            </div>
+
+            <!-- Interactive Paper UI Kit Playground -->
+            <div class="mt-9">
+              <div class="flex items-center justify-between mb-4">
+                <h2 class="font-serif text-xl sm:text-2xl font-bold">Banco de Pruebas // Componentes Papercraft</h2>
+                <span id="ui-playground-status" class="font-mono text-xs px-2.5 py-1 rounded bg-paperWarm border border-inkDark/15 text-inkDark">
+                  ESTADO: LISTO PARA INTERACTUAR
+                </span>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                
+                <!-- Widget 1: Square Tile Buttons Matrix -->
+                <div class="origami-card p-5">
+                  <span class="font-mono text-[10px] text-origamiCoral font-semibold uppercase">01 // MOSAICOS CUADRADOS</span>
+                  <h3 class="font-serif text-lg font-bold mt-1">Botones de Pliegue Rápido</h3>
+                  <p class="text-xs text-inkMuted mt-1 mb-4">Pulsa los botones cuadrados para probar su rebote táctil y esquina doblada.</p>
+                  <div class="flex items-center gap-3">
+                    <button onclick="triggerPlaygroundFeedback('Mosaico Coral activado (Pliegue Monte)')" class="origami-sq-btn !bg-origamiCoral !text-white" title="Mosaico Coral">
+                      <span class="font-mono text-xs font-bold">山</span>
+                    </button>
+                    <button onclick="triggerPlaygroundFeedback('Mosaico Turquesa activado (Pliegue Valle)')" class="origami-sq-btn !bg-origamiTeal !text-white" title="Mosaico Turquesa">
+                      <span class="font-mono text-xs font-bold">谷</span>
+                    </button>
+                    <button onclick="triggerPlaygroundFeedback('Mosaico Ocre activado (Sello Dorado)')" class="origami-sq-btn !bg-origamiGold !text-inkDark" title="Mosaico Ocre">
+                      <span class="font-mono text-xs font-bold">折</span>
+                    </button>
+                    <button onclick="triggerPlaygroundFeedback('Mosaico Cobalto activado (Base Cuadrada)')" class="origami-sq-btn !bg-origamiCobalt !text-white" title="Mosaico Cobalto">
+                      <span class="font-mono text-xs font-bold">紙</span>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Widget 2: Folded Switches & Badges -->
+                <div class="origami-card p-5">
+                  <span class="font-mono text-[10px] text-origamiTeal font-semibold uppercase">02 // INTERRUPTORES PLEGADOS</span>
+                  <h3 class="font-serif text-lg font-bold mt-1">Solapas Mecánicas</h3>
+                  <p class="text-xs text-inkMuted mt-1 mb-4">Interruptores con pestaña rotatoria de 90° y etiquetas de papel doblado.</p>
+                  <div class="space-y-3">
+                    <div class="flex items-center justify-between">
+                      <span class="text-xs font-medium">Líneas de Pliegue</span>
+                      <button type="button" role="switch" aria-checked="true" onclick="togglePaperSwitch(this, 'Guías de pliegue')" class="origami-switch">
+                        <span class="origami-switch-flap"></span>
+                      </button>
+                    </div>
+                    <div class="flex items-center justify-between">
+                      <span class="text-xs font-medium">Sombra Proyectada</span>
+                      <button type="button" role="switch" aria-checked="false" onclick="togglePaperSwitch(this, 'Sombra ambiental')" class="origami-switch">
+                        <span class="origami-switch-flap"></span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Widget 3: Origami Ribbon Tags -->
+                <div class="origami-card dog-ear-corner p-5">
+                  <span class="font-mono text-[10px] text-origamiCobalt font-semibold uppercase">03 // ETIQUETAS & SELLOS</span>
+                  <h3 class="font-serif text-lg font-bold mt-1">Marcadores de Papel</h3>
+                  <p class="text-xs text-inkMuted mt-1 mb-4">Badges con cortes en cola de golondrina y esquinas recortadas.</p>
+                  <div class="flex flex-wrap gap-2">
+                    <button onclick="triggerPlaygroundFeedback('Etiqueta seleccionada: PAPEL WASHI')" class="px-3 py-1.5 text-xs font-mono font-semibold bg-origamiCoral/15 text-origamiCoral border border-origamiCoral/40 rounded hover:bg-origamiCoral hover:text-white transition-colors">
+                      #WASHI-120G
+                    </button>
+                    <button onclick="triggerPlaygroundFeedback('Etiqueta seleccionada: SIN PEGAMENTO')" class="px-3 py-1.5 text-xs font-mono font-semibold bg-origamiTeal/15 text-origamiTeal border border-origamiTeal/40 rounded hover:bg-origamiTeal hover:text-white transition-colors">
+                      #SIN-ADHESIVO
+                    </button>
+                    <button onclick="triggerPlaygroundFeedback('Etiqueta seleccionada: LOW-POLY')" class="px-3 py-1.5 text-xs font-mono font-semibold bg-origamiGold/30 text-inkDark border border-inkDark/20 rounded hover:bg-origamiGold transition-colors">
+                      #LOW-POLY-UI
+                    </button>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           PANEL 02: CATÁLOGO DE PLIEGUES (GALERÍA INTERACTIVA CON DIAGRAMA)
+           =================================================================== -->
+      <section class="paper-panel" data-panel="1">
+        <!-- Collapsed Vertical Spine -->
+        <div class="panel-spine flex md:flex-col items-center justify-between px-4 py-3 md:py-6 md:px-0" role="button" tabindex="0">
+          <div class="spine-corner-flap" data-accent="teal"></div>
+          <div class="flex md:flex-col items-center gap-2.5">
+            <span class="font-mono text-xs font-bold text-origamiTeal">02</span>
+            <span class="w-3 md:w-0.5 h-0.5 md:h-4 bg-origamiTeal"></span>
+            <span class="md:hidden font-serif font-bold text-base">Catálogo de Pliegues</span>
+          </div>
+          <div class="hidden md:flex flex-1 items-center justify-center py-4">
+            <span class="vertical-spine-title font-serif text-base font-bold tracking-[0.16em] uppercase text-inkDark whitespace-nowrap">
+              02 · Catálogo de Pliegues
+            </span>
+          </div>
+          <span class="font-mono text-xs text-inkMuted panel-chevron">+</span>
+        </div>
+
+        <!-- Expanded Panel Content -->
+        <div class="panel-body p-6 sm:p-8 lg:p-10">
+          <div class="max-w-4xl mx-auto">
+            
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-dashed border-inkDark/20">
+              <span class="font-mono text-xs text-origamiTeal font-semibold uppercase">ARCHIVO DE FIGURAS FACETADAS</span>
+              <span class="font-mono text-xs text-inkMuted">PULSA "VER DIAGRAMA" EN CADA PIEZA</span>
+            </div>
+
+            <div class="mt-6 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+              <div>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-inkDark">Catálogo de Piezas Origami</h2>
+                <p class="mt-1.5 text-sm text-inkMuted">
+                  Explora figuras geométricas y despliega el reverso de cada tarjeta para inspeccionar su patrón de dobleces en montaña y valle.
+                </p>
+              </div>
+
+              <!-- Filter Buttons -->
+              <div class="flex flex-wrap gap-1.5">
+                <button class="cat-filter-btn px-3 py-1.5 text-xs font-mono font-semibold rounded bg-inkDark text-white" data-cat="all">TODAS</button>
+                <button class="cat-filter-btn px-3 py-1.5 text-xs font-mono font-semibold rounded bg-paperCard border border-inkDark/20 text-inkDark hover:bg-paperWarm" data-cat="fauna">FAUNA</button>
+                <button class="cat-filter-btn px-3 py-1.5 text-xs font-mono font-semibold rounded bg-paperCard border border-inkDark/20 text-inkDark hover:bg-paperWarm" data-cat="arquitectura">ARQUITECTURA</button>
+              </div>
+            </div>
+
+            <!-- Origami Pieces Grid -->
+            <div class="mt-7 grid grid-cols-1 md:grid-cols-2 gap-6">
+              
+              <!-- Piece 1: Zorro Low-Poly -->
+              <article class="origami-piece-card origami-card dog-ear-corner p-5" data-category="fauna" data-diagram="false">
+                <div class="flex items-center justify-between mb-3">
+                  <span class="font-mono text-xs font-semibold text-origamiCoral">FIG-01 // ZORRO KITSUNE</span>
+                  <button class="btn-flip-diagram px-2.5 py-1 text-[11px] font-mono font-semibold rounded border border-inkDark/25 bg-paperWarm hover:bg-inkDark hover:text-white transition-colors">
+                    VER DIAGRAMA CP
+                  </button>
+                </div>
+
+                <div class="h-44 bg-paperBase rounded border border-inkDark/10 flex items-center justify-center p-3 relative overflow-hidden">
+                  <!-- Front Folded Artwork -->
+                  <svg class="piece-front w-full h-full" viewBox="0 0 220 150">
+                    <polygon points="65,30 92,70 55,82" fill="#E85D4A" stroke="#1E1E24" stroke-width="1.3"/>
+                    <polygon points="155,30 128,70 165,82" fill="#D14936" stroke="#1E1E24" stroke-width="1.3"/>
+                    <polygon points="92,70 128,70 110,126" fill="#F4A261" stroke="#1E1E24" stroke-width="1.3"/>
+                    <polygon points="55,82 92,70 110,126 78,108" fill="#FFFFFF" stroke="#1E1E24" stroke-width="1.3"/>
+                    <polygon points="165,82 128,70 110,126 142,108" fill="#EFE9DC" stroke="#1E1E24" stroke-width="1.3"/>
+                    <polygon points="102,116 118,116 110,128" fill="#1E1E24"/>
+                  </svg>
+                  <!-- Back Crease Pattern -->
+                  <svg class="piece-back hidden w-full h-full" viewBox="0 0 220 150">
+                    <rect x="45" y="10" width="130" height="130" fill="#FFFFFF" stroke="#1E1E24" stroke-width="1.2"/>
+                    <line x1="45" y1="10" x2="175" y2="140" stroke="#E85D4A" stroke-width="1.5" stroke-dasharray="5 3"/>
+                    <line x1="175" y1="10" x2="45" y2="140" stroke="#E85D4A" stroke-width="1.5" stroke-dasharray="5 3"/>
+                    <polyline points="45,75 110,45 175,75" fill="none" stroke="#2A9D8F" stroke-width="1.5" stroke-dasharray="2 3"/>
+                    <polyline points="75,10 110,75 145,10" fill="none" stroke="#3D5A80" stroke-width="1.4" stroke-dasharray="2 3"/>
+                  </svg>
+                </div>
+
+                <div class="mt-4 flex items-center justify-between">
+                  <div>
+                    <h3 class="font-serif text-xl font-bold">Zorro Poligonal</h3>
+                    <p class="text-xs text-inkMuted mt-0.5">Papel Duo-Color Coral / Marfil · 18 pasos</p>
+                  </div>
+                  <span class="font-mono text-[11px] px-2 py-1 bg-origamiCoral/15 text-origamiCoral rounded font-semibold">NIVEL II</span>
+                </div>
+              </article>
+
+              <!-- Piece 2: Pabellón Teselado -->
+              <article class="origami-piece-card origami-card dog-ear-corner p-5" data-category="arquitectura" data-diagram="false">
+                <div class="flex items-center justify-between mb-3">
+                  <span class="font-mono text-xs font-semibold text-origamiTeal">FIG-02 // BÓVEDA MIURA</span>
+                  <button class="btn-flip-diagram px-2.5 py-1 text-[11px] font-mono font-semibold rounded border border-inkDark/25 bg-paperWarm hover:bg-inkDark hover:text-white transition-colors">
+                    VER DIAGRAMA CP
+                  </button>
+                </div>
+
+                <div class="h-44 bg-paperBase rounded border border-inkDark/10 flex items-center justify-center p-3 relative overflow-hidden">
+                  <svg class="piece-front w-full h-full" viewBox="0 0 220 150">
+                    <polygon points="35,45 85,25 85,105 35,125" fill="#2A9D8F" stroke="#1E1E24" stroke-width="1.3"/>
+                    <polygon points="85,25 135,48 135,128 85,105" fill="#E9C46A" stroke="#1E1E24" stroke-width="1.3"/>
+                    <polygon points="135,48 185,25 185,105 135,128" fill="#3D5A80" stroke="#1E1E24" stroke-width="1.3"/>
+                  </svg>
+                  <svg class="piece-back hidden w-full h-full" viewBox="0 0 220 150">
+                    <rect x="30" y="15" width="160" height="120" fill="#FFFFFF" stroke="#1E1E24" stroke-width="1.2"/>
+                    <polyline points="30,45 70,35 110,45 150,35 190,45" fill="none" stroke="#E85D4A" stroke-width="1.5" stroke-dasharray="5 3"/>
+                    <polyline points="30,75 70,85 110,75 150,85 190,75" fill="none" stroke="#2A9D8F" stroke-width="1.5" stroke-dasharray="2 3"/>
+                    <polyline points="30,105 70,95 110,105 150,95 190,105" fill="none" stroke="#E85D4A" stroke-width="1.5" stroke-dasharray="5 3"/>
+                  </svg>
+                </div>
+
+                <div class="mt-4 flex items-center justify-between">
+                  <div>
+                    <h3 class="font-serif text-xl font-bold">Módulo Teselado Miura</h3>
+                    <p class="text-xs text-inkMuted mt-0.5">Estructura autoportante · 32 pliegues</p>
+                  </div>
+                  <span class="font-mono text-[11px] px-2 py-1 bg-origamiTeal/15 text-origamiTeal rounded font-semibold">NIVEL III</span>
+                </div>
+              </article>
+
+              <!-- Piece 3: Colibrí Suspendido -->
+              <article class="origami-piece-card origami-card dog-ear-corner p-5" data-category="fauna" data-diagram="false">
+                <div class="flex items-center justify-between mb-3">
+                  <span class="font-mono text-xs font-semibold text-origamiCobalt">FIG-03 // COLIBRÍ CINÉTICO</span>
+                  <button class="btn-flip-diagram px-2.5 py-1 text-[11px] font-mono font-semibold rounded border border-inkDark/25 bg-paperWarm hover:bg-inkDark hover:text-white transition-colors">
+                    VER DIAGRAMA CP
+                  </button>
+                </div>
+
+                <div class="h-44 bg-paperBase rounded border border-inkDark/10 flex items-center justify-center p-3 relative overflow-hidden">
+                  <svg class="piece-front w-full h-full" viewBox="0 0 220 150">
+                    <polygon points="105,78 48,22 122,64" fill="#3D5A80" stroke="#1E1E24" stroke-width="1.3"/>
+                    <polygon points="105,78 72,126 125,94" fill="#2A9D8F" stroke="#1E1E24" stroke-width="1.3"/>
+                    <polygon points="122,64 156,56 125,94" fill="#E9C46A" stroke="#1E1E24" stroke-width="1.3"/>
+                    <polygon points="156,56 202,52 152,68" fill="#E85D4A" stroke="#1E1E24" stroke-width="1.3"/>
+                  </svg>
+                  <svg class="piece-back hidden w-full h-full" viewBox="0 0 220 150">
+                    <rect x="45" y="10" width="130" height="130" fill="#FFFFFF" stroke="#1E1E24" stroke-width="1.2"/>
+                    <line x1="45" y1="10" x2="175" y2="140" stroke="#E85D4A" stroke-width="1.5" stroke-dasharray="5 3"/>
+                    <line x1="110" y1="10" x2="110" y2="140" stroke="#2A9D8F" stroke-width="1.5" stroke-dasharray="2 3"/>
+                    <line x1="45" y1="75" x2="175" y2="75" stroke="#2A9D8F" stroke-width="1.5" stroke-dasharray="2 3"/>
+                  </svg>
+                </div>
+
+                <div class="mt-4 flex items-center justify-between">
+                  <div>
+                    <h3 class="font-serif text-xl font-bold">Colibrí en Vuelo</h3>
+                    <p class="text-xs text-inkMuted mt-0.5">Base Preliminar · 14 pasos</p>
+                  </div>
+                  <span class="font-mono text-[11px] px-2 py-1 bg-origamiCobalt/15 text-origamiCobalt rounded font-semibold">NIVEL I</span>
+                </div>
+              </article>
+
+              <!-- Piece 4: Lámpara Plisada -->
+              <article class="origami-piece-card origami-card dog-ear-corner p-5" data-category="arquitectura" data-diagram="false">
+                <div class="flex items-center justify-between mb-3">
+                  <span class="font-mono text-xs font-semibold text-inkDark">FIG-04 // LINTERNA AKARI</span>
+                  <button class="btn-flip-diagram px-2.5 py-1 text-[11px] font-mono font-semibold rounded border border-inkDark/25 bg-paperWarm hover:bg-inkDark hover:text-white transition-colors">
+                    VER DIAGRAMA CP
+                  </button>
+                </div>
+
+                <div class="h-44 bg-paperBase rounded border border-inkDark/10 flex items-center justify-center p-3 relative overflow-hidden">
+                  <svg class="piece-front w-full h-full" viewBox="0 0 220 150">
+                    <polygon points="75,25 145,25 168,75 52,75" fill="#E9C46A" stroke="#1E1E24" stroke-width="1.3"/>
+                    <polygon points="52,75 168,75 145,125 75,125" fill="#F4A261" stroke="#1E1E24" stroke-width="1.3"/>
+                    <polyline points="75,25 95,75 75,125" fill="none" stroke="#1E1E24" stroke-width="1.2"/>
+                    <polyline points="110,25 110,75 110,125" fill="none" stroke="#1E1E24" stroke-width="1.2"/>
+                    <polyline points="145,25 125,75 145,125" fill="none" stroke="#1E1E24" stroke-width="1.2"/>
+                  </svg>
+                  <svg class="piece-back hidden w-full h-full" viewBox="0 0 220 150">
+                    <rect x="30" y="15" width="160" height="120" fill="#FFFFFF" stroke="#1E1E24" stroke-width="1.2"/>
+                    <line x1="30" y1="75" x2="190" y2="75" stroke="#E85D4A" stroke-width="1.6" stroke-dasharray="5 3"/>
+                    <line x1="62" y1="15" x2="62" y2="135" stroke="#2A9D8F" stroke-width="1.4" stroke-dasharray="2 3"/>
+                    <line x1="94" y1="15" x2="94" y2="135" stroke="#E85D4A" stroke-width="1.4" stroke-dasharray="5 3"/>
+                    <line x1="126" y1="15" x2="126" y2="135" stroke="#2A9D8F" stroke-width="1.4" stroke-dasharray="2 3"/>
+                    <line x1="158" y1="15" x2="158" y2="135" stroke="#E85D4A" stroke-width="1.4" stroke-dasharray="5 3"/>
+                  </svg>
+                </div>
+
+                <div class="mt-4 flex items-center justify-between">
+                  <div>
+                    <h3 class="font-serif text-xl font-bold">Pantalla Plisada Akari</h3>
+                    <p class="text-xs text-inkMuted mt-0.5">Papel translúcido · 24 pliegues</p>
+                  </div>
+                  <span class="font-mono text-[11px] px-2 py-1 bg-origamiGold/40 text-inkDark rounded font-semibold">NIVEL II</span>
+                </div>
+              </article>
+
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           PANEL 03: LABORATORIO DE DOBLEZ (SIMULADOR INTERACTIVO EN TIEMPO REAL)
+           =================================================================== -->
+      <section class="paper-panel" data-panel="2">
+        <!-- Collapsed Vertical Spine -->
+        <div class="panel-spine flex md:flex-col items-center justify-between px-4 py-3 md:py-6 md:px-0" role="button" tabindex="0">
+          <div class="spine-corner-flap" data-accent="gold"></div>
+          <div class="flex md:flex-col items-center gap-2.5">
+            <span class="font-mono text-xs font-bold text-inkDark">03</span>
+            <span class="w-3 md:w-0.5 h-0.5 md:h-4 bg-origamiGold"></span>
+            <span class="md:hidden font-serif font-bold text-base">Laboratorio de Doblez</span>
+          </div>
+          <div class="hidden md:flex flex-1 items-center justify-center py-4">
+            <span class="vertical-spine-title font-serif text-base font-bold tracking-[0.16em] uppercase text-inkDark whitespace-nowrap">
+              03 · Laboratorio de Doblez
+            </span>
+          </div>
+          <span class="font-mono text-xs text-inkMuted panel-chevron">+</span>
+        </div>
+
+        <!-- Expanded Panel Content -->
+        <div class="panel-body p-6 sm:p-8 lg:p-10">
+          <div class="max-w-4xl mx-auto">
+            
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-dashed border-inkDark/20">
+              <span class="font-mono text-xs text-inkDark font-semibold uppercase">SIMULADOR GEOMÉTRICO // ALA & POLÍGONO</span>
+              <span id="sim-status-tag" class="font-mono text-xs text-origamiCoral font-semibold">ÁNGULO DIEDRO: 45°</span>
+            </div>
+
+            <div class="mt-6">
+              <h2 class="font-serif text-3xl sm:text-4xl font-bold text-inkDark">Laboratorio Interactivo de Doblez</h2>
+              <p class="mt-1.5 text-sm text-inkMuted">
+                Selecciona una geometría base, ajusta el ángulo de plegado y alterna las líneas de doblez en Monte (rojo) y Valle (turquesa) para observar la transformación volumétrica.
+              </p>
+            </div>
+
+            <!-- Interactive Simulator Layout -->
+            <div class="mt-7 grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+              
+              <!-- Left SVG Interactive Stage -->
+              <div class="lg:col-span-7 origami-card p-5 bg-paperWarm/60 flex flex-col justify-between min-h-[340px]">
+                <div class="flex items-center justify-between font-mono text-[11px] text-inkMuted">
+                  <span id="sim-shape-label">BASE: ALA PLEGADA (FOLDWING)</span>
+                  <span id="sim-elevation-label">ELEVACIÓN Z: 42mm</span>
+                </div>
+
+                <!-- Dynamic Faceted SVG Origami Wing / Shape -->
+                <div class="my-auto flex items-center justify-center py-4">
+                  <svg id="sim-svg" viewBox="0 0 320 230" class="w-full max-w-md h-auto bg-paperCard rounded-md border border-inkDark/15 shadow-inner p-2">
+                    <!-- Subtle Isometric Grid -->
+                    <g stroke="#EFE9DC" stroke-width="1">
+                      <line x1="0" y1="57" x2="320" y2="57"/>
+                      <line x1="0" y1="115" x2="320" y2="115"/>
+                      <line x1="0" y1="172" x2="320" y2="172"/>
+                      <line x1="80" y1="0" x2="80" y2="230"/>
+                      <line x1="160" y1="0" x2="160" y2="230"/>
+                      <line x1="240" y1="0" x2="240" y2="230"/>
+                    </g>
+
+                    <!-- Cast Ground Shadow -->
+                    <polygon id="sim-shadow" points="70,175 160,192 250,175 160,162" fill="rgba(30,30,36,0.1)"/>
+
+                    <!-- Facet 1 (Left Outer Wing) -->
+                    <polygon id="facet-left-outer" points="45,115 110,65 110,165" fill="#E85D4A" stroke="#1E1E24" stroke-width="1.5" stroke-linejoin="round"/>
+                    <!-- Facet 2 (Left Inner Wing) -->
+                    <polygon id="facet-left-inner" points="110,65 160,95 160,175 110,165" fill="#F4A261" stroke="#1E1E24" stroke-width="1.5" stroke-linejoin="round"/>
+                    <!-- Facet 3 (Right Inner Wing) -->
+                    <polygon id="facet-right-inner" points="160,95 210,65 210,165 160,175" fill="#2A9D8F" stroke="#1E1E24" stroke-width="1.5" stroke-linejoin="round"/>
+                    <!-- Facet 4 (Right Outer Wing) -->
+                    <polygon id="facet-right-outer" points="210,65 275,115 210,165" fill="#3D5A80" stroke="#1E1E24" stroke-width="1.5" stroke-linejoin="round"/>
+
+                    <!-- Crease Overlay Lines -->
+                    <g id="sim-crease-lines">
+                      <line id="crease-center" x1="160" y1="95" x2="160" y2="175" stroke="#E85D4A" stroke-width="2.2" stroke-dasharray="6 3"/>
+                      <line id="crease-left" x1="110" y1="65" x2="110" y2="165" stroke="#2A9D8F" stroke-width="2" stroke-dasharray="3 3"/>
+                      <line id="crease-right" x1="210" y1="65" x2="210" y2="165" stroke="#2A9D8F" stroke-width="2" stroke-dasharray="3 3"/>
+                    </g>
+                  </svg>
+                </div>
+
+                <!-- Legend -->
+                <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-inkDark/10 font-mono text-[10px]">
+                  <div class="flex items-center gap-4">
+                    <span class="flex items-center gap-1.5"><span class="w-4 border-t-2 border-dashed border-origamiCoral inline-block"></span> MONTE</span>
+                    <span class="flex items-center gap-1.5"><span class="w-4 border-t-2 border-dotted border-origamiTeal inline-block"></span> VALLE</span>
+                  </div>
+                  <span class="text-inkMuted">RENDER VECTORIAL EN VIVO</span>
+                </div>
+              </div>
+
+              <!-- Right Controls Card -->
+              <div class="lg:col-span-5 origami-card p-6 flex flex-col justify-between">
+                <div>
+                  <span class="font-mono text-xs font-bold uppercase text-inkDark">Controles de Plegado</span>
+
+                  <!-- Base Shape Selector -->
+                  <div class="mt-4">
+                    <label class="block font-mono text-[11px] text-inkMuted mb-2">1. GEOMETRÍA BASE</label>
+                    <div class="grid grid-cols-3 gap-2">
+                      <button type="button" onclick="setSimShape('wing', this)" class="sim-shape-btn py-2 px-2 text-xs font-mono font-semibold rounded bg-inkDark text-white">
+                        ALA
+                      </button>
+                      <button type="button" onclick="setSimShape('square', this)" class="sim-shape-btn py-2 px-2 text-xs font-mono font-semibold rounded bg-paperWarm text-inkDark border border-inkDark/20">
+                        CUADRADO
+                      </button>
+                      <button type="button" onclick="setSimShape('hex', this)" class="sim-shape-btn py-2 px-2 text-xs font-mono font-semibold rounded bg-paperWarm text-inkDark border border-inkDark/20">
+                        HEXÁGONO
+                      </button>
+                    </div>
+                  </div>
+
+                  <!-- Fold Angle Slider -->
+                  <div class="mt-5">
+                    <div class="flex justify-between font-mono text-xs mb-1.5">
+                      <label for="sim-fold-range">2. TENSIÓN DE PLIEGUE</label>
+                      <span id="sim-fold-val" class="font-bold text-origamiCoral">45%</span>
+                    </div>
+                    <input id="sim-fold-range" type="range" min="0" max="100" value="45" class="w-full accent-origamiCoral cursor-pointer">
+                  </div>
+
+                  <!-- Crease Lines Toggle -->
+                  <div class="mt-5 flex items-center justify-between pt-4 border-t border-inkDark/10">
+                    <div>
+                      <span class="block text-xs font-semibold">Mostrar Líneas de Doblez</span>
+                      <span class="text-[11px] text-inkMuted">Guías Monte / Valle</span>
+                    </div>
+                    <button id="sim-toggle-creases" type="button" role="switch" aria-checked="true" class="origami-switch">
+                      <span class="origami-switch-flap"></span>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Quick Presets -->
+                <div class="mt-6 pt-4 border-t border-inkDark/10">
+                  <span class="block font-mono text-[10px] text-inkMuted mb-2">ESTADOS PREDEFINIDOS</span>
+                  <div class="flex gap-2">
+                    <button type="button" onclick="setSimAngle(0)" class="flex-1 py-2 text-xs font-mono font-semibold bg-paperWarm hover:bg-origamiGold/40 rounded border border-inkDark/20 transition-colors">
+                      PLANO (0%)
+                    </button>
+                    <button type="button" onclick="setSimAngle(85)" class="flex-1 py-2 text-xs font-mono font-semibold bg-paperWarm hover:bg-origamiCoral/20 rounded border border-inkDark/20 transition-colors">
+                      VUELO (85%)
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           PANEL 04: COMPONENTES & TOKENS (SISTEMA DE DISEÑO & FAQ ACORDEÓN)
+           =================================================================== -->
+      <section class="paper-panel" data-panel="3">
+        <!-- Collapsed Vertical Spine -->
+        <div class="panel-spine flex md:flex-col items-center justify-between px-4 py-3 md:py-6 md:px-0" role="button" tabindex="0">
+          <div class="spine-corner-flap" data-accent="cobalt"></div>
+          <div class="flex md:flex-col items-center gap-2.5">
+            <span class="font-mono text-xs font-bold text-origamiCobalt">04</span>
+            <span class="w-3 md:w-0.5 h-0.5 md:h-4 bg-origamiCobalt"></span>
+            <span class="md:hidden font-serif font-bold text-base">Tokens & Sistema</span>
+          </div>
+          <div class="hidden md:flex flex-1 items-center justify-center py-4">
+            <span class="vertical-spine-title font-serif text-base font-bold tracking-[0.16em] uppercase text-inkDark whitespace-nowrap">
+              04 · Tokens & Sistema
+            </span>
+          </div>
+          <span class="font-mono text-xs text-inkMuted panel-chevron">+</span>
+        </div>
+
+        <!-- Expanded Panel Content -->
+        <div class="panel-body p-6 sm:p-8 lg:p-10">
+          <div class="max-w-4xl mx-auto">
+            
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-dashed border-inkDark/20">
+              <span class="font-mono text-xs text-origamiCobalt font-semibold uppercase">ESPECIFICACIONES DEL SISTEMA DE PAPEL</span>
+              <span class="font-mono text-xs text-inkMuted">TOKENS DE COLOR & ELEVACIÓN</span>
+            </div>
+
+            <h2 class="mt-6 font-serif text-3xl sm:text-4xl font-bold text-inkDark">Tokens Cromáticos y Capas</h2>
+            <p class="mt-1.5 text-sm text-inkMuted">
+              Paleta inspirada en cartulinas japonesas teñidas a mano. Haz clic en cualquier muestra de papel para copiar su código hexadecimal.
+            </p>
+
+            <!-- Paper Color Swatch Strips -->
+            <div class="mt-6 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3.5">
+              
+              <button onclick="copyHexToken('#F7F3EB', this)" class="origami-card dog-ear-corner p-3 text-left group">
+                <div class="h-16 rounded bg-[#F7F3EB] border border-inkDark/15 mb-2.5"></div>
+                <span class="block font-mono text-xs font-bold">#F7F3EB</span>
+                <span class="block text-[11px] text-inkMuted">Marfil Base</span>
+              </button>
+
+              <button onclick="copyHexToken('#EFE9DC', this)" class="origami-card dog-ear-corner p-3 text-left group">
+                <div class="h-16 rounded bg-[#EFE9DC] border border-inkDark/15 mb-2.5"></div>
+                <span class="block font-mono text-xs font-bold">#EFE9DC</span>
+                <span class="block text-[11px] text-inkMuted">Pergamino</span>
+              </button>
+
+              <button onclick="copyHexToken('#E85D4A', this)" class="origami-card dog-ear-corner p-3 text-left group">
+                <div class="h-16 rounded bg-[#E85D4A] mb-2.5"></div>
+                <span class="block font-mono text-xs font-bold">#E85D4A</span>
+                <span class="block text-[11px] text-inkMuted">Coral Monte</span>
+              </button>
+
+              <button onclick="copyHexToken('#2A9D8F', this)" class="origami-card dog-ear-corner p-3 text-left group">
+                <div class="h-16 rounded bg-[#2A9D8F] mb-2.5"></div>
+                <span class="block font-mono text-xs font-bold">#2A9D8F</span>
+                <span class="block text-[11px] text-inkMuted">Jade Valle</span>
+              </button>
+
+              <button onclick="copyHexToken('#E9C46A', this)" class="origami-card dog-ear-corner p-3 text-left group">
+                <div class="h-16 rounded bg-[#E9C46A] mb-2.5"></div>
+                <span class="block font-mono text-xs font-bold">#E9C46A</span>
+                <span class="block text-[11px] text-inkMuted">Ocre Sol</span>
+              </button>
+
+              <button onclick="copyHexToken('#3D5A80', this)" class="origami-card dog-ear-corner p-3 text-left group">
+                <div class="h-16 rounded bg-[#3D5A80] mb-2.5"></div>
+                <span class="block font-mono text-xs font-bold">#3D5A80</span>
+                <span class="block text-[11px] text-inkMuted">Cobalto</span>
+              </button>
+
+            </div>
+
+            <!-- Copy Toast Feedback -->
+            <div id="token-copy-toast" class="hidden mt-3 px-3.5 py-2 rounded bg-inkDark text-white font-mono text-xs inline-flex items-center gap-2">
+              <span class="text-origamiGold">✓</span>
+              <span id="token-copy-text">Código copiado al portapapeles</span>
+            </div>
+
+            <!-- Nested Paper Accordion FAQ -->
+            <div class="mt-8">
+              <h3 class="font-serif text-2xl font-bold mb-4">Principios de Arquitectura UI</h3>
+              <div class="space-y-3">
+                
+                <div class="faq-fold-item is-open origami-card">
+                  <button type="button" onclick="toggleFaqFold(this)" class="w-full px-5 py-4 flex items-center justify-between text-left font-semibold text-sm">
+                    <span>01. ¿Cómo funciona la sincronización entre el Rail Izquierdo y el Acordeón?</span>
+                    <span class="faq-chevron font-mono text-xs transition-transform duration-300">▼</span>
+                  </button>
+                  <div class="faq-fold-content px-5">
+                    <p class="pb-4 text-xs sm:text-sm text-inkMuted leading-relaxed border-t border-dashed border-inkDark/15 pt-3">
+                      Cada botón cuadrado de 48×48 px en la barra lateral izquierda está vinculado por índice a su panel acordeón correspondiente. Al pulsar el botón cuadrado o el lomo vertical del panel, el estado activo se actualiza simultáneamente en ambos elementos.
+                    </p>
+                  </div>
+                </div>
+
+                <div class="faq-fold-item origami-card">
+                  <button type="button" onclick="toggleFaqFold(this)" class="w-full px-5 py-4 flex items-center justify-between text-left font-semibold text-sm">
+                    <span>02. ¿Cómo se logran las esquinas dobladas y sombras de papel en CSS puro?</span>
+                    <span class="faq-chevron font-mono text-xs transition-transform duration-300">▼</span>
+                  </button>
+                  <div class="faq-fold-content px-5">
+                    <p class="pb-4 text-xs sm:text-sm text-inkMuted leading-relaxed border-t border-dashed border-inkDark/15 pt-3">
+                      Utilizamos pseudo-elementos <code>::after</code> con bordes triangulares transparentes recortados contra el color del fondo base, acompañados de sombras direccionales suaves (<code>box-shadow</code>) que simulan el grosor de una cartulina elevada unos milímetros sobre el escritorio.
+                    </p>
+                  </div>
+                </div>
+
+                <div class="faq-fold-item origami-card">
+                  <button type="button" onclick="toggleFaqFold(this)" class="w-full px-5 py-4 flex items-center justify-between text-left font-semibold text-sm">
+                    <span>03. ¿Qué ocurre en pantallas móviles o ventanas estrechas?</span>
+                    <span class="faq-chevron font-mono text-xs transition-transform duration-300">▼</span>
+                  </button>
+                  <div class="faq-fold-content px-5">
+                    <p class="pb-4 text-xs sm:text-sm text-inkMuted leading-relaxed border-t border-dashed border-inkDark/15 pt-3">
+                      Por debajo de <code>768px</code>, el contenedor de láminas cambia su eje Flexbox de horizontal a vertical, transformando los paneles en un acordeón clásico apilado mientras la barra de botones cuadrados se sitúa cómodamente en la cabecera superior.
+                    </p>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Interactive Application Logic -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const railButtons = Array.from(document.querySelectorAll('.origami-sq-btn[data-index]'));
+      const panels = Array.from(document.querySelectorAll('.paper-panel'));
+      let activeIndex = 0;
+
+      /**
+       * Synchronizes the Left Navigation Rail square buttons and the Horizontal Accordion Panels.
+       * @param {number} index - Index of the section to expand.
+       */
+      window.activateSection = function(index) {
+        if (index < 0 || index >= panels.length) return;
+        activeIndex = index;
+
+        // Update Left Rail Square Buttons
+        railButtons.forEach((btn, idx) => {
+          const isSelected = idx === index;
+          btn.classList.toggle('is-active', isSelected);
+          btn.setAttribute('aria-selected', isSelected ? 'true' : 'false');
+        });
+
+        // Update Horizontal Accordion Panels
+        panels.forEach((panel, idx) => {
+          const isSelected = idx === index;
+          const chevron = panel.querySelector('.panel-chevron');
+          panel.classList.toggle('is-active', isSelected);
+          if (chevron) {
+            chevron.textContent = isSelected ? '−' : '+';
+          }
+        });
+      };
+
+      // Bind Left Rail Square Buttons
+      railButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const idx = parseInt(btn.getAttribute('data-index'), 10);
+          activateSection(idx);
+        });
+      });
+
+      // Bind Accordion Panel Vertical Spines
+      panels.forEach((panel, idx) => {
+        const spine = panel.querySelector('.panel-spine');
+        spine.addEventListener('click', () => {
+          activateSection(idx);
+        });
+        spine.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            activateSection(idx);
+          }
+        });
+      });
+
+      // Toggle Elevation Depth / Shadow Intensity from Rail Bottom Button
+      const btnToggleDepth = document.getElementById('btn-toggle-depth');
+      const depthBadge = document.getElementById('depth-badge');
+      let deepFolds = false;
+
+      if (btnToggleDepth) {
+        btnToggleDepth.addEventListener('click', () => {
+          deepFolds = !deepFolds;
+          document.body.classList.toggle('deep-folds', deepFolds);
+          if (depthBadge) {
+            depthBadge.textContent = deepFolds ? 'RELIEVE 2X' : 'RELIEVE 1X';
+          }
+        });
+      }
+
+      // =====================================================================
+      // PANEL 01: UI PLAYGROUND INTERACTIONS
+      // =====================================================================
+      const playgroundStatus = document.getElementById('ui-playground-status');
+
+      window.triggerPlaygroundFeedback = function(message) {
+        if (!playgroundStatus) return;
+        playgroundStatus.textContent = message.toUpperCase();
+        playgroundStatus.classList.add('bg-origamiGold/40', 'border-inkDark');
+        setTimeout(() => {
+          playgroundStatus.classList.remove('bg-origamiGold/40');
+        }, 500);
+      };
+
+      window.togglePaperSwitch = function(btn, label) {
+        const current = btn.getAttribute('aria-checked') === 'true';
+        const next = !current;
+        btn.setAttribute('aria-checked', next ? 'true' : 'false');
+        triggerPlaygroundFeedback(`${label}: ${next ? 'ACTIVADO' : 'DESACTIVADO'}`);
+      };
+
+      // =====================================================================
+      // PANEL 02: ORIGAMI GALLERY FILTERING & DIAGRAM FLIP
+      // =====================================================================
+      const catFilterBtns = document.querySelectorAll('.cat-filter-btn');
+      const pieceCards = document.querySelectorAll('.origami-piece-card');
+
+      catFilterBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const category = btn.getAttribute('data-cat');
+
+          catFilterBtns.forEach(b => {
+            b.classList.remove('bg-inkDark', 'text-white');
+            b.classList.add('bg-paperCard', 'text-inkDark');
+          });
+          btn.classList.add('bg-inkDark', 'text-white');
+          btn.classList.remove('bg-paperCard', 'text-inkDark');
+
+          pieceCards.forEach(card => {
+            if (category === 'all' || card.getAttribute('data-category') === category) {
+              card.style.display = 'block';
+            } else {
+              card.style.display = 'none';
+            }
+          });
+        });
+      });
+
+      pieceCards.forEach(card => {
+        const flipBtn = card.querySelector('.btn-flip-diagram');
+        const frontSvg = card.querySelector('.piece-front');
+        const backSvg = card.querySelector('.piece-back');
+
+        flipBtn.addEventListener('click', () => {
+          const isDiagram = card.getAttribute('data-diagram') === 'true';
+          const nextState = !isDiagram;
+          card.setAttribute('data-diagram', nextState ? 'true' : 'false');
+
+          if (nextState) {
+            frontSvg.classList.add('hidden');
+            backSvg.classList.remove('hidden');
+            flipBtn.textContent = 'VER FIGURA 3D';
+            flipBtn.classList.add('bg-origamiTeal', 'text-white', 'border-origamiTeal');
+          } else {
+            backSvg.classList.add('hidden');
+            frontSvg.classList.remove('hidden');
+            flipBtn.textContent = 'VER DIAGRAMA CP';
+            flipBtn.classList.remove('bg-origamiTeal', 'text-white', 'border-origamiTeal');
+          }
+        });
+      });
+
+      // =====================================================================
+      // PANEL 03: REAL-TIME ORIGAMI FOLD SIMULATOR
+      // =====================================================================
+      const foldRange = document.getElementById('sim-fold-range');
+      const foldValEl = document.getElementById('sim-fold-val');
+      const statusTagEl = document.getElementById('sim-status-tag');
+      const elevationLabelEl = document.getElementById('sim-elevation-label');
+      const shapeLabelEl = document.getElementById('sim-shape-label');
+      const toggleCreasesBtn = document.getElementById('sim-toggle-creases');
+      const creaseGroup = document.getElementById('sim-crease-lines');
+
+      const facetLeftOuter = document.getElementById('facet-left-outer');
+      const facetLeftInner = document.getElementById('facet-left-inner');
+      const facetRightInner = document.getElementById('facet-right-inner');
+      const facetRightOuter = document.getElementById('facet-right-outer');
+      const simShadow = document.getElementById('sim-shadow');
+
+      const creaseCenter = document.getElementById('crease-center');
+      const creaseLeft = document.getElementById('crease-left');
+      const creaseRight = document.getElementById('crease-right');
+
+      let currentSimShape = 'wing';
+
+      function updateSimulatorRender() {
+        const pct = parseInt(foldRange.value, 10); // 0 to 100
+        const t = pct / 100;
+        const angleDeg = Math.round(t * 110);
+        const elevationMm = Math.round(t * 84);
+
+        foldValEl.textContent = `${pct}%`;
+        statusTagEl.textContent = `ÁNGULO DIEDRO: ${angleDeg}°`;
+        elevationLabelEl.textContent = `ELEVACIÓN Z: ${elevationMm}mm`;
+
+        if (currentSimShape === 'wing') {
+          // Wing geometry morphs from flat kite to raised folded wing
+          const outerLiftY = 115 - t * 65;
+          const outerInX = 45 + t * 38;
+          const innerPeakY = 65 - t * 22;
+          const centerPeakY = 95 + t * 18;
+
+          facetLeftOuter.setAttribute('points', `${outerInX},${outerLiftY} 110,${innerPeakY} 110,165`);
+          facetLeftInner.setAttribute('points', `110,${innerPeakY} 160,${centerPeakY} 160,175 110,165`);
+          facetRightInner.setAttribute('points', `160,${centerPeakY} 210,${innerPeakY} 210,165 160,175`);
+          facetRightOuter.setAttribute('points', `210,${innerPeakY} ${320 - outerInX},${outerLiftY} 210,165`);
+
+          creaseCenter.setAttribute('x1', '160');
+          creaseCenter.setAttribute('y1', centerPeakY);
+          creaseCenter.setAttribute('x2', '160');
+          creaseCenter.setAttribute('y2', '175');
+
+          creaseLeft.setAttribute('x1', '110');
+          creaseLeft.setAttribute('y1', innerPeakY);
+          creaseLeft.setAttribute('x2', '110');
+          creaseLeft.setAttribute('y2', '165');
+
+          creaseRight.setAttribute('x1', '210');
+          creaseRight.setAttribute('y1', innerPeakY);
+          creaseRight.setAttribute('x2', '210');
+          creaseRight.setAttribute('y2', '165');
+
+          simShadow.setAttribute('points', `${65 + t * 35},182 160,196 ${255 - t * 35},182 160,170`);
+        } else if (currentSimShape === 'square') {
+          // Square base folds inward symmetrically like a preliminary base
+          const inset = t * 44;
+          const topY = 45 + t * 15;
+          const botY = 185 - t * 15;
+
+          facetLeftOuter.setAttribute('points', `${65 + inset},115 115,${topY} 115,${botY}`);
+          facetLeftInner.setAttribute('points', `115,${topY} 160,${topY + 18 * t} 160,${botY - 18 * t} 115,${botY}`);
+          facetRightInner.setAttribute('points', `160,${topY + 18 * t} 205,${topY} 205,${botY} 160,${botY - 18 * t}`);
+          facetRightOuter.setAttribute('points', `205,${topY} ${255 - inset},115 205,${botY}`);
+
+          creaseCenter.setAttribute('x1', '160');
+          creaseCenter.setAttribute('y1', topY + 18 * t);
+          creaseCenter.setAttribute('x2', '160');
+          creaseCenter.setAttribute('y2', botY - 18 * t);
+
+          creaseLeft.setAttribute('x1', '115');
+          creaseLeft.setAttribute('y1', topY);
+          creaseLeft.setAttribute('x2', '115');
+          creaseLeft.setAttribute('y2', botY);
+
+          creaseRight.setAttribute('x1', '205');
+          creaseRight.setAttribute('y1', topY);
+          creaseRight.setAttribute('x2', '205');
+          creaseRight.setAttribute('y2', botY);
+        } else if (currentSimShape === 'hex') {
+          // Hexagonal dome folds into a steep 3D pyramid jewel
+          const pinch = t * 42;
+          const apexY = 95 - t * 45;
+
+          facetLeftOuter.setAttribute('points', `${55 + pinch},125 105,${70 - t * 15} 110,165`);
+          facetLeftInner.setAttribute('points', `105,${70 - t * 15} 160,${apexY} 160,175 110,165`);
+          facetRightInner.setAttribute('points', `160,${apexY} 215,${70 - t * 15} 210,165 160,175`);
+          facetRightOuter.setAttribute('points', `215,${70 - t * 15} ${265 - pinch},125 210,165`);
+
+          creaseCenter.setAttribute('x1', '160');
+          creaseCenter.setAttribute('y1', apexY);
+          creaseCenter.setAttribute('x2', '160');
+          creaseCenter.setAttribute('y2', '175');
+
+          creaseLeft.setAttribute('x1', '105');
+          creaseLeft.setAttribute('y1', 70 - t * 15);
+          creaseLeft.setAttribute('x2', '110');
+          creaseLeft.setAttribute('y2', '165');
+
+          creaseRight.setAttribute('x1', '215');
+          creaseRight.setAttribute('y1', 70 - t * 15);
+          creaseRight.setAttribute('x2', '210');
+          creaseRight.setAttribute('y2', '165');
+        }
+      }
+
+      window.setSimShape = function(shape, btnEl) {
+        currentSimShape = shape;
+        const labels = {
+          wing: 'BASE: ALA PLEGADA (FOLDWING)',
+          square: 'BASE: CUADRADO PRELIMINAR',
+          hex: 'BASE: CÚPULA HEXAGONAL'
+        };
+        shapeLabelEl.textContent = labels[shape] || labels.wing;
+
+        document.querySelectorAll('.sim-shape-btn').forEach(b => {
+          b.classList.remove('bg-inkDark', 'text-white');
+          b.classList.add('bg-paperWarm', 'text-inkDark', 'border', 'border-inkDark/20');
+        });
+        btnEl.classList.add('bg-inkDark', 'text-white');
+        btnEl.classList.remove('bg-paperWarm', 'text-inkDark', 'border', 'border-inkDark/20');
+
+        updateSimulatorRender();
+      };
+
+      window.setSimAngle = function(val) {
+        foldRange.value = val;
+        updateSimulatorRender();
+      };
+
+      if (foldRange) {
+        foldRange.addEventListener('input', updateSimulatorRender);
+        updateSimulatorRender();
+      }
+
+      if (toggleCreasesBtn && creaseGroup) {
+        toggleCreasesBtn.addEventListener('click', () => {
+          const isChecked = toggleCreasesBtn.getAttribute('aria-checked') === 'true';
+          const next = !isChecked;
+          toggleCreasesBtn.setAttribute('aria-checked', next ? 'true' : 'false');
+          creaseGroup.style.opacity = next ? '1' : '0';
+        });
+      }
+
+      // =====================================================================
+      // PANEL 04: COLOR TOKEN COPY & NESTED FAQ ACCORDION
+      // =====================================================================
+      const copyToast = document.getElementById('token-copy-toast');
+      const copyText = document.getElementById('token-copy-text');
+
+      window.copyHexToken = function(hex) {
+        const tempInput = document.createElement('input');
+        tempInput.value = hex;
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        document.execCommand('copy');
+        document.body.removeChild(tempInput);
+
+        if (copyToast && copyText) {
+          copyText.textContent = `Token ${hex} copiado al portapapeles`;
+          copyToast.classList.remove('hidden');
+          clearTimeout(window._toastTimer);
+          window._toastTimer = setTimeout(() => {
+            copyToast.classList.add('hidden');
+          }, 2200);
+        }
+      };
+
+      window.toggleFaqFold = function(btn) {
+        const item = btn.closest('.faq-fold-item');
+        if (item) {
+          item.classList.toggle('is-open');
+        }
+      };
+    });
+  </script>
+</body>
+</html>
