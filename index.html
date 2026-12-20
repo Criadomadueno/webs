@@ -256,14 +256,14 @@
   summary .cat-title { display: inline-block; transform: translateZ(28px); transition: transform .3s ease, letter-spacing .3s ease; }
   summary .count { transform: translateZ(18px); transition: transform .3s ease; }
   summary::before { display: inline-block; transform: translateZ(22px); transition: transform .3s cubic-bezier(.34,1.56,.64,1); }
-  details:hover summary .cat-title { transform: translateZ(38px) scale(1.035); }
+  details[open] summary .cat-title { transform: translateZ(38px) scale(1.035); }
   details:hover summary .count { transform: translateZ(26px) scale(1.08); }
   details:hover summary::before { transform: translateZ(30px) scale(1.35) rotate(-6deg); }
-  details:active summary .cat-title { transform: translateZ(20px) scale(.98); }
+  details[open]:active summary .cat-title { transform: translateZ(20px) scale(.98); }
   @media (prefers-reduced-motion: reduce) {
     details, summary .cat-title, summary .count, summary::before, summary::after { transition: none !important; }
     details { transform: none !important; }
-    details:hover summary .cat-title, details:hover summary .count, details:hover summary::before { transform: none; }
+    details[open] summary .cat-title, details:hover summary .count, details:hover summary::before { transform: none; }
   }
 
   /* Hover por tema */
@@ -307,7 +307,11 @@
   }
   /* ===== Texto de categoría: un efecto TYPO.LAB por frontend =====
      Reciclados de efectos-tipograficos-hover/ (TYPO.LAB), adaptados al
-     tamaño de las categorías. Los títulos van partidos en .char por JS. */
+     tamaño de las categorías. Los títulos van partidos en .char por JS.
+     El efecto solo vive con el acordeón abierto (details[open]): al pulsar
+     para abrir aparece y se mantiene; al cerrar desaparece por completo,
+     sin quedarse pegado por hover, foco o :active residuales. La variante
+     intensificada es details[open]:active (pulsar estando abierto). */
   summary .cat-title { position: relative; }
   summary .cat-title .win-bar { display: none; }
   summary .cat-title .win-body { display: inline; }
@@ -320,35 +324,30 @@
     transition: transform .3s cubic-bezier(.34,1.8,.64,1), background-color .2s ease,
       color .2s ease, border-color .2s ease, box-shadow .2s ease;
   }
-  [data-theme="isometric"] details:hover summary .cat-title .char,
-  [data-theme="isometric"] details:focus-within summary .cat-title .char,
-  [data-theme="isometric"] details:active summary .cat-title .char { z-index: 1; border-color: #111; box-shadow: 3px 3px 0 #111; }
-  [data-theme="isometric"] details:hover summary .cat-title .char:nth-child(4n+1),
-  [data-theme="isometric"] details:focus-within summary .cat-title .char:nth-child(4n+1),
-  [data-theme="isometric"] details:active summary .cat-title .char:nth-child(4n+1) {
+  [data-theme="isometric"] details[open] summary .cat-title .char,
+  [data-theme="isometric"] details[open]:active summary .cat-title .char { z-index: 1; border-color: #111; box-shadow: 3px 3px 0 #111; }
+  [data-theme="isometric"] details[open] summary .cat-title .char:nth-child(4n+1),
+  [data-theme="isometric"] details[open]:active summary .cat-title .char:nth-child(4n+1) {
     background: #ff2a85; color: #fff; transform: translateY(-8px) rotate(-12deg) scale(1.15);
   }
-  [data-theme="isometric"] details:hover summary .cat-title .char:nth-child(4n+2),
-  [data-theme="isometric"] details:focus-within summary .cat-title .char:nth-child(4n+2),
-  [data-theme="isometric"] details:active summary .cat-title .char:nth-child(4n+2) {
+  [data-theme="isometric"] details[open] summary .cat-title .char:nth-child(4n+2),
+  [data-theme="isometric"] details[open]:active summary .cat-title .char:nth-child(4n+2) {
     background: #ffe600; color: #111; transform: translateY(7px) rotate(10deg) scale(1.1);
   }
-  [data-theme="isometric"] details:hover summary .cat-title .char:nth-child(4n+3),
-  [data-theme="isometric"] details:focus-within summary .cat-title .char:nth-child(4n+3),
-  [data-theme="isometric"] details:active summary .cat-title .char:nth-child(4n+3) {
+  [data-theme="isometric"] details[open] summary .cat-title .char:nth-child(4n+3),
+  [data-theme="isometric"] details[open]:active summary .cat-title .char:nth-child(4n+3) {
     background: #00f0ff; color: #111; transform: translateY(-5px) rotate(14deg) scale(1.12);
   }
-  [data-theme="isometric"] details:hover summary .cat-title .char:nth-child(4n),
-  [data-theme="isometric"] details:focus-within summary .cat-title .char:nth-child(4n),
-  [data-theme="isometric"] details:active summary .cat-title .char:nth-child(4n) {
+  [data-theme="isometric"] details[open] summary .cat-title .char:nth-child(4n),
+  [data-theme="isometric"] details[open]:active summary .cat-title .char:nth-child(4n) {
     background: #ccff00; color: #111; transform: translateY(8px) rotate(-15deg) scale(1.15);
   }
   /* :active — la colisión se abre más */
-  [data-theme="isometric"] details:active summary .cat-title .char { box-shadow: 4px 4px 0 #111; transition-duration: .15s; }
-  [data-theme="isometric"] details:active summary .cat-title .char:nth-child(4n+1) { transform: translateY(-11px) rotate(-16deg) scale(1.22); }
-  [data-theme="isometric"] details:active summary .cat-title .char:nth-child(4n+2) { transform: translateY(10px) rotate(14deg) scale(1.18); }
-  [data-theme="isometric"] details:active summary .cat-title .char:nth-child(4n+3) { transform: translateY(-8px) rotate(18deg) scale(1.2); }
-  [data-theme="isometric"] details:active summary .cat-title .char:nth-child(4n) { transform: translateY(11px) rotate(-19deg) scale(1.22); }
+  [data-theme="isometric"] details[open]:active summary .cat-title .char { box-shadow: 4px 4px 0 #111; transition-duration: .15s; }
+  [data-theme="isometric"] details[open]:active summary .cat-title .char:nth-child(4n+1) { transform: translateY(-11px) rotate(-16deg) scale(1.22); }
+  [data-theme="isometric"] details[open]:active summary .cat-title .char:nth-child(4n+2) { transform: translateY(10px) rotate(14deg) scale(1.18); }
+  [data-theme="isometric"] details[open]:active summary .cat-title .char:nth-child(4n+3) { transform: translateY(-8px) rotate(18deg) scale(1.2); }
+  [data-theme="isometric"] details[open]:active summary .cat-title .char:nth-child(4n) { transform: translateY(11px) rotate(-19deg) scale(1.22); }
 
   /* --- Consola: #58 Tragaperras Jackpot .fx-nb-slot, en neón verde CRT --- */
   [data-theme="consola"] summary .cat-title .char {
@@ -360,15 +359,14 @@
       color .25s ease, border-color .25s ease, box-shadow .25s ease;
     transition-delay: calc(var(--char-index) * 40ms);
   }
-  [data-theme="consola"] details:hover summary .cat-title .char,
-  [data-theme="consola"] details:focus-within summary .cat-title .char,
-  [data-theme="consola"] details:active summary .cat-title .char {
+  [data-theme="consola"] details[open] summary .cat-title .char,
+  [data-theme="consola"] details[open]:active summary .cat-title .char {
     z-index: 1; background: #33ff66; color: #02140a; border-color: #baffd0; text-shadow: none;
     box-shadow: 2px 2px 0 #baffd0, 0 0 16px rgba(51,255,102,.9), 0 0 32px rgba(51,255,102,.45);
     transform: perspective(500px) rotateX(360deg) scale(1.1);
   }
   /* :active — segunda vuelta de tragaperras */
-  [data-theme="consola"] details:active summary .cat-title .char {
+  [data-theme="consola"] details[open]:active summary .cat-title .char {
     background: #baffd0; transform: perspective(500px) rotateX(720deg) scale(1.05);
   }
 
@@ -389,22 +387,20 @@
   [data-theme="memphis"] summary .cat-title .win-body {
     display: block; padding: .14em .5em .18em; transition: background-color .2s ease, color .2s ease;
   }
-  [data-theme="memphis"] details:hover summary .cat-title,
-  [data-theme="memphis"] details:focus-within summary .cat-title {
+  [data-theme="memphis"] details[open] summary .cat-title {
     transform: translateZ(38px) translate(-4px,-6px) rotate(1.5deg);
     box-shadow: 10px 10px 0 #ff4d6d, 15px 15px 0 #ffe45e;
   }
-  [data-theme="memphis"] details:hover summary .cat-title .win-bar,
-  [data-theme="memphis"] details:focus-within summary .cat-title .win-bar,
-  [data-theme="memphis"] details:active summary .cat-title .win-bar { background: #ff4d6d; color: #fff; }
-  [data-theme="memphis"] details:hover summary .cat-title .win-body,
-  [data-theme="memphis"] details:focus-within summary .cat-title .win-body { background: #ffe45e; }
+  [data-theme="memphis"] details[open] summary .cat-title .win-bar,
+  [data-theme="memphis"] details[open]:active summary .cat-title .win-bar { background: #ff4d6d; color: #fff; }
+  [data-theme="memphis"] details[open] summary .cat-title .win-body,
+  [data-theme="memphis"] details[open] summary .cat-title .win-body { background: #ffe45e; }
   /* :active — la ventana se hunde como un botón */
-  [data-theme="memphis"] details:active summary .cat-title {
+  [data-theme="memphis"] details[open]:active summary .cat-title {
     transform: translateZ(20px) translate(2px,2px) rotate(0deg);
     box-shadow: 3px 3px 0 #191919; transition-duration: .12s;
   }
-  [data-theme="memphis"] details:active summary .cat-title .win-body { background: #ff4d6d; color: #fff; }
+  [data-theme="memphis"] details[open]:active summary .cat-title .win-body { background: #ff4d6d; color: #fff; }
 
   /* --- Vaporwave: eco triplicado (.fx-echo) + tracking (.fx-accordion), como estaba --- */
   [data-theme="vaporwave"] details { --echo-1: #ff71ce; --echo-2: #01cdfe; }
@@ -416,24 +412,21 @@
   }
   [data-theme="vaporwave"] summary .cat-title::before { z-index: -1; -webkit-text-stroke: 1.5px var(--echo-1); }
   [data-theme="vaporwave"] summary .cat-title::after { z-index: -2; -webkit-text-stroke: 1.5px var(--echo-2); }
-  [data-theme="vaporwave"] details:hover summary .cat-title,
-  [data-theme="vaporwave"] details:focus-within summary .cat-title {
+  [data-theme="vaporwave"] details[open] summary .cat-title {
     transform: translateZ(38px) translate(-2px, 2px) scale(1.035); letter-spacing: .09em;
   }
-  [data-theme="vaporwave"] details:hover summary .cat-title::before,
-  [data-theme="vaporwave"] details:focus-within summary .cat-title::before {
+  [data-theme="vaporwave"] details[open] summary .cat-title::before {
     opacity: .95; transform: translate(5px, -5px); transition-delay: .03s;
   }
-  [data-theme="vaporwave"] details:hover summary .cat-title::after,
-  [data-theme="vaporwave"] details:focus-within summary .cat-title::after {
+  [data-theme="vaporwave"] details[open] summary .cat-title::after {
     opacity: .8; transform: translate(10px, -10px); transition-delay: .07s;
   }
-  [data-theme="vaporwave"] details:active summary .cat-title {
+  [data-theme="vaporwave"] details[open]:active summary .cat-title {
     transform: translateZ(20px) translate(-3px, 3px) scale(.985); letter-spacing: .14em;
     transition-duration: .12s;
   }
-  [data-theme="vaporwave"] details:active summary .cat-title::before { opacity: 1; transform: translate(8px, -8px); transition-delay: 0s; }
-  [data-theme="vaporwave"] details:active summary .cat-title::after { opacity: .9; transform: translate(13px, -13px); transition-delay: .02s; }
+  [data-theme="vaporwave"] details[open]:active summary .cat-title::before { opacity: 1; transform: translate(8px, -8px); transition-delay: 0s; }
+  [data-theme="vaporwave"] details[open]:active summary .cat-title::after { opacity: .9; transform: translate(13px, -13px); transition-delay: .02s; }
 
   /* --- Web Brutalism: #88 Disco Solar de Dessau .fx-bh-disc --- */
   [data-theme="brutalism"] summary .cat-title { padding: .08em .45em; isolation: isolate; }
@@ -448,22 +441,19 @@
     background: #000; z-index: -1; transform: scaleX(0); transform-origin: right center;
     transition: transform .4s cubic-bezier(.22,1,.36,1);
   }
-  [data-theme="brutalism"] details:hover summary .cat-title,
-  [data-theme="brutalism"] details:focus-within summary .cat-title {
+  [data-theme="brutalism"] details[open] summary .cat-title {
     transform: translateZ(38px) translateX(4px);
   }
-  [data-theme="brutalism"] details:hover summary .cat-title::before,
-  [data-theme="brutalism"] details:focus-within summary .cat-title::before,
-  [data-theme="brutalism"] details:active summary .cat-title::before {
+  [data-theme="brutalism"] details[open] summary .cat-title::before,
+  [data-theme="brutalism"] details[open]:active summary .cat-title::before {
     transform: translateY(-50%) scale(1.15);
   }
-  [data-theme="brutalism"] details:hover summary .cat-title::after,
-  [data-theme="brutalism"] details:focus-within summary .cat-title::after,
-  [data-theme="brutalism"] details:active summary .cat-title::after { transform: scaleX(1); }
+  [data-theme="brutalism"] details[open] summary .cat-title::after,
+  [data-theme="brutalism"] details[open]:active summary .cat-title::after { transform: scaleX(1); }
   /* :active — el disco crece y la barra engorda */
-  [data-theme="brutalism"] details:active summary .cat-title { transform: translateZ(20px) translateX(7px); }
-  [data-theme="brutalism"] details:active summary .cat-title::before { transform: translateY(-50%) scale(1.35); }
-  [data-theme="brutalism"] details:active summary .cat-title::after { transform: scaleX(1) scaleY(1.6); }
+  [data-theme="brutalism"] details[open]:active summary .cat-title { transform: translateZ(20px) translateX(7px); }
+  [data-theme="brutalism"] details[open]:active summary .cat-title::before { transform: translateY(-50%) scale(1.35); }
+  [data-theme="brutalism"] details[open]:active summary .cat-title::after { transform: scaleX(1) scaleY(1.6); }
 
   /* --- Spatial UI: #102 Letras Infladas de Goma 3D .fx-cl-puffy --- */
   [data-theme="spatial"] summary .cat-title .char {
@@ -472,32 +462,32 @@
     transition: all .4s cubic-bezier(.34,1.65,.64,1);
     transition-delay: calc(var(--char-index) * 30ms);
   }
-  [data-theme="spatial"] details:hover summary .cat-title .char,
-  [data-theme="spatial"] details:focus-within summary .cat-title .char,
-  [data-theme="spatial"] details:active summary .cat-title .char { z-index: 1; }
-  [data-theme="spatial"] details:hover summary .cat-title .char:nth-child(3n+1),
-  [data-theme="spatial"] details:focus-within summary .cat-title .char:nth-child(3n+1),
-  [data-theme="spatial"] details:active summary .cat-title .char:nth-child(3n+1) {
+  [data-theme="spatial"] details[open] summary .cat-title .char,
+  [data-theme="spatial"] details[open]:active summary .cat-title .char { z-index: 1; }
+  [data-theme="spatial"] details[open] summary .cat-title .char:nth-child(3n+1),
+  [data-theme="spatial"] details[open]:active summary .cat-title .char:nth-child(3n+1) {
     background: #7bdff2; color: #0e4d64;
     box-shadow: 0 8px 16px rgba(123,223,242,.45), inset 0 4px 6px rgba(255,255,255,.85), inset 0 -5px 8px rgba(32,138,168,.4);
     transform: translateY(-5px) scale(1.12);
   }
-  [data-theme="spatial"] details:hover summary .cat-title .char:nth-child(3n+2),
-  [data-theme="spatial"] details:focus-within summary .cat-title .char:nth-child(3n+2),
-  [data-theme="spatial"] details:active summary .cat-title .char:nth-child(3n+2) {
+  [data-theme="spatial"] details[open] summary .cat-title .char:nth-child(3n+2),
+  [data-theme="spatial"] details[open]:active summary .cat-title .char:nth-child(3n+2) {
     background: #b2f7ef; color: #135e53;
     box-shadow: 0 8px 16px rgba(178,247,239,.45), inset 0 4px 6px rgba(255,255,255,.85), inset 0 -5px 8px rgba(42,157,143,.4);
     transform: translateY(3px) scale(1.08);
   }
-  [data-theme="spatial"] details:hover summary .cat-title .char:nth-child(3n),
-  [data-theme="spatial"] details:focus-within summary .cat-title .char:nth-child(3n),
-  [data-theme="spatial"] details:active summary .cat-title .char:nth-child(3n) {
+  [data-theme="spatial"] details[open] summary .cat-title .char:nth-child(3n),
+  [data-theme="spatial"] details[open]:active summary .cat-title .char:nth-child(3n) {
     background: #f7d6e0; color: #7a2847;
     box-shadow: 0 8px 16px rgba(247,214,224,.45), inset 0 4px 6px rgba(255,255,255,.9), inset 0 -5px 8px rgba(186,85,118,.35);
     transform: translateY(-3px) scale(1.1);
   }
   /* :active — las letras se aplastan como goma */
-  [data-theme="spatial"] details:active summary .cat-title .char { transform: translateY(0) scaleX(1.18) scaleY(.9); }
+  [data-theme="spatial"] details[open]:active summary .cat-title .char { transform: translateY(0) scaleX(1.18) scaleY(.9); }
+
+  /* Al cerrar, sin retardo en cascada: el efecto se retira de golpe */
+  [data-theme="consola"] details:not([open]) summary .cat-title .char,
+  [data-theme="spatial"] details:not([open]) summary .cat-title .char { transition-delay: 0s; }
 
   @media (max-width: 560px) {
     summary { font-size: 1.08rem; }
@@ -511,16 +501,14 @@
     [data-theme="memphis"] summary .cat-title .win-body,
     [data-theme="brutalism"] summary .cat-title::before,
     [data-theme="brutalism"] summary .cat-title::after { transition: none !important; }
-    details:hover summary .cat-title .char,
-    details:focus-within summary .cat-title .char,
-    details:active summary .cat-title .char { transform: none !important; }
-    [data-theme="memphis"] details:hover summary .cat-title,
-    [data-theme="memphis"] details:focus-within summary .cat-title,
-    [data-theme="memphis"] details:active summary .cat-title { transform: none; }
+    details[open] summary .cat-title .char,
+    details[open]:active summary .cat-title .char { transform: none !important; }
+    [data-theme="memphis"] details[open] summary .cat-title,
+    [data-theme="memphis"] details[open]:active summary .cat-title { transform: none; }
     [data-theme="vaporwave"] summary .cat-title::before,
     [data-theme="vaporwave"] summary .cat-title::after { display: none; }
-    [data-theme="vaporwave"] details:hover summary .cat-title,
-    [data-theme="vaporwave"] details:active summary .cat-title { letter-spacing: inherit; }
+    [data-theme="vaporwave"] details[open] summary .cat-title,
+    [data-theme="vaporwave"] details[open]:active summary .cat-title { letter-spacing: inherit; }
   }
 </style>
 </head>
@@ -673,6 +661,27 @@
       el.textContent = "";
       el.appendChild(bar);
       el.appendChild(body);
+    });
+  })();
+
+  // Acordeón exclusivo: al abrir una categoría se cierran las demás, para que
+  // el efecto tipográfico viva solo en la abierta y la anterior quede limpia.
+  // aria-expanded refleja el estado; el efecto CSS depende de details[open],
+  // así que al cerrar desaparece aunque queden hover o foco en el summary.
+  (function () {
+    var boxes = Array.prototype.slice.call(document.querySelectorAll("main details"));
+    function sync(box) {
+      var summary = box.querySelector("summary");
+      if (summary) summary.setAttribute("aria-expanded", box.open ? "true" : "false");
+    }
+    boxes.forEach(function (box) {
+      sync(box);
+      box.addEventListener("toggle", function () {
+        if (box.open) {
+          boxes.forEach(function (other) { if (other !== box && other.open) other.open = false; });
+        }
+        boxes.forEach(sync);
+      });
     });
   })();
 
