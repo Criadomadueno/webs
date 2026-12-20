@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Interactive Hover Media Preview — Demo</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* Estilos personalizados para animaciones internas de los medios y micro-interacciones */
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    @keyframes pulseRing {
+      0% { transform: scale(0.85); opacity: 0.7; }
+      50% { transform: scale(1.15); opacity: 0.25; }
+      100% { transform: scale(0.85); opacity: 0.7; }
+    }
+
+    @keyframes floatOrb {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      33% { transform: translate(18px, -14px) scale(1.08); }
+      66% { transform: translate(-14px, 12px) scale(0.94); }
+    }
+
+    .animated-mesh {
+      background: linear-gradient(-45deg, #0f172a, #1e1b4b, #312e81, #0f766e);
+      background-size: 300% 300%;
+      animation: gradientShift 6s ease infinite;
+    }
+
+    .orb-1 { animation: floatOrb 5s ease-in-out infinite; }
+    .orb-2 { animation: floatOrb 7s ease-in-out infinite reverse; }
+    .pulse-ring { animation: pulseRing 3s ease-in-out infinite; }
+
+    /* Subrayado punteado sutil estilo portfolio minimalista */
+    .name-trigger {
+      text-decoration-line: underline;
+      text-decoration-style: dotted;
+      text-underline-offset: 6px;
+      text-decoration-thickness: 1.5px;
+    }
+
+    /* Transición suave de los slides multimedia */
+    .media-slide {
+      transition: opacity 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+                  transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* Estilo del slider range */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      background: transparent;
+      cursor: pointer;
+    }
+    input[type="range"]::-webkit-slider-runnable-track {
+      height: 5px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.25);
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 2px solid #18181b;
+      margin-top: -5px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+      transition: transform 0.15s ease;
+    }
+    html:not(.dark) input[type="range"]::-webkit-slider-thumb {
+      background: #18181b;
+      border-color: #ffffff;
+    }
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.15);
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-zinc-50 text-zinc-900 dark:bg-[#0a0a0b] dark:text-zinc-100 transition-colors duration-300 flex flex-col justify-between selection:bg-indigo-500 selection:text-white overflow-x-hidden">
+
+  <!-- Barra superior minimalista -->
+  <header class="w-full max-w-5xl mx-auto px-6 pt-6 pb-2 flex items-center justify-between">
+    <div class="flex items-center gap-2.5">
+      <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+      <span class="font-mono text-xs uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
+        Interactive Hover Preview Lab
+      </span>
+    </div>
+
+    <div class="flex items-center gap-2">
+      <button
+        id="btn-code-modal"
+        class="px-3 py-1.5 rounded-lg text-xs font-medium bg-zinc-200/70 hover:bg-zinc-200 dark:bg-zinc-900 dark:hover:bg-zinc-800 border border-zinc-300/60 dark:border-zinc-800 transition flex items-center gap-1.5"
+        title="Ver código fuente"
+      >
+        <svg class="w-3.5 h-3.5 text-zinc-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
+        </svg>
+        <span>Ver Código</span>
+      </button>
+
+      <button
+        id="btn-theme"
+        class="p-2 rounded-lg bg-zinc-200/70 hover:bg-zinc-200 dark:bg-zinc-900 dark:hover:bg-zinc-800 border border-zinc-300/60 dark:border-zinc-800 transition"
+        aria-label="Cambiar tema"
+        title="Cambiar tema claro/oscuro"
+      >
+        <!-- Sol (visible en dark) -->
+        <svg id="icon-sun" class="w-4 h-4 hidden dark:block text-zinc-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+        </svg>
+        <!-- Luna (visible en light) -->
+        <svg id="icon-moon" class="w-4 h-4 block dark:hidden text-zinc-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Área central: Portfolio Bio estilo gd3.kr -->
+  <main class="flex-1 flex flex-col items-center justify-center px-6 py-12">
+    <div class="w-full max-w-xl space-y-6">
+      <!-- Etiqueta de instrucción sutil -->
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono bg-zinc-200/60 dark:bg-zinc-900/90 text-zinc-600 dark:text-zinc-400 border border-zinc-300/50 dark:border-zinc-800">
+        <span>Pasa el cursor sobre el nombre y haz clic para alternar</span>
+      </div>
+
+      <!-- Bloque de biografía minimalista -->
+      <div class="space-y-4 text-lg sm:text-xl leading-relaxed tracking-tight text-zinc-600 dark:text-zinc-400">
+        <p>
+          Hola, soy
+          <span
+            id="interactive-name"
+            tabindex="0"
+            role="button"
+            aria-label="Nombre interactivo: pasa el cursor para previsualizar y haz clic para cambiar multimedia"
+            class="name-trigger relative inline-block font-semibold text-zinc-950 dark:text-white cursor-pointer select-none decoration-zinc-400 dark:decoration-zinc-600 hover:decoration-indigo-500 dark:hover:decoration-indigo-400 transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 rounded"
+          >
+            Aarya Gadekar
+          </span>,
+          ingeniero de diseño y desarrollador frontend enfocado en interfaces táctiles, micro-interacciones y sistemas visuales con física fluida.
+        </p>
+        <p class="text-base text-zinc-500 dark:text-zinc-500">
+          Actualmente explorando movimiento generativo, tipografía cinética y herramientas creativas para la web.
+        </p>
+      </div>
+
+      <!-- Indicador rápido de estado en vivo -->
+      <div class="pt-2 flex flex-wrap items-center gap-3 text-xs font-mono text-zinc-500">
+        <span class="px-2.5 py-1 rounded-md bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800">
+          Slide activo: <strong id="status-slide" class="text-zinc-900 dark:text-zinc-200">1 / 4</strong>
+        </span>
+        <span class="px-2.5 py-1 rounded-md bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800">
+          Modo: <strong id="status-mode" class="text-zinc-900 dark:text-zinc-200">Cursor Lerp</strong>
+        </span>
+        <button
+          id="btn-pin-preview"
+          class="px-2.5 py-1 rounded-md bg-indigo-500/10 hover:bg-indigo-500/20 text-indigo-600 dark:text-indigo-400 border border-indigo-500/20 transition cursor-pointer"
+        >
+          Fijar vista previa (táctil/test)
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <!-- VENTANA MULTIMEDIA FLOTANTE (El corazón del efecto) -->
+  <div
+    id="preview-card"
+    class="fixed top-0 left-0 z-50 pointer-events-none opacity-0 will-change-transform"
+    style="width: 280px; height: 196px;"
+    aria-hidden="true"
+  >
+    <div
+      id="preview-inner"
+      class="relative w-full h-full rounded-2xl overflow-hidden bg-zinc-900 border border-white/15 shadow-[0_24px_60px_-12px_rgba(0,0,0,0.65)] transition-transform duration-300 ease-out scale-90"
+    >
+      <!-- Slide 1: Visual generativo animado en vivo (Canvas / Shader-like) -->
+      <div class="media-slide absolute inset-0 opacity-100 scale-100" data-slide="0">
+        <canvas id="generative-canvas" class="w-full h-full block"></canvas>
+        <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
+        <div class="absolute bottom-3 left-3.5 text-white">
+          <p class="text-[11px] font-mono uppercase tracking-wider text-indigo-300">01 · Generative Motion</p>
+          <p class="text-xs font-medium text-white/90">Campo de ondas en tiempo real</p>
+        </div>
+      </div>
+
+      <!-- Slide 2: Fotografía arquitectónica minimalista con fallback -->
+      <div class="media-slide absolute inset-0 opacity-0 scale-105" data-slide="1">
+        <img
+          src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=800&q=80"
+          onerror="this.src='https://placehold.co/600x420/18181b/a1a1aa?text=3D+Abstract+Render'"
+          alt="Arte abstracto 3D"
+          class="w-full h-full object-cover"
+        />
+        <div class="absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-transparent"></div>
+        <div class="absolute bottom-3 left-3.5 text-white">
+          <p class="text-[11px] font-mono uppercase tracking-wider text-emerald-300">02 · Visual Exploration</p>
+          <p class="text-xs font-medium text-white/90">Escultura digital &amp; luz</p>
+        </div>
+      </div>
+
+      <!-- Slide 3: Animación CSS pura de interfaz / audio visualizer -->
+      <div class="media-slide absolute inset-0 opacity-0 scale-105 animated-mesh flex items-center justify-center" data-slide="2">
+        <div class="relative flex items-center justify-center">
+          <div class="w-24 h-24 rounded-full border border-white/25 pulse-ring absolute"></div>
+          <div class="w-16 h-16 rounded-full bg-indigo-400/30 blur-xl orb-1 absolute"></div>
+          <div class="w-14 h-14 rounded-full bg-teal-300/30 blur-lg orb-2 absolute"></div>
+          <div class="relative z-10 px-3 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-[11px] font-mono text-white">
+            60 FPS · Spring
+          </div>
+        </div>
+        <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
+        <div class="absolute bottom-3 left-3.5 text-white">
+          <p class="text-[11px] font-mono uppercase tracking-wider text-cyan-300">03 · Micro-Interactions</p>
+          <p class="text-xs font-medium text-white/90">Física de resortes y shaders</p>
+        </div>
+      </div>
+
+      <!-- Slide 4: Fotografía de estudio / workspace minimalista -->
+      <div class="media-slide absolute inset-0 opacity-0 scale-105" data-slide="3">
+        <img
+          src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=800&q=80"
+          onerror="this.src='https://placehold.co/600x420/09090b/e4e4e7?text=Hardware+Lab'"
+          alt="Hardware y diseño retro-futurista"
+          class="w-full h-full object-cover"
+        />
+        <div class="absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-transparent"></div>
+        <div class="absolute bottom-3 left-3.5 text-white">
+          <p class="text-[11px] font-mono uppercase tracking-wider text-amber-300">04 · Hardware &amp; Craft</p>
+          <p class="text-xs font-medium text-white/90">Prototipado de interfaces</p>
+        </div>
+      </div>
+
+      <!-- Píldora indicadora superior derecha (ej. 1 / 4) -->
+      <div class="absolute top-2.5 right-2.5 z-20 px-2 py-0.5 rounded-full bg-black/55 backdrop-blur-md border border-white/15 text-[10px] font-mono text-white/90 flex items-center gap-1.5">
+        <span id="card-counter">1 / 4</span>
+      </div>
+
+      <!-- Barra de progreso segmentada superior -->
+      <div class="absolute top-2.5 left-3 right-14 z-20 flex gap-1" id="progress-bars">
+        <span class="h-0.5 flex-1 rounded-full bg-white transition-opacity duration-300"></span>
+        <span class="h-0.5 flex-1 rounded-full bg-white/30 transition-opacity duration-300"></span>
+        <span class="h-0.5 flex-1 rounded-full bg-white/30 transition-opacity duration-300"></span>
+        <span class="h-0.5 flex-1 rounded-full bg-white/30 transition-opacity duration-300"></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Panel de control interactivo inferior -->
+  <footer class="w-full max-w-5xl mx-auto px-4 sm:px-6 pb-6">
+    <div class="rounded-2xl bg-white/80 dark:bg-zinc-900/80 backdrop-blur-xl border border-zinc-200/80 dark:border-zinc-800/90 p-4 sm:p-5 shadow-lg">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-center">
+
+        <!-- Control 1: Modo de seguimiento -->
+        <div class="space-y-1.5">
+          <label class="block text-[11px] font-mono uppercase tracking-wider text-zinc-500">
+            Posicionamiento
+          </label>
+          <div class="grid grid-cols-2 gap-1 p-1 rounded-xl bg-zinc-100 dark:bg-zinc-950 border border-zinc-200/60 dark:border-zinc-800">
+            <button
+              id="mode-cursor"
+              class="px-2.5 py-1.5 rounded-lg text-xs font-medium bg-white dark:bg-zinc-800 text-zinc-900 dark:text-white shadow-sm transition cursor-pointer"
+            >
+              Seguir Cursor
+            </button>
+            <button
+              id="mode-anchor"
+              class="px-2.5 py-1.5 rounded-lg text-xs font-medium text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-200 transition cursor-pointer"
+            >
+              Anclado Arriba
+            </button>
+          </div>
+        </div>
+
+        <!-- Control 2: Suavizado (Lerp Factor) -->
+        <div class="space-y-1.5">
+          <div class="flex justify-between text-[11px] font-mono">
+            <span class="uppercase tracking-wider text-zinc-500">Inercia (Lerp)</span>
+            <span id="lerp-val" class="text-zinc-800 dark:text-zinc-200">0.16</span>
+          </div>
+          <input
+            id="input-lerp"
+            type="range"
+            min="0.04"
+            max="0.50"
+            step="0.02"
+            value="0.16"
+            class="w-full"
+          />
+          <div class="flex justify-between text-[10px] text-zinc-400">
+            <span>Flotante</span>
+            <span>Instantáneo</span>
+          </div>
+        </div>
+
+        <!-- Control 3: Tamaño de tarjeta -->
+        <div class="space-y-1.5">
+          <div class="flex justify-between text-[11px] font-mono">
+            <span class="uppercase tracking-wider text-zinc-500">Tamaño Tarjeta</span>
+            <span id="size-val" class="text-zinc-800 dark:text-zinc-200">280px</span>
+          </div>
+          <input
+            id="input-size"
+            type="range"
+            min="200"
+            max="380"
+            step="10"
+            value="280"
+            class="w-full"
+          />
+          <div class="flex justify-between text-[10px] text-zinc-400">
+            <span>Compacta</span>
+            <span>Expandida</span>
+          </div>
+        </div>
+
+        <!-- Control 4: Texto personalizado y cambio manual -->
+        <div class="space-y-1.5">
+          <label for="input-name" class="block text-[11px] font-mono uppercase tracking-wider text-zinc-500">
+            Texto Disparador
+          </label>
+          <div class="flex gap-2">
+            <input
+              id="input-name"
+              type="text"
+              value="Aarya Gadekar"
+              maxlength="28"
+              class="w-full px-3 py-1.5 rounded-xl text-xs bg-zinc-100 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 focus:outline-none focus:border-indigo-500 transition"
+              placeholder="Escribe un nombre..."
+            />
+            <button
+              id="btn-next-slide"
+              class="shrink-0 px-3 py-1.5 rounded-xl text-xs font-medium bg-zinc-900 text-white dark:bg-white dark:text-zinc-950 hover:opacity-90 transition cursor-pointer"
+              title="Cambiar al siguiente multimedia"
+            >
+              Siguiente →
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal para inspeccionar y copiar el código limpio -->
+  <div
+    id="code-modal"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/60 backdrop-blur-sm"
+  >
+    <div class="w-full max-w-2xl rounded-2xl bg-zinc-900 border border-zinc-800 text-zinc-100 shadow-2xl overflow-hidden">
+      <div class="px-5 py-3.5 border-b border-zinc-800 flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="text-xs font-mono font-medium text-zinc-300">hover-preview.js</span>
+          <span class="text-[11px] px-2 py-0.5 rounded bg-zinc-800 text-zinc-400">Vanilla JS + Lerp</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <button
+            id="btn-copy-code"
+            class="px-3 py-1 rounded-lg text-xs font-medium bg-indigo-600 hover:bg-indigo-500 text-white transition cursor-pointer"
+          >
+            Copiar snippet
+          </button>
+          <button
+            id="btn-close-modal"
+            class="p-1.5 rounded-lg text-zinc-400 hover:text-white hover:bg-zinc-800 transition cursor-pointer"
+          >
+            ✕
+          </button>
+        </div>
+      </div>
+      <div class="p-5 max-h-[65vh] overflow-y-auto">
+        <pre id="snippet-content" class="text-xs font-mono leading-relaxed text-zinc-300 whitespace-pre-wrap"></pre>
+      </div>
+    </div>
+  </div>
+
+  <!-- Notificación Toast flotante -->
+  <div
+    id="toast"
+    class="fixed bottom-24 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 text-xs font-medium shadow-xl opacity-0 pointer-events-none transition-opacity duration-200"
+  >
+    Código copiado al portapapeles
+  </div>
+
+  <script>
+    /**
+     * Lógica principal de la vista previa multimedia con interpolación lineal (Lerp)
+     * y rotación de elementos al hacer clic.
+     */
+    (function () {
+      // Referencias del DOM
+      const triggerEl = document.getElementById('interactive-name');
+      const cardEl = document.getElementById('preview-card');
+      const cardInnerEl = document.getElementById('preview-inner');
+      const slides = document.querySelectorAll('.media-slide');
+      const progressBars = document.querySelectorAll('#progress-bars span');
+      const cardCounterEl = document.getElementById('card-counter');
+      const statusSlideEl = document.getElementById('status-slide');
+      const statusModeEl = document.getElementById('status-mode');
+
+      // Controles
+      const modeCursorBtn = document.getElementById('mode-cursor');
+      const modeAnchorBtn = document.getElementById('mode-anchor');
+      const inputLerp = document.getElementById('input-lerp');
+      const lerpValEl = document.getElementById('lerp-val');
+      const inputSize = document.getElementById('input-size');
+      const sizeValEl = document.getElementById('size-val');
+      const inputName = document.getElementById('input-name');
+      const btnNextSlide = document.getElementById('btn-next-slide');
+      const btnPinPreview = document.getElementById('btn-pin-preview');
+      const btnTheme = document.getElementById('btn-theme');
+
+      // Modal de código
+      const codeModal = document.getElementById('code-modal');
+      const btnCodeModal = document.getElementById('btn-code-modal');
+      const btnCloseModal = document.getElementById('btn-close-modal');
+      const btnCopyCode = document.getElementById('btn-copy-code');
+      const snippetContent = document.getElementById('snippet-content');
+      const toastEl = document.getElementById('toast');
+
+      // Estado de la interacción
+      const state = {
+        isHovered: false,
+        isPinned: false,
+        currentIndex: 0,
+        totalSlides: slides.length,
+        mode: 'cursor', // 'cursor' | 'anchor'
+        lerpFactor: 0.16,
+        cardWidth: 280,
+        // Posición objetivo (ratón o ancla) y posición actual suavizada
+        targetX: window.innerWidth / 2,
+        targetY: window.innerHeight / 2,
+        currentX: window.innerWidth / 2,
+        currentY: window.innerHeight / 2,
+        // Velocidad para añadir inclinación dinámica sutil (tilt)
+        velocityX: 0,
+      };
+
+      /**
+       * Actualiza la visibilidad visual de la tarjeta flotante
+       */
+      function updateCardVisibility() {
+        const visible = state.isHovered || state.isPinned;
+        if (visible) {
+          cardEl.style.opacity = '1';
+          cardInnerEl.classList.remove('scale-90');
+          cardInnerEl.classList.add('scale-100');
+        } else {
+          cardEl.style.opacity = '0';
+          cardInnerEl.classList.remove('scale-100');
+          cardInnerEl.classList.add('scale-90');
+        }
+      }
+
+      /**
+       * Cambia el slide multimedia activo con transición cruzada y escala
+       */
+      function setSlide(newIndex) {
+        state.currentIndex = (newIndex + state.totalSlides) % state.totalSlides;
+
+        slides.forEach((slide, idx) => {
+          if (idx === state.currentIndex) {
+            slide.classList.remove('opacity-0', 'scale-105');
+            slide.classList.add('opacity-100', 'scale-100');
+          } else {
+            slide.classList.remove('opacity-100', 'scale-100');
+            slide.classList.add('opacity-0', 'scale-105');
+          }
+        });
+
+        progressBars.forEach((bar, idx) => {
+          bar.style.opacity = idx === state.currentIndex ? '1' : '0.3';
+        });
+
+        const label = `${state.currentIndex + 1} / ${state.totalSlides}`;
+        cardCounterEl.textContent = label;
+        statusSlideEl.textContent = label;
+
+        // Micro-rebote táctil al hacer clic
+        cardInnerEl.style.transform = 'scale(0.96)';
+        setTimeout(() => {
+          cardInnerEl.style.transform = '';
+        }, 120);
+      }
+
+      /**
+       * Calcula la posición anclada justo encima del texto disparador
+       */
+      function computeAnchorPosition() {
+        const rect = triggerEl.getBoundingClientRect();
+        const cardHeight = state.cardWidth * 0.7;
+        const x = rect.left + rect.width / 2 - state.cardWidth / 2;
+        const y = rect.top - cardHeight - 14;
+        // Evitar que se salga por arriba de la pantalla
+        return {
+          x: Math.max(12, Math.min(window.innerWidth - state.cardWidth - 12, x)),
+          y: y < 12 ? rect.bottom + 14 : y,
+        };
+      }
+
+      /**
+       * Bucle de animación a 60/120 FPS con interpolación lineal (Lerp)
+       */
+      function animate() {
+        if (state.mode === 'anchor' || state.isPinned) {
+          const anchor = computeAnchorPosition();
+          state.targetX = anchor.x;
+          state.targetY = anchor.y;
+        }
+
+        const prevX = state.currentX;
+        state.currentX += (state.targetX - state.currentX) * state.lerpFactor;
+        state.currentY += (state.targetY - state.currentY) * state.lerpFactor;
+
+        // Calcular inclinación sutil basada en la velocidad horizontal del ratón
+        const dx = state.currentX - prevX;
+        const tilt = Math.max(-6, Math.min(6, dx * 0.35));
+
+        cardEl.style.transform = `translate3d(${state.currentX.toFixed(2)}px, ${state.currentY.toFixed(2)}px, 0) rotate(${tilt.toFixed(2)}deg)`;
+
+        requestAnimationFrame(animate);
+      }
+
+      // Eventos del disparador (Nombre)
+      triggerEl.addEventListener('mouseenter', (e) => {
+        state.isHovered = true;
+        if (state.mode === 'cursor') {
+          const offsetX = 18;
+          const offsetY = -(state.cardWidth * 0.7) - 16;
+          state.targetX = e.clientX + offsetX;
+          state.targetY = Math.max(16, e.clientY + offsetY);
+          // Posicionar instantáneamente al entrar para evitar salto desde el origen
+          state.currentX = state.targetX;
+          state.currentY = state.targetY;
+        }
+        updateCardVisibility();
+      });
+
+      triggerEl.addEventListener('mousemove', (e) => {
+        if (state.mode !== 'cursor' || state.isPinned) return;
+        const cardHeight = state.cardWidth * 0.7;
+        const rawX = e.clientX + 18;
+        const rawY = e.clientY - cardHeight - 16;
+
+        // Mantener la tarjeta dentro de los límites del viewport
+        state.targetX = Math.min(window.innerWidth - state.cardWidth - 16, Math.max(16, rawX));
+        state.targetY = rawY < 16 ? e.clientY + 22 : rawY;
+      });
+
+      triggerEl.addEventListener('mouseleave', () => {
+        state.isHovered = false;
+        updateCardVisibility();
+      });
+
+      triggerEl.addEventListener('click', () => {
+        setSlide(state.currentIndex + 1);
+      });
+
+      // Soporte teclado (Enter / Espacio)
+      triggerEl.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          state.isHovered = true;
+          updateCardVisibility();
+          setSlide(state.currentIndex + 1);
+        }
+      });
+
+      // Controles del panel inferior
+      modeCursorBtn.addEventListener('click', () => {
+        state.mode = 'cursor';
+        statusModeEl.textContent = 'Cursor Lerp';
+        modeCursorBtn.className = 'px-2.5 py-1.5 rounded-lg text-xs font-medium bg-white dark:bg-zinc-800 text-zinc-900 dark:text-white shadow-sm transition cursor-pointer';
+        modeAnchorBtn.className = 'px-2.5 py-1.5 rounded-lg text-xs font-medium text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-200 transition cursor-pointer';
+      });
+
+      modeAnchorBtn.addEventListener('click', () => {
+        state.mode = 'anchor';
+        statusModeEl.textContent = 'Anclado';
+        modeAnchorBtn.className = 'px-2.5 py-1.5 rounded-lg text-xs font-medium bg-white dark:bg-zinc-800 text-zinc-900 dark:text-white shadow-sm transition cursor-pointer';
+        modeCursorBtn.className = 'px-2.5 py-1.5 rounded-lg text-xs font-medium text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-200 transition cursor-pointer';
+      });
+
+      inputLerp.addEventListener('input', (e) => {
+        state.lerpFactor = parseFloat(e.target.value);
+        lerpValEl.textContent = state.lerpFactor.toFixed(2);
+      });
+
+      inputSize.addEventListener('input', (e) => {
+        state.cardWidth = parseInt(e.target.value, 10);
+        const cardHeight = Math.round(state.cardWidth * 0.7);
+        cardEl.style.width = `${state.cardWidth}px`;
+        cardEl.style.height = `${cardHeight}px`;
+        sizeValEl.textContent = `${state.cardWidth}px`;
+      });
+
+      inputName.addEventListener('input', (e) => {
+        triggerEl.textContent = e.target.value.trim() || 'Aarya Gadekar';
+      });
+
+      btnNextSlide.addEventListener('click', () => {
+        setSlide(state.currentIndex + 1);
+      });
+
+      btnPinPreview.addEventListener('click', () => {
+        state.isPinned = !state.isPinned;
+        btnPinPreview.textContent = state.isPinned ? 'Soltar vista previa' : 'Fijar vista previa (táctil/test)';
+        updateCardVisibility();
+      });
+
+      btnTheme.addEventListener('click', () => {
+        document.documentElement.classList.toggle('dark');
+      });
+
+      // Modal con snippet limpio y reutilizable
+      const cleanSnippet = `// 1. HTML:
+// <span id="name" class="cursor-pointer underline decoration-dotted">Tu Nombre</span>
+// <div id="preview" class="fixed top-0 left-0 pointer-events-none opacity-0 transition-opacity">
+//   <img id="preview-img" src="foto1.jpg" class="w-64 h-44 object-cover rounded-xl shadow-2xl" />
+// </div>
+
+const media = ['foto1.jpg', 'foto2.jpg', 'foto3.jpg'];
+let index = 0, targetX = 0, targetY = 0, currentX = 0, currentY = 0;
+
+const nameEl = document.getElementById('name');
+const cardEl = document.getElementById('preview');
+const imgEl  = document.getElementById('preview-img');
+
+nameEl.addEventListener('mouseenter', (e) => {
+  cardEl.style.opacity = '1';
+  currentX = targetX = e.clientX + 16;
+  currentY = targetY = e.clientY - 190;
+});
+
+nameEl.addEventListener('mousemove', (e) => {
+  targetX = e.clientX + 16;
+  targetY = e.clientY - 190;
+});
+
+nameEl.addEventListener('mouseleave', () => {
+  cardEl.style.opacity = '0';
+});
+
+nameEl.addEventListener('click', () => {
+  index = (index + 1) % media.length;
+  imgEl.src = media[index];
+});
+
+function renderLoop() {
+  currentX += (targetX - currentX) * 0.16; // Suavizado Lerp
+  currentY += (targetY - currentY) * 0.16;
+  cardEl.style.transform = \`translate3d(\${currentX}px, \${currentY}px, 0)\`;
+  requestAnimationFrame(renderLoop);
+}
+renderLoop();`;
+
+      snippetContent.textContent = cleanSnippet;
+
+      btnCodeModal.addEventListener('click', () => {
+        codeModal.classList.remove('hidden');
+        codeModal.classList.add('flex');
+      });
+
+      btnCloseModal.addEventListener('click', () => {
+        codeModal.classList.add('hidden');
+        codeModal.classList.remove('flex');
+      });
+
+      codeModal.addEventListener('click', (e) => {
+        if (e.target === codeModal) {
+          codeModal.classList.add('hidden');
+          codeModal.classList.remove('flex');
+        }
+      });
+
+      btnCopyCode.addEventListener('click', () => {
+        const textarea = document.createElement('textarea');
+        textarea.value = cleanSnippet;
+        document.body.appendChild(textarea);
+        textarea.select();
+        document.execCommand('copy');
+        document.body.removeChild(textarea);
+
+        toastEl.style.opacity = '1';
+        setTimeout(() => {
+          toastEl.style.opacity = '0';
+        }, 2000);
+      });
+
+      /**
+       * Canvas generativo para el Slide 01 (simula un loop de video/shader fluido)
+       */
+      function initGenerativeCanvas() {
+        const canvas = document.getElementById('generative-canvas');
+        const ctx = canvas.getContext('2d');
+        let t = 0;
+
+        function resizeCanvas() {
+          const rect = canvas.parentElement.getBoundingClientRect();
+          canvas.width = rect.width || 300;
+          canvas.height = rect.height || 210;
+        }
+        resizeCanvas();
+        window.addEventListener('resize', resizeCanvas);
+
+        function drawWave() {
+          const w = canvas.width;
+          const h = canvas.height;
+          ctx.fillStyle = '#09090b';
+          ctx.fillRect(0, 0, w, h);
+
+          for (let i = 0; i < 6; i++) {
+            ctx.beginPath();
+            ctx.lineWidth = 1.5;
+            ctx.strokeStyle = `hsla(${225 + i * 16}, 85%, 65%, ${0.25 + i * 0.1})`;
+
+            for (let x = 0; x <= w; x += 6) {
+              const y =
+                h * 0.48 +
+                Math.sin(x * 0.018 + t + i * 0.55) * 24 +
+                Math.cos(x * 0.01 - t * 0.8) * 12;
+              if (x === 0) ctx.moveTo(x, y);
+              else ctx.lineTo(x, y);
+            }
+            ctx.stroke();
+          }
+
+          t += 0.035;
+          requestAnimationFrame(drawWave);
+        }
+        drawWave();
+      }
+
+      // Inicialización tras cargar la ventana
+      window.addEventListener('load', () => {
+        initGenerativeCanvas();
+        animate();
+      });
+    })();
+  </script>
+</body>
+</html>
