@@ -14,3 +14,5 @@ Cada página vive en su propia carpeta con un `index.html`, y el `index.html` de
 - [`switch-ethernet/`](switch-ethernet/) — Switch Ethernet RJ-45, full duplex y búfer
 - [`calculadora-vlsm-ospf/`](calculadora-vlsm-ospf/) — Calculadora visual VLSM y OSPF (ASIR)
 - [`laboratorio-sql/`](laboratorio-sql/) — Laboratorio visual de SQL (ASIR)
+- [`arquitectura-microprocesador/`](arquitectura-microprocesador/) — Arquitectura completa del microprocesador y la placa base en 3D
+- [`galeria-de-frontends/`](galeria-de-frontends/) — Museo vivo de estilos UI / frontend (70 estilos)
