@@ -594,22 +594,22 @@
     [data-theme="vaporwave"] details[open]:active summary .cat-title { letter-spacing: inherit; }
   }
 
-  /* Patita de gato + aparición de Mario */
-  .cat-paw, .mario-peek { position: fixed; left: 0; z-index: 40; margin: 0; padding: 0; border: 0; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
-  .cat-paw { top: 56%; width: clamp(96px, 17vw, 175px); transform: translate(-34%, -50%); }
-  .cat-paw img { display: block; width: 100%; height: auto; transform-origin: 12% 50%; animation: paw-bob 2.6s ease-in-out infinite; filter: drop-shadow(0 6px 10px rgba(0,0,0,.35)); }
-  @keyframes paw-bob { 0%,100% { transform: translateY(-7px) rotate(-2.5deg); } 50% { transform: translateY(7px) rotate(2.5deg); } }
+  /* Patita de gato (esquina inferior derecha) + aparición de Mario (borde izquierdo) */
+  .cat-paw, .mario-peek { position: fixed; z-index: 40; margin: 0; padding: 0; border: 0; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .cat-paw { right: 0; bottom: 0; width: clamp(88px, 14vw, 150px); transform: translate(27%, 26%); }
+  .cat-paw img { display: block; width: 100%; height: auto; animation: paw-bob 2.6s ease-in-out infinite; filter: drop-shadow(0 6px 10px rgba(0,0,0,.35)); }
+  @keyframes paw-bob { 0%,100% { transform: scaleX(-1) translateY(-4px) rotate(2deg); } 50% { transform: scaleX(-1) translateY(4px) rotate(-2.5deg); } }
   .cat-paw:focus-visible, .mario-peek:focus-visible { outline: 3px dashed currentColor; outline-offset: 4px; }
-  .mario-peek { top: 44%; width: clamp(190px, 32vw, 345px); transform: translate(-112%, -50%); transition: transform .75s cubic-bezier(.22,1.35,.36,1); pointer-events: none; }
+  .mario-peek { left: 0; top: 44%; width: clamp(190px, 32vw, 345px); transform: translate(-112%, -50%); transition: transform .75s cubic-bezier(.22,1.35,.36,1); pointer-events: none; }
   .mario-peek img { display: block; width: 100%; height: auto; filter: drop-shadow(0 10px 18px rgba(0,0,0,.4)); }
   .mario-peek.show { transform: translate(-16%, -50%); pointer-events: auto; }
   @media (max-width: 560px) {
-    .cat-paw { width: 92px; top: 60%; }
+    .cat-paw { width: 92px; }
     .mario-peek { width: min(52vw, 225px); top: 46%; }
     .mario-peek.show { transform: translate(-12%, -50%); }
   }
   @media (prefers-reduced-motion: reduce) {
-    .cat-paw img { animation: none; }
+    .cat-paw img { animation: none; transform: scaleX(-1); }
     .mario-peek { transition: none; }
   }
 </style>
