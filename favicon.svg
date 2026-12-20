@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>El cajón de Turing</title>
+  <defs>
+    <pattern id="scan" width="64" height="4" patternUnits="userSpaceOnUse">
+      <rect width="64" height="1.1" fill="#000" opacity=".28"/>
+    </pattern>
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="1.6"/>
+    </filter>
+  </defs>
+  <rect width="64" height="64" fill="#000"/>
+  <!-- Halo neón de consola -->
+  <polygon points="7,25 16,13 58,13 58,45 49,57 7,57" fill="none"
+           stroke="#33ff66" stroke-width="6" opacity=".45" filter="url(#glow)"/>
+  <!-- Caja abierta: lateral, tapa y frente -->
+  <polygon points="49,25 58,13 58,45 49,57" fill="#021a0a"
+           stroke="#33ff66" stroke-width="4.5" stroke-linejoin="round"/>
+  <polygon points="7,25 16,13 58,13 49,25" fill="#052b12"
+           stroke="#33ff66" stroke-width="4.5" stroke-linejoin="round"/>
+  <rect x="7" y="25" width="42" height="32" fill="#031207"
+        stroke="#33ff66" stroke-width="4.5"/>
+  <!-- Ceros y unos dentro del cajón -->
+  <rect x="14" y="33" width="11" height="16" rx="5.5" fill="none"
+        stroke="#8cffaa" stroke-width="4"/>
+  <polyline points="33,38 38,33 38,49" fill="none" stroke="#8cffaa"
+            stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="32" y1="49" x2="44" y2="49" stroke="#8cffaa"
+        stroke-width="4.5" stroke-linecap="round"/>
+  <!-- Scanlines CRT -->
+  <rect width="64" height="64" fill="url(#scan)"/>
+</svg>
