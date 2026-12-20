@@ -679,9 +679,53 @@
         #spec-svg-container svg path[stroke="#aaff00"] {
             stroke: var(--accent-secondary);
         }
+
+        /* ==========================================================================
+           NAVEGACIÓN POR SECCIONES: BOTONES CUADRADOS A LA IZQUIERDA
+           (solo reorganiza la navegación; la paleta y el CRT de cada tema intactos)
+           ========================================================================== */
+        html, body { height: 100%; }
+        body { display: flex; flex-direction: column; height: 100dvh; overflow: hidden; }
+        header#main-header { flex: 0 0 auto; }
+        .em-shell { flex: 1 1 auto; min-height: 0; display: flex; align-items: stretch; position: relative; z-index: 10; }
+        .em-sidebar {
+            flex: 0 0 96px; display: flex; flex-direction: column; gap: 10px;
+            padding: 14px 10px; overflow-y: auto; overflow-x: hidden;
+            background: var(--bg-panel); border-right: 3px solid var(--accent-primary);
+        }
+        .em-nav-btn {
+            width: 100%; min-height: 78px; display: flex; flex-direction: column;
+            align-items: center; justify-content: center; gap: 6px; padding: 8px 2px;
+            background: var(--bg-card); color: var(--accent-primary);
+            border: 2px solid var(--accent-primary); border-radius: var(--box-radius);
+            box-shadow: 3px 3px 0 var(--shadow-sm-color);
+            font-family: var(--font-body); font-weight: 800; font-size: 10px;
+            letter-spacing: .04em; text-transform: uppercase; cursor: pointer;
+            transition: transform .12s ease, background-color .12s ease, color .12s ease;
+        }
+        .em-nav-btn svg { width: 26px; height: 26px; flex: 0 0 auto; }
+        .em-nav-btn:hover { transform: translate(-1px,-1px); }
+        .em-nav-btn:active { transform: translate(2px,2px); box-shadow: 1px 1px 0 var(--shadow-sm-color); }
+        .em-nav-btn.active { background: var(--accent-primary); color: var(--text-inverse); }
+        .em-nav-btn:focus-visible { outline: 3px dashed var(--accent-secondary); outline-offset: 2px; }
+        .em-content { flex: 1 1 auto; min-width: 0; min-height: 0; overflow-y: auto; overflow-x: hidden; scroll-behavior: smooth; }
+        .em-panel { display: none; }
+        .em-panel.active { display: block; animation: em-panel-in .22s ease; }
+        @keyframes em-panel-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+        @media (prefers-reduced-motion: reduce) {
+            .em-panel.active { animation: none; }
+            .em-nav-btn { transition: none; }
+            .em-content { scroll-behavior: auto; }
+        }
+        @media (max-width: 640px) {
+            .em-sidebar { flex-basis: 62px; gap: 8px; padding: 10px 6px; border-right-width: 2px; }
+            .em-nav-btn { min-height: 62px; font-size: 8.5px; gap: 4px; box-shadow: 2px 2px 0 var(--shadow-sm-color); }
+            .em-nav-btn svg { width: 22px; height: 22px; }
+            header#main-header .max-w-7xl { padding-top: .5rem; padding-bottom: .5rem; gap: .5rem; }
+        }
     </style>
 </head>
-<body class="theme-cyber min-h-screen pb-16 selection:bg-neon-green selection:text-void-black">
+<body class="theme-cyber selection:bg-neon-green selection:text-void-black">
     <!-- Capa CRT Scanlines -->
     <div class="scanlines" aria-hidden="true"></div>
 
@@ -719,21 +763,26 @@
                 </button>
             </div>
 
-            <nav class="flex flex-wrap gap-2 text-xs md:text-sm font-bold">
-                <a href="#simulador" class="px-2 py-1 border-2 border-neon-green hover:bg-neon-green hover:text-void-black transition-colors">01.SIMULADOR</a>
-                <a href="#espectro" class="px-2 py-1 border-2 border-neon-green hover:bg-neon-green hover:text-void-black transition-colors">02.ESPECTRO</a>
-                <a href="#teoria" class="px-2 py-1 border-2 border-neon-green hover:bg-neon-green hover:text-void-black transition-colors">03.FÍSICA</a>
-                <a href="#quiz" class="px-2 py-1 border-2 border-neon-green hover:bg-neon-green hover:text-void-black transition-colors">04.TERMINAL_TEST</a>
-            </nav>
         </div>
     </header>
 
-    <main class="max-w-7xl mx-auto px-4 pt-8 space-y-12 relative z-10">
+
+    <!-- Navegación por secciones: botones cuadrados a la izquierda, una sección cada vez -->
+    <div class="em-shell">
+        <aside class="em-sidebar" role="tablist" aria-label="Secciones de la página" aria-orientation="vertical">
+            <button type="button" class="em-nav-btn active" id="tab-inicio" data-target="inicio" role="tab" aria-controls="inicio" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M3 11 12 3l9 8"/><path d="M5 10v11h14V10"/><path d="M9 21v-6h6v6"/></svg><span>Inicio</span></button>
+            <button type="button" class="em-nav-btn" id="tab-simulador" data-target="simulador" role="tab" aria-controls="simulador" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 12c2.5-6 5-6 7.5 0s5 6 7.5 0 3.5-4 5-2"/><path d="M2 19h20" stroke-dasharray="2 3"/></svg><span>Simulador</span></button>
+            <button type="button" class="em-nav-btn" id="tab-espectro" data-target="espectro" role="tab" aria-controls="espectro" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20V10M9.5 20V4M15 20v-9M20.5 20V7"/></svg><span>Espectro</span></button>
+            <button type="button" class="em-nav-btn" id="tab-teoria" data-target="teoria" role="tab" aria-controls="teoria" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4h13a3 3 0 0 1 3 3v13H7a3 3 0 0 1-3-3z"/><path d="M4 17a3 3 0 0 1 3-3h13"/></svg><span>Física</span></button>
+            <button type="button" class="em-nav-btn" id="tab-quiz" data-target="quiz" role="tab" aria-controls="quiz" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="16"/><path d="m7 9 3 3-3 3M12.5 15H17"/></svg><span>Quiz</span></button>
+        </aside>
+        <div class="em-content" id="em-content">
+    <main class="max-w-7xl mx-auto px-4 pt-6 relative z-10">
 
         <!-- ==========================================================================
              HERO SECTION: TÍTULO E INTRODUCCIÓN
              ========================================================================== -->
-        <section class="brutal-box p-6 md:p-8 relative overflow-hidden">
+        <section id="inicio" class="em-panel active brutal-box p-6 md:p-8 relative overflow-hidden" role="tabpanel" aria-labelledby="tab-inicio">
             <div class="flex flex-wrap justify-between items-start gap-4 border-b-2 border-dark-green pb-4 mb-6">
                 <span id="hero-tag" class="bg-matrix-dim text-neon-green border border-neon-green px-2 py-0.5 text-xs font-bold">
                     MÓDULO EDUCATIVO INTERACTIVO // FÍSICA ELECTROMAGNÉTICA
@@ -770,7 +819,7 @@
         <!-- ==========================================================================
              SECCIÓN 1: SIMULADOR INTERACTIVO 3D ISOMÉTRICO EN TIEMPO REAL
              ========================================================================== -->
-        <section id="simulador" class="space-y-4">
+        <section id="simulador" class="em-panel space-y-4" role="tabpanel" aria-labelledby="tab-simulador">
             <div class="flex flex-wrap items-center justify-between gap-2">
                 <h2 class="section-pill-heading text-2xl md:text-3xl font-extrabold uppercase bg-neon-green text-void-black px-3 py-1 inline-block">
                     <span class="vic-ornament text-void-black">❖</span>01 // SIMULADOR 3D DE PROPAGACIÓN EM
@@ -923,7 +972,7 @@
         <!-- ==========================================================================
              SECCIÓN 2: EXPLORADOR INTERACTIVO DEL ESPECTRO ELECTROMAGNÉTICO
              ========================================================================== -->
-        <section id="espectro" class="space-y-4">
+        <section id="espectro" class="em-panel space-y-4" role="tabpanel" aria-labelledby="tab-espectro">
             <div class="flex flex-wrap items-center justify-between gap-2">
                 <h2 class="section-pill-heading text-2xl md:text-3xl font-extrabold uppercase bg-neon-green text-void-black px-3 py-1 inline-block">
                     <span class="vic-ornament text-void-black">❖</span>02 // EXPLORADOR DEL ESPECTRO ELECTROMAGNÉTICO
@@ -1021,7 +1070,7 @@
         <!-- ==========================================================================
              SECCIÓN 3: CONCEPTOS FUNDAMENTALES DE FÍSICA ELECTROMAGNÉTICA
              ========================================================================== -->
-        <section id="teoria" class="space-y-4">
+        <section id="teoria" class="em-panel space-y-4" role="tabpanel" aria-labelledby="tab-teoria">
             <h2 class="section-pill-heading text-2xl md:text-3xl font-extrabold uppercase bg-neon-green text-void-black px-3 py-1 inline-block">
                 <span class="vic-ornament text-void-black">❖</span>03 // ARQUITECTURA FÍSICA DE LA ONDA
             </h2>
@@ -1115,7 +1164,7 @@
         <!-- ==========================================================================
              SECCIÓN 4: TERMINAL DE VERIFICACIÓN DE CONOCIMIENTOS (MINI-QUIZ)
              ========================================================================== -->
-        <section id="quiz" class="space-y-4">
+        <section id="quiz" class="em-panel space-y-4" role="tabpanel" aria-labelledby="tab-quiz">
             <div class="flex flex-wrap items-center justify-between gap-2">
                 <h2 class="section-pill-heading text-2xl md:text-3xl font-extrabold uppercase bg-neon-green text-void-black px-3 py-1 inline-block">
                     <span class="vic-ornament text-void-black">❖</span>04 // TERMINAL DE VERIFICACIÓN [QUIZ]
@@ -1142,7 +1191,7 @@
     <!-- ==========================================================================
          FOOTER ADAPTATIVO
          ========================================================================== -->
-    <footer class="max-w-7xl mx-auto px-4 mt-14 relative z-10">
+    <footer class="max-w-7xl mx-auto px-4 mt-6 mb-6 relative z-10">
         <div class="brutal-box p-4 flex flex-wrap justify-between items-center gap-4 text-xs bg-void-black">
             <div id="footer-title" class="font-bold">
                 EM_WAVE_LAB // INTERFAZ EDUCATIVA DE FÍSICA ELECTROMAGNÉTICA
@@ -1152,6 +1201,8 @@
             </div>
         </div>
     </footer>
+        </div>
+    </div>
 
     <!-- ==========================================================================
          LÓGICA JAVASCRIPT: MOTOR 3D ISOMÉTRICO, TEMAS EN TIEMPO REAL, ESPECTRO Y QUIZ
@@ -1492,16 +1543,20 @@
 
             // 1. Canvas principal 3D
             const rect = canvasContainer.getBoundingClientRect();
-            emCanvas.width = rect.width * dpr;
-            emCanvas.height = rect.height * dpr;
-            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            if (rect.width > 0 && rect.height > 0) {
+                emCanvas.width = rect.width * dpr;
+                emCanvas.height = rect.height * dpr;
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            }
 
             // 2. Mini-canvas de polarización
             const polContainer = polCanvas.parentElement;
             const polRect = polContainer.getBoundingClientRect();
-            polCanvas.width = polRect.width * dpr;
-            polCanvas.height = polRect.height * dpr;
-            polCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            if (polRect.width > 0 && polRect.height > 0) {
+                polCanvas.width = polRect.width * dpr;
+                polCanvas.height = polRect.height * dpr;
+                polCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            }
         }
 
         /**
@@ -1839,8 +1894,8 @@
                 state.phase += dt * 3.2 * state.speed;
             }
 
-            renderWaveSimulation();
-            renderPolarizationCanvas();
+            if (canvasContainer.clientWidth > 0) renderWaveSimulation();
+            if (polCanvas.parentElement.clientWidth > 0) renderPolarizationCanvas();
             requestAnimationFrame(animateLoop);
         }
 
@@ -2213,12 +2268,45 @@
         btnStyleVictorian.addEventListener('click', () => setFrontendStyle('victorian'));
         btnStyleFloating.addEventListener('click', () => setFrontendStyle('floating'));
 
+
+        /**
+         * NAVEGACIÓN POR SECCIONES (botones cuadrados a la izquierda)
+         * Muestra una sección cada vez y reajusta los canvas al volver a la suya.
+         */
+        const emNavButtons = Array.from(document.querySelectorAll('.em-nav-btn'));
+        const emPanels = Array.from(document.querySelectorAll('.em-panel'));
+        const emContent = document.getElementById('em-content');
+
+        function showEmSection(id, updateHash = true) {
+            const panel = emPanels.find(p => p.id === id) || emPanels[0];
+            emPanels.forEach(p => p.classList.toggle('active', p === panel));
+            emNavButtons.forEach(b => {
+                const on = b.dataset.target === panel.id;
+                b.classList.toggle('active', on);
+                b.setAttribute('aria-selected', on ? 'true' : 'false');
+            });
+            emContent.scrollTop = 0;
+            if (updateHash) history.replaceState(null, '', '#' + panel.id);
+            // El canvas recupera su tamaño real al hacerse visible su sección
+            requestAnimationFrame(() => resizeCanvases());
+        }
+
+        emNavButtons.forEach(btn => {
+            btn.addEventListener('click', () => showEmSection(btn.dataset.target));
+        });
+        window.addEventListener('hashchange', () => {
+            const id = location.hash.replace('#', '');
+            if (emPanels.some(p => p.id === id)) showEmSection(id, false);
+        });
+
         /**
          * ARRANQUE SEGURO AL CARGAR LA VENTANA
          */
         window.addEventListener('resize', resizeCanvases);
 
         window.onload = function () {
+            const initialSection = location.hash.replace('#', '');
+            if (emPanels.some(p => p.id === initialSection)) showEmSection(initialSection, false);
             resizeCanvases();
             initSpectrumExplorer();
             renderQuiz();
