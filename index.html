@@ -45,7 +45,35 @@
     border: 2px solid currentColor; background: rgba(127,127,127,.15); color: inherit;
     border-radius: 10px; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
   }
-  .theme-btn svg { width: 24px; height: 24px; }
+  .theme-btn svg { width: 24px; height: 24px; overflow: visible; }
+  /* Hover sutil del selector: las capas del icono se separan un poco y
+     los colores se invierten (fondo e icono se intercambian según tema).
+     Solo con ratón fino o foco de teclado, para que en móvil el toque
+     no deje el efecto pegado. */
+  .theme-btn { transition: background-color .25s ease, color .25s ease; }
+  .theme-btn svg path { transition: transform .25s ease; }
+  @media (hover: hover) and (pointer: fine) {
+    .theme-btn:hover svg path:nth-child(1) { transform: translateY(-1.6px); }
+    .theme-btn:hover svg path:nth-child(3) { transform: translateY(1.6px); }
+    [data-theme="isometric"] .theme-btn:hover { background: #16324f; color: #fff; }
+    [data-theme="consola"] .theme-btn:hover { background: #33ff66; color: #020604; }
+    [data-theme="memphis"] .theme-btn:hover { background: #191919; color: #ffe45e; }
+    [data-theme="vaporwave"] .theme-btn:hover { background: #ff71ce; color: #1b0f3b; }
+    [data-theme="brutalism"] .theme-btn:hover { background: #000; color: #ffff00; }
+    [data-theme="spatial"] .theme-btn:hover { background: rgba(255,255,255,.92); color: #1d2336; }
+  }
+  .theme-btn:focus-visible svg path:nth-child(1) { transform: translateY(-1.6px); }
+  .theme-btn:focus-visible svg path:nth-child(3) { transform: translateY(1.6px); }
+  [data-theme="isometric"] .theme-btn:focus-visible { background: #16324f; color: #fff; }
+  [data-theme="consola"] .theme-btn:focus-visible { background: #33ff66; color: #020604; }
+  [data-theme="memphis"] .theme-btn:focus-visible { background: #191919; color: #ffe45e; }
+  [data-theme="vaporwave"] .theme-btn:focus-visible { background: #ff71ce; color: #1b0f3b; }
+  [data-theme="brutalism"] .theme-btn:focus-visible { background: #000; color: #ffff00; }
+  [data-theme="spatial"] .theme-btn:focus-visible { background: rgba(255,255,255,.92); color: #1d2336; }
+  @media (prefers-reduced-motion: reduce) {
+    .theme-btn, .theme-btn svg path { transition: none; }
+    .theme-btn:hover svg path, .theme-btn:focus-visible svg path { transform: none; }
+  }
   .theme-menu {
     position: absolute; top: 56px; right: 0; width: 230px; padding: .5rem;
     display: none; flex-direction: column; gap: .25rem;
