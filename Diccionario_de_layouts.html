@@ -1,0 +1,3423 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ATLAS DE LAYOUTS // SISTEMA 02</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Space Grotesk & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,500;0,700;1,400&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Space Grotesk"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            paper: '#F4F4F0',
+            surface: '#EAEAE4',
+            ink: '#0A0A0A',
+            signal: '#FF3B00',
+            cobalt: '#0047FF',
+          },
+          borderRadius: {
+            none: '0px',
+            DEFAULT: '0px',
+            sm: '0px',
+            md: '0px',
+            lg: '0px',
+            xl: '0px',
+            '2xl': '0px',
+            full: '0px',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Estética Swiss Brutalism estricta */
+    * {
+      border-radius: 0px !important;
+      box-shadow: none !important;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: #F4F4F0;
+      color: #0A0A0A;
+      font-family: 'Space Grotesk', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Trama arquitectónica para áreas de diagrama */
+    .architectural-grid {
+      background-color: #FFFFFF;
+      background-image: 
+        linear-gradient(to right, rgba(10, 10, 10, 0.08) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(10, 10, 10, 0.08) 1px, transparent 1px);
+      background-size: 20px 20px;
+    }
+
+    .architectural-grid-dense {
+      background-color: #F4F4F0;
+      background-image: 
+        linear-gradient(to right, rgba(10, 10, 10, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(10, 10, 10, 0.06) 1px, transparent 1px);
+      background-size: 10px 10px;
+    }
+
+    /* Scrollbars brutalistas */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F4F4F0;
+      border-left: 1px solid #0A0A0A;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #0A0A0A;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #FF3B00;
+    }
+
+    /* Utilidades de borde */
+    .border-brutal {
+      border: 2px solid #0A0A0A;
+    }
+    .border-brutal-b {
+      border-bottom: 2px solid #0A0A0A;
+    }
+    .border-brutal-t {
+      border-top: 2px solid #0A0A0A;
+    }
+    .border-brutal-l {
+      border-left: 2px solid #0A0A0A;
+    }
+    .border-brutal-r {
+      border-right: 2px solid #0A0A0A;
+    }
+
+    .brutal-btn {
+      transition: background-color 0.1s ease, color 0.1s ease;
+    }
+    .brutal-btn:active {
+      transform: translate(1px, 1px);
+    }
+
+    /* Patrón rayado diagonal */
+    .hatch-pattern {
+      background: repeating-linear-gradient(
+        -45deg,
+        transparent,
+        transparent 5px,
+        rgba(10, 10, 10, 0.08) 5px,
+        rgba(10, 10, 10, 0.08) 6px
+      );
+    }
+
+    /* Conmutador visual de Jerarquía [1] [2] [3] */
+    body.hide-hierarchy .hier-tag {
+      display: none !important;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col md:flex-row selection:bg-signal selection:text-white pb-14 md:pb-0">
+
+  <!-- ===================================================================== -->
+  <!-- 1. RAIL NAVIGATION PRINCIPAL (72px fijo en desktop, inferior en móvil) -->
+  <!-- ===================================================================== -->
+  <nav aria-label="Navegación Principal del Sistema" class="fixed bottom-0 left-0 right-0 md:static w-full md:w-[72px] md:min-w-[72px] md:h-screen md:sticky md:top-0 bg-ink text-paper border-brutal-t md:border-t-0 md:border-brutal-r flex md:flex-col justify-between items-center z-40">
+    
+    <!-- Logo / Marca del Sistema -->
+    <div class="hidden md:flex h-[48px] w-full items-center justify-center border-b-2 border-paper/30 bg-signal text-white font-mono font-bold text-sm tracking-tighter select-none" title="SISTEMA 02 // SWISS BRUTALISM">
+      S//02
+    </div>
+
+    <!-- Ítems del Rail Navigation -->
+    <div class="flex md:flex-col flex-1 w-full justify-around md:justify-start md:pt-2">
+      <button onclick="switchMainView('atlas')" id="rail-btn-atlas" class="rail-nav-btn group flex flex-col items-center justify-center py-2 md:py-4 px-2 w-full border-r md:border-r-0 md:border-b border-paper/20 bg-paper text-ink transition-colors" title="01 // Explorador Atlas [35]">
+        <svg class="w-5 h-5 mb-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <rect x="3" y="3" width="7" height="7"></rect>
+          <rect x="14" y="3" width="7" height="7"></rect>
+          <rect x="3" y="14" width="7" height="7"></rect>
+          <rect x="14" y="14" width="7" height="7"></rect>
+        </svg>
+        <span class="font-mono text-[10px] font-bold tracking-tighter uppercase">01.ATLAS</span>
+      </button>
+
+      <button onclick="switchMainView('matriz')" id="rail-btn-matriz" class="rail-nav-btn group flex flex-col items-center justify-center py-2 md:py-4 px-2 w-full border-r md:border-r-0 md:border-b border-paper/20 text-paper hover:bg-paper/10 transition-colors" title="02 // Matriz Comparativa [35]">
+        <svg class="w-5 h-5 mb-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+          <line x1="9" y1="3" x2="9" y2="21"></line>
+        </svg>
+        <span class="font-mono text-[10px] font-bold tracking-tighter uppercase">02.MATRIZ</span>
+      </button>
+
+      <button onclick="switchMainView('hibridos')" id="rail-btn-hibridos" class="rail-nav-btn group flex flex-col items-center justify-center py-2 md:py-4 px-2 w-full border-r md:border-r-0 md:border-b border-paper/20 text-paper hover:bg-paper/10 transition-colors" title="03 // Laboratorio de Híbridos">
+        <svg class="w-5 h-5 mb-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <rect x="3" y="3" width="11" height="11"></rect>
+          <rect x="10" y="10" width="11" height="11"></rect>
+        </svg>
+        <span class="font-mono text-[10px] font-bold tracking-tighter uppercase">03.HÍBRID</span>
+      </button>
+
+      <!-- Botón Ctrl+K visible también en móvil dentro del rail -->
+      <button onclick="openCommandPalette()" class="md:hidden flex flex-col items-center justify-center py-2 px-2 w-full text-signal font-mono text-[10px] font-bold" title="Command Palette">
+        <span class="border border-signal px-1.5 py-0.5 mb-0.5">⌘K</span>
+        <span>BUSCAR</span>
+      </button>
+    </div>
+
+    <!-- Pie del Rail en Desktop -->
+    <div class="hidden md:flex flex-col items-center pb-4 gap-3 w-full">
+      <button onclick="openCommandPalette()" class="w-12 h-12 border border-paper/40 hover:border-signal hover:bg-signal hover:text-white flex flex-col items-center justify-center font-mono text-[9px] leading-tight transition-colors" title="Abrir Command Palette (Ctrl+K)">
+        <span class="font-bold">CTRL</span>
+        <span>+ K</span>
+      </button>
+      <div class="font-mono text-[9px] text-paper/60 tracking-widest uppercase [writing-mode:vertical-rl] rotate-180 select-none">
+        RAIL-NAV // 35 PATRONES
+      </div>
+    </div>
+  </nav>
+
+  <!-- ===================================================================== -->
+  <!-- 2. CONTENEDOR DERECHO (BARRA SUPERIOR 48PX + ÁREA DE TRABAJO)          -->
+  <!-- ===================================================================== -->
+  <div class="flex-1 flex flex-col min-w-0">
+
+    <!-- BARRA SUPERIOR COMPACTA (48px) -->
+    <header class="h-auto min-h-[48px] bg-paper border-brutal-b px-3 md:px-5 py-2 md:py-0 flex flex-wrap items-center justify-between gap-2 sticky top-0 z-30">
+      <div class="flex items-center gap-3 overflow-x-auto">
+        <span class="md:hidden bg-signal text-white font-mono text-xs font-bold px-1.5 py-0.5">S//02</span>
+        <span class="font-bold tracking-tight text-sm md:text-base uppercase whitespace-nowrap">
+          ATLAS DE LAYOUTS <span class="text-signal">//</span> SISTEMA 02
+        </span>
+        <span class="hidden sm:inline-block text-ink/40 font-mono">|</span>
+        <nav aria-label="Breadcrumb" id="top-breadcrumb" class="font-mono text-[11px] uppercase tracking-tight text-ink/80 whitespace-nowrap">
+          SISTEMA // ATLAS &gt; NAVEGACIÓN &gt; <span class="bg-ink text-paper px-1.5 py-0.5 font-bold">RAIL NAVIGATION</span>
+        </nav>
+      </div>
+
+      <div class="flex items-center gap-2 ml-auto">
+        <span class="hidden xl:inline-block font-mono text-[11px] bg-surface border border-ink px-2 py-0.5">
+          CATÁLOGO AMPLIADO: <strong class="text-signal">35 PATRONES [+13 NEW]</strong>
+        </span>
+        <button onclick="openCommandPalette()" class="brutal-btn bg-white hover:bg-ink hover:text-paper border border-ink px-2.5 py-1 font-mono text-xs font-bold flex items-center gap-2">
+          <span>SALTO RÁPIDO</span>
+          <kbd class="bg-surface text-ink border border-ink px-1 text-[10px]">CTRL+K</kbd>
+        </button>
+      </div>
+    </header>
+
+    <!-- =================================================================== -->
+    <!-- VISTA 01: ATLAS (EXPLORADOR DE LOS 35 PATRONES)                     -->
+    <!-- =================================================================== -->
+    <main id="view-atlas" class="flex-1 grid grid-cols-1 lg:grid-cols-12">
+      
+      <!-- COLUMNA IZQUIERDA: ÍNDICE NAVEGABLE + FILTROS (4/12 cols) -->
+      <aside class="lg:col-span-4 xl:col-span-3 border-brutal-b lg:border-b-0 lg:border-brutal-r bg-paper flex flex-col lg:h-[calc(100vh-48px)] lg:sticky lg:top-[48px]">
+        
+        <!-- Filtros por Categoría (4 opciones) -->
+        <div class="grid grid-cols-4 border-brutal-b font-mono text-[10px] font-bold">
+          <button onclick="setCategoryFilter('ALL')" id="filter-ALL" class="filter-btn py-2 px-1 text-center border-r border-ink bg-ink text-paper uppercase">
+            TODOS (35)
+          </button>
+          <button onclick="setCategoryFilter('NAV')" id="filter-NAV" class="filter-btn py-2 px-1 text-center border-r border-ink bg-paper text-ink hover:bg-white uppercase">
+            NAVEG (17)
+          </button>
+          <button onclick="setCategoryFilter('ORG')" id="filter-ORG" class="filter-btn py-2 px-1 text-center border-r border-ink bg-paper text-ink hover:bg-white uppercase">
+            CONT (18)
+          </button>
+          <button onclick="setCategoryFilter('NEW')" id="filter-NEW" class="filter-btn py-2 px-1 text-center bg-paper text-signal hover:bg-white uppercase">
+            NEW +13
+          </button>
+        </div>
+
+        <!-- Filtro por Densidad -->
+        <div class="grid grid-cols-4 border-brutal-b bg-surface font-mono text-[10px] font-bold">
+          <button onclick="setDensityFilter('ALL')" id="dens-ALL" class="dens-btn py-1.5 px-1 text-center border-r border-ink bg-ink text-paper">
+            DENS: TODAS
+          </button>
+          <button onclick="setDensityFilter('BAJA')" id="dens-BAJA" class="dens-btn py-1.5 px-1 text-center border-r border-ink text-ink hover:bg-white">
+            BAJA
+          </button>
+          <button onclick="setDensityFilter('MEDIA')" id="dens-MEDIA" class="dens-btn py-1.5 px-1 text-center border-r border-ink text-ink hover:bg-white">
+            MEDIA
+          </button>
+          <button onclick="setDensityFilter('ALTA')" id="dens-ALTA" class="dens-btn py-1.5 px-1 text-center text-ink hover:bg-white">
+            ALTA
+          </button>
+        </div>
+
+        <!-- Buscador Rápido -->
+        <div class="p-2 border-brutal-b bg-white flex items-center gap-2">
+          <span class="font-mono text-xs font-bold text-signal">&gt;_</span>
+          <input type="text" id="pattern-search" oninput="renderPatternList()" placeholder="FILTRAR PATRÓN O CASO..." class="w-full bg-transparent font-mono text-xs uppercase focus:outline-none placeholder:text-ink/40">
+          <button onclick="clearSearch()" id="clear-search-btn" class="hidden font-mono text-xs font-bold px-1.5 border border-ink hover:bg-ink hover:text-white">X</button>
+        </div>
+
+        <!-- Lista de Patrones -->
+        <div id="pattern-list-container" class="overflow-y-auto flex-1 divide-y divide-ink max-h-[300px] lg:max-h-none">
+          <!-- Renderizado dinámicamente -->
+        </div>
+      </aside>
+
+      <!-- COLUMNA DERECHA: INSPECTOR DE DIAGRAMA + FICHA PEDAGÓGICA (8/12 cols) -->
+      <section class="lg:col-span-8 xl:col-span-9 flex flex-col bg-white">
+        
+        <!-- Cabecera del Patrón Activo -->
+        <div class="p-4 md:p-6 border-brutal-b bg-paper flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div>
+            <div class="flex flex-wrap items-center gap-2 mb-2">
+              <span id="detail-code" class="font-mono text-xs font-bold bg-ink text-paper px-2 py-0.5">01 // NAVEGACIÓN</span>
+              <span id="detail-new-badge" class="hidden font-mono text-xs font-bold bg-signal text-white px-2 py-0.5 border border-ink">NEW // AMPLIACIÓN</span>
+              <span id="detail-host-badge" class="font-mono text-xs font-bold bg-cobalt text-white px-2 py-0.5 border border-ink">★ LAYOUT HOST ACTUAL</span>
+              <span id="detail-density-badge" class="font-mono text-xs border border-ink bg-white px-2 py-0.5 font-bold">DENSIDAD: ALTA</span>
+              <span id="detail-cognitive-badge" class="font-mono text-xs border border-ink bg-surface px-2 py-0.5">CARGA COGNITIVA: BAJA</span>
+            </div>
+            <h1 id="detail-title" class="text-2xl md:text-4xl xl:text-5xl font-bold tracking-tight uppercase leading-none">
+              01. RAIL NAVIGATION
+            </h1>
+          </div>
+
+          <!-- Navegación Anterior / Siguiente Patrón -->
+          <div class="flex items-center gap-2 self-start md:self-end font-mono text-xs font-bold shrink-0">
+            <button onclick="navigatePattern(-1)" class="brutal-btn bg-white hover:bg-ink hover:text-paper border-brutal px-3 py-2">
+              &larr; ANT
+            </button>
+            <span id="detail-counter" class="px-2.5 py-2 border-brutal bg-surface">01 / 35</span>
+            <button onclick="navigatePattern(1)" class="brutal-btn bg-white hover:bg-ink hover:text-paper border-brutal px-3 py-2">
+              SIG &rarr;
+            </button>
+          </div>
+        </div>
+
+        <!-- ÁREA DEL DIAGRAMA INTERACTIVO -->
+        <div class="p-4 md:p-6 border-brutal-b architectural-grid">
+          <!-- Barra de control del Simulador -->
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3 bg-paper border-brutal p-2">
+            <div class="flex items-center gap-2">
+              <span class="w-2.5 h-2.5 bg-signal inline-block"></span>
+              <span class="font-mono text-xs font-bold uppercase">WIREFRAME INTERACTIVO EN VIVO</span>
+            </div>
+            
+            <div class="flex flex-wrap items-center gap-2">
+              <!-- Toggle Jerarquía [1][2][3] -->
+              <button onclick="toggleHierarchyTags()" id="btn-toggle-hier" class="px-2.5 py-1 border border-ink font-mono text-[11px] font-bold bg-ink text-paper">
+                JERARQUÍA [1][2][3]: ON
+              </button>
+
+              <!-- Selector Viewport Desktop 16:10 vs Móvil 9:18 -->
+              <div class="flex border border-ink font-mono text-[11px] font-bold">
+                <button onclick="setViewportMode('desktop')" id="vp-desktop" class="px-2.5 py-1 bg-ink text-paper">DESKTOP 16:10</button>
+                <button onclick="setViewportMode('mobile')" id="vp-mobile" class="px-2.5 py-1 bg-white text-ink border-l border-ink">MÓVIL 9:18</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Instrucción contextual -->
+          <div class="mb-3 bg-surface border border-ink px-3 py-1.5 font-mono text-[11px] text-cobalt font-bold uppercase flex items-center justify-between">
+            <span id="diagram-instruction">[HAZ CLIC EN LOS ELEMENTOS DEL DIAGRAMA PARA INTERACTUAR]</span>
+            <span id="sim-flow-tag" class="hidden sm:inline text-ink">FLUJO: [1] &rarr; [2] &rarr; [3]</span>
+          </div>
+
+          <!-- MARCO DE NAVEGADOR / DISPOSITIVO SIMULADO -->
+          <div class="flex justify-center">
+            <div id="simulator-frame" class="w-full transition-all duration-200 border-brutal bg-white flex flex-col">
+              <!-- Barra de ventana simulada -->
+              <div class="h-7 bg-ink text-paper px-3 flex items-center justify-between border-brutal-b font-mono text-[10px]">
+                <div class="flex items-center gap-1.5 truncate">
+                  <span class="w-2.5 h-2.5 border border-paper inline-block shrink-0"></span>
+                  <span class="w-2.5 h-2.5 border border-paper inline-block shrink-0"></span>
+                  <span class="w-2.5 h-2.5 bg-signal inline-block shrink-0"></span>
+                  <span id="sim-url" class="ml-2 text-paper/80 truncate">https://sistema02.ui/rail-navigation</span>
+                </div>
+                <span id="sim-vp-label" class="text-signal font-bold uppercase shrink-0 ml-2">VIEWPORT: 16:10</span>
+              </div>
+
+              <!-- LIENZO INTERACTIVO DINÁMICO -->
+              <div id="interactive-canvas" class="h-[390px] md:h-[420px] w-full relative overflow-hidden bg-paper">
+                <!-- Diagrama inyectado por JS -->
+              </div>
+            </div>
+          </div>
+
+          <!-- Leyenda de Jerarquía de Bloques -->
+          <div class="mt-3 grid grid-cols-1 sm:grid-cols-3 gap-2 font-mono text-[11px]">
+            <div class="bg-white border border-ink p-2 flex items-center gap-2">
+              <span class="bg-signal text-white px-1.5 py-0.5 font-bold">[1]</span>
+              <span>FOCO PRIMARIO / CONTENIDO CENTRAL</span>
+            </div>
+            <div class="bg-white border border-ink p-2 flex items-center gap-2">
+              <span class="bg-ink text-paper px-1.5 py-0.5 font-bold">[2]</span>
+              <span>NAVEGACIÓN / ESTRUCTURA CONTROL</span>
+            </div>
+            <div class="bg-white border border-ink p-2 flex items-center gap-2">
+              <span class="bg-cobalt text-white px-1.5 py-0.5 font-bold">[3]</span>
+              <span>METADATOS / ACCIONES SECUNDARIAS</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- FICHA PEDAGÓGICA ESTRUCTURADA -->
+        <div class="grid grid-cols-1 md:grid-cols-2 border-brutal-b">
+          <!-- Bloque 1: Definición y Flujo de lectura -->
+          <div class="p-5 border-brutal-b md:border-b-0 md:border-brutal-r bg-white flex flex-col justify-between">
+            <div>
+              <div class="font-mono text-xs font-bold text-signal uppercase mb-2">01 // DEFINICIÓN Y ARQUITECTURA</div>
+              <h2 class="text-xl font-bold uppercase mb-3">¿Cómo dispone la información?</h2>
+              <p id="detail-architecture" class="text-sm md:text-base leading-relaxed text-ink/90">
+                Descripción pedagógica...
+              </p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-ink">
+              <div class="font-mono text-[11px] font-bold uppercase text-ink/70">FLUJO DE LECTURA E INTERACCIÓN:</div>
+              <div id="detail-reading-flow" class="font-mono text-xs font-bold bg-surface border border-ink px-2.5 py-1.5 mt-1 text-cobalt">
+                [2] RAIL FIJO &rarr; [1] LIENZO ACTIVO &rarr; [3] CONTEXTO
+              </div>
+            </div>
+          </div>
+
+          <!-- Bloque 2: Métricas, CSS y Referentes -->
+          <div class="p-5 bg-paper flex flex-col justify-between">
+            <div>
+              <div class="font-mono text-xs font-bold text-cobalt uppercase mb-2">02 // ESPECIFICACIÓN TÉCNICA CSS</div>
+              <pre id="detail-css" class="bg-ink text-paper p-3 font-mono text-xs overflow-x-auto border border-ink mb-4">display: grid;</pre>
+            </div>
+            <div>
+              <div class="font-mono text-xs font-bold uppercase mb-1.5">REFERENTES REALES EN PRODUCCIÓN:</div>
+              <div id="detail-examples" class="flex flex-wrap gap-1.5">
+                <!-- Badges -->
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bloque 3: Cuándo usarlo vs Cuándo evitarlo -->
+        <div class="grid grid-cols-1 md:grid-cols-2">
+          <div class="p-5 border-brutal-b md:border-b-0 md:border-brutal-r bg-white">
+            <div class="inline-block bg-ink text-paper font-mono text-xs font-bold px-2 py-1 mb-3">
+              [✓] CUÁNDO USARLO
+            </div>
+            <ul id="detail-pros" class="space-y-2 text-sm font-medium"></ul>
+          </div>
+
+          <div class="p-5 bg-white">
+            <div class="inline-block bg-signal text-white font-mono text-xs font-bold px-2 py-1 mb-3">
+              [✕] CUÁNDO EVITARLO
+            </div>
+            <ul id="detail-cons" class="space-y-2 text-sm font-medium"></ul>
+          </div>
+        </div>
+
+      </section>
+    </main>
+
+    <!-- =================================================================== -->
+    <!-- VISTA 02: MATRIZ COMPARATIVA DE LOS 35 PATRONES                     -->
+    <!-- =================================================================== -->
+    <main id="view-matriz" class="hidden flex-1 flex-col bg-white">
+      <div class="p-4 md:p-6 border-brutal-b bg-paper flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div>
+          <span class="font-mono text-xs font-bold bg-ink text-paper px-2 py-0.5">SISTEMA 02 // MATRIZ COMPARATIVA</span>
+          <h1 class="text-2xl md:text-4xl font-bold uppercase mt-1">ÍNDICE ESTRUCTURAL DE PATRONES [35]</h1>
+          <p class="font-mono text-xs text-ink/70 mt-1">HAZ CLIC EN CUALQUIER FILA PARA ABRIR SU WIREFRAME INTERACTIVO EN 01.ATLAS.</p>
+        </div>
+        <div class="flex flex-wrap gap-2 font-mono text-xs">
+          <button onclick="filterMatrix('ALL')" id="mx-ALL" class="mx-filter px-3 py-2 border-brutal bg-ink text-paper font-bold">TODOS (35)</button>
+          <button onclick="filterMatrix('NAV')" id="mx-NAV" class="mx-filter px-3 py-2 border-brutal bg-white text-ink font-bold">NAVEGACIÓN (17)</button>
+          <button onclick="filterMatrix('ORG')" id="mx-ORG" class="mx-filter px-3 py-2 border-brutal bg-white text-ink font-bold">CONTENIDO (18)</button>
+          <button onclick="filterMatrix('NEW')" id="mx-NEW" class="mx-filter px-3 py-2 border-brutal bg-white text-signal font-bold">NEW (+13)</button>
+        </div>
+      </div>
+
+      <div class="overflow-x-auto flex-1">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="bg-ink text-paper font-mono text-xs uppercase border-brutal-b">
+              <th class="p-3 border-r border-paper/20">N°</th>
+              <th class="p-3 border-r border-paper/20">PATRÓN</th>
+              <th class="p-3 border-r border-paper/20">CATEGORÍA</th>
+              <th class="p-3 border-r border-paper/20">DENSIDAD</th>
+              <th class="p-3 border-r border-paper/20">CARGA COGNITIVA</th>
+              <th class="p-3 border-r border-paper/20">ADAPTACIÓN MÓVIL</th>
+              <th class="p-3">CASO IDEAL</th>
+            </tr>
+          </thead>
+          <tbody id="matrix-table-body" class="divide-y divide-ink text-sm">
+            <!-- Rellenado dinámicamente -->
+          </tbody>
+        </table>
+      </div>
+    </main>
+
+    <!-- =================================================================== -->
+    <!-- VISTA 03: LABORATORIO DE PATRONES HÍBRIDOS                          -->
+    <!-- =================================================================== -->
+    <main id="view-hibridos" class="hidden flex-1 flex-col bg-paper">
+      <div class="p-4 md:p-6 border-brutal-b bg-paper">
+        <span class="font-mono text-xs font-bold bg-signal text-white px-2 py-0.5">LABORATORIO DE ARQUITECTURA</span>
+        <h1 class="text-2xl md:text-4xl font-bold uppercase mt-1">COMBINADOR DE PATRONES HÍBRIDOS</h1>
+        <p class="text-sm md:text-base mt-1 max-w-3xl">
+          Combina cualquier contenedor de <strong>Navegación (17)</strong> con cualquier estructura de <strong>Organización del Contenido (18)</strong> para previsualizar su wireframe conjunto y evaluar su compatibilidad espacial y cognitiva.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 flex-1">
+        <!-- Panel de Control Izquierdo -->
+        <div class="lg:col-span-4 border-brutal-b lg:border-b-0 lg:border-brutal-r p-4 md:p-6 bg-white flex flex-col gap-5">
+          
+          <div>
+            <div class="font-mono text-xs font-bold uppercase mb-2 text-signal">1. PRESETS ARQUITECTÓNICOS CLAVE:</div>
+            <div class="grid grid-cols-1 gap-2 font-mono text-xs">
+              <button onclick="applyHybridPreset('rail-navigation', 'acordeon')" class="brutal-btn text-left p-2.5 border-brutal bg-paper hover:bg-ink hover:text-paper">
+                <div class="font-bold">PORTAL MUSE: Rail + Acordeón</div>
+                <div class="text-[11px] opacity-75">Navegación raíz compacta + catálogo temático plegable</div>
+              </button>
+              <button onclick="applyHybridPreset('sidebar', 'data-table')" class="brutal-btn text-left p-2.5 border-brutal bg-paper hover:bg-ink hover:text-paper">
+                <div class="font-bold">SAAS DATO: Sidebar + Data Table</div>
+                <div class="text-[11px] opacity-75">Árbol de vistas a la izquierda + rejilla operativa densa</div>
+              </button>
+              <button onclick="applyHybridPreset('scrollspy', 'scrollytelling')" class="brutal-btn text-left p-2.5 border-brutal bg-paper hover:bg-ink hover:text-paper">
+                <div class="font-bold">NARRATIVA: Scrollspy + Scrollytelling</div>
+                <div class="text-[11px] opacity-75">Índice de capítulos + gráfico visual reactivo al scroll</div>
+              </button>
+              <button onclick="applyHybridPreset('bottom-navigation', 'feed-stream')" class="brutal-btn text-left p-2.5 border-brutal bg-paper hover:bg-ink hover:text-paper">
+                <div class="font-bold">MOBILE APP: Bottom Nav + Feed / Stream</div>
+                <div class="text-[11px] opacity-75">Zona pulgar ergonómica + flujo vertical de publicaciones</div>
+              </button>
+            </div>
+          </div>
+
+          <div class="border-t-2 border-ink pt-4">
+            <div class="font-mono text-xs font-bold uppercase mb-3 text-cobalt">2. SELECTOR LIBRE (17 &times; 18 = 306 COMBINACIONES):</div>
+            
+            <label class="block font-mono text-xs font-bold mb-1">CAPA [2]: PATRÓN DE NAVEGACIÓN (17)</label>
+            <select id="hybrid-nav-select" onchange="renderHybridCanvas()" class="w-full p-2.5 border-brutal bg-paper font-mono text-xs font-bold mb-4">
+              <!-- Rellenado dinámicamente con los 17 de navegación -->
+            </select>
+
+            <label class="block font-mono text-xs font-bold mb-1">CAPA [1]: ORGANIZACIÓN DEL CONTENIDO (18)</label>
+            <select id="hybrid-org-select" onchange="renderHybridCanvas()" class="w-full p-2.5 border-brutal bg-paper font-mono text-xs font-bold">
+              <!-- Rellenado dinámicamente con los 18 de contenido -->
+            </select>
+          </div>
+
+        </div>
+
+        <!-- Visor de Arquitectura Combinada -->
+        <div class="lg:col-span-8 p-4 md:p-6 architectural-grid flex flex-col justify-between">
+          <div class="bg-paper border-brutal p-3 mb-4 flex flex-wrap items-center justify-between gap-2">
+            <span id="hybrid-formula-title" class="font-mono text-xs md:text-sm font-bold uppercase">
+              FÓRMULA ACTIVA
+            </span>
+            <span id="hybrid-score-badge" class="font-mono text-xs bg-ink text-paper px-2.5 py-1 font-bold">
+              COMPATIBILIDAD UX: ÓPTIMA
+            </span>
+          </div>
+
+          <!-- Lienzo del Híbrido -->
+          <div id="hybrid-canvas" class="w-full h-[380px] border-brutal bg-white flex flex-col overflow-hidden">
+            <!-- Renderizado dinámico -->
+          </div>
+
+          <!-- Diagnóstico Pedagógico de la Combinación -->
+          <div id="hybrid-diagnosis" class="mt-4 bg-white border-brutal p-4 font-mono text-xs leading-relaxed">
+            <!-- Texto explicativo -->
+          </div>
+        </div>
+      </div>
+    </main>
+
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL COMMAND PALETTE (CTRL + K)                                      -->
+  <!-- ===================================================================== -->
+  <div id="command-palette-modal" class="hidden fixed inset-0 bg-ink/80 z-50 flex items-start justify-center pt-12 md:pt-20 p-4">
+    <div class="w-full max-w-2xl bg-paper border-brutal flex flex-col">
+      <div class="p-3 bg-ink text-paper flex items-center justify-between font-mono text-xs">
+        <span>COMMAND PALETTE // BUSCAR ENTRE 35 PATRONES O FILTRAR POR DENSIDAD</span>
+        <button onclick="closeCommandPalette()" class="bg-signal text-white px-2 py-0.5 font-bold">ESC</button>
+      </div>
+      <div class="p-3 bg-white border-brutal-b flex items-center gap-2">
+        <span class="font-mono font-bold text-signal">&gt;</span>
+        <input type="text" id="cmd-input" oninput="filterCommandPalette()" placeholder="Escribe nombre (ej. Hub, Holy Grail, Bento, Scrollytelling) o densidad (Alta, Baja)..." class="w-full font-mono text-sm focus:outline-none">
+      </div>
+      <div id="cmd-results" class="max-h-80 overflow-y-auto divide-y divide-ink bg-paper">
+        <!-- Resultados dinámicos -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- LÓGICA DE DATOS E INTERACTIVIDAD DE LOS 35 PATRONES                   -->
+  <!-- ===================================================================== -->
+  <script>
+    const PATTERNS = [
+      // ==================== A. NAVEGACIÓN Y FLUJO (17) ====================
+      {
+        id: 'rail-navigation',
+        num: '01',
+        category: 'NAV',
+        categoryLabel: 'NAVEGACIÓN',
+        name: 'Rail Navigation',
+        isNew: false,
+        isHostLayout: true,
+        density: 'ALTA',
+        cognitiveLoad: 'BAJA',
+        mobileAdapt: 'PASA A BOTTOM BAR',
+        idealUse: 'Apps web complejas, SaaS técnicos, paneles de trabajo',
+        readingFlow: '[2] RAIL FIJO [72PX] → [1] LIENZO PRINCIPAL → [3] CONTEXTO',
+        instruction: '[HAZ CLIC EN LOS ICONOS DEL RAIL IZQUIERDO PARA CAMBIAR DE SECCIÓN]',
+        architecture: 'Fija una columna vertical estrecha (56px–80px) en el borde izquierdo con iconos geométricos de alto contraste y etiquetas cortas. Libera más del 92% del ancho horizontal para el lienzo activo, permitiendo alternar entre macro-secciones sin abrir menús invasivos.',
+        css: `display: grid;\ngrid-template-columns: 72px 1fr;\nheight: 100vh;\n/* Rail fijo; área de trabajo con scroll independiente */`,
+        examples: ['Esta misma web', 'Linear', 'Figma', 'Discord', 'VS Code Activity Bar'],
+        pros: [
+          'Maximiza el espacio horizontal para lienzos, tablas o simuladores.',
+          'Navegación persistente de un solo clic entre módulos raíz.',
+          'Escala limpiamente en pantallas panorámicas.'
+        ],
+        cons: [
+          'Limitado a 5–7 destinos principales antes de saturarse.',
+          'En pantallas móviles debe transformarse en Bottom Navigation.'
+        ]
+      },
+      {
+        id: 'sidebar',
+        num: '02',
+        category: 'NAV',
+        categoryLabel: 'NAVEGACIÓN',
+        name: 'Sidebar',
+        isNew: false,
+        density: 'ALTA',
+        cognitiveLoad: 'MEDIA',
+        mobileAdapt: 'DRAWER DESLIZABLE',
+        idealUse: 'Documentación extensa, bases de conocimiento, IDEs',
+        readingFlow: '[2] ÁRBOL LATERAL [240PX] → [1] DOCUMENTO → [3] METADATOS',
+        instruction: '[PULSA LAS CARPETAS Y ARCHIVOS DEL PANEL LATERAL PARA NAVEGAR]',
+        architecture: 'Columna lateral ancha (220px–280px) diseñada para albergar jerarquías profundas, carpetas colapsables y títulos textuales completos. Prioriza la legibilidad de etiquetas largas y la exploración de estructuras en árbol.',
+        css: `display: grid;\ngrid-template-columns: 250px 1fr;\n/* Sidebar colapsable con overflow-y: auto */`,
+        examples: ['Notion', 'VS Code Explorer', 'GitBook', 'Stripe Docs'],
+        pros: [
+          'Soporta decenas de páginas y subniveles anidados con claridad.',
+          'Muestra etiquetas completas sin depender de adivinar iconos.'
+        ],
+        cons: [
+          'Consume hasta el 25% del ancho de pantalla en escritorio.',
+          'Requiere botón de colapso en pantallas pequeñas.'
+        ]
+      },
+      {
+        id: 'top-bar',
+        num: '03',
+        category: 'NAV',
+        categoryLabel: 'NAVEGACIÓN',
+        name: 'Top Bar / Navbar',
+        isNew: false,
+        density: 'BAJA',
+        cognitiveLoad: 'BAJA',
+        mobileAdapt: 'HAMBURGER MENU',
+        idealUse: 'Webs corporativas, landing pages, medios editoriales',
+        readingFlow: '[2] BARRA SUPERIOR HORIZONTAL ↓ [1] CONTENIDO ↓ [3] CTA',
+        instruction: '[HAZ CLIC EN LOS ENLACES DE LA BARRA SUPERIOR]',
+        architecture: 'Franja horizontal anclada en el borde superior (48px–64px) que sigue el recorrido visual en F o Z. Sitúa la marca a la izquierda, los destinos principales en el centro y las acciones globales a la derecha.',
+        css: `header {\n  position: sticky; top: 0;\n  display: flex;\n  justify-content: space-between;\n}`,
+        examples: ['Vercel', 'New York Times', 'Webs corporativas'],
+        pros: [
+          'Patrón universalmente comprendido por cualquier usuario.',
+          'Deja el 100% del ancho inferior libre para el contenido.'
+        ],
+        cons: [
+          'Espacio horizontal limitado: máximo 5–7 enlaces principales.',
+          'No escala para jerarquías profundas sin Mega Menu.'
+        ]
+      },
+      {
+        id: 'bottom-navigation',
+        num: '04',
+        category: 'NAV',
+        categoryLabel: 'NAVEGACIÓN',
+        name: 'Bottom Navigation',
+        isNew: false,
+        density: 'BAJA',
+        cognitiveLoad: 'BAJA',
+        mobileAdapt: 'NATIVO MOBILE-FIRST',
+        idealUse: 'Aplicaciones móviles, PWAs, uso ergonómico con pulgar',
+        readingFlow: '[1] PANTALLA ACTIVA ↑ [2] BARRA INFERIOR PULGAR',
+        instruction: '[TOCA LOS ICONOS INFERIORES DEL DISPOSITIVO MÓVIL]',
+        architecture: 'Ancla de 3 a 5 destinos raíz en el borde inferior de la pantalla dentro de la zona natural de alcance del pulgar en dispositivos táctiles, funcionando como conmutador directo entre vistas.',
+        css: `nav.bottom {\n  position: fixed; bottom: 0; width: 100%;\n  display: grid; grid-template-columns: repeat(4, 1fr);\n}`,
+        examples: ['Instagram', 'Spotify Mobile', 'YouTube App'],
+        pros: [
+          'Ergonomía óptima para uso con una sola mano en móvil.',
+          'Mantiene visible en todo momento la sección activa.'
+        ],
+        cons: [
+          'Inadecuado para pantallas de escritorio.',
+          'No admite más de 5 destinos sin comprometer el área táctil.'
+        ]
+      },
+      {
+        id: 'tabs',
+        num: '05',
+        category: 'NAV',
+        categoryLabel: 'NAVEGACIÓN',
+        name: 'Tabs (Pestañas)',
+        isNew: false,
+        density: 'MEDIA',
+        cognitiveLoad: 'BAJA',
+        mobileAdapt: 'SCROLL HORIZONTAL',
+        idealUse: 'Vistas alternativas de un mismo objeto, perfiles, ajustes',
+        readingFlow: '[3] CABECERA OBJETO → [2] PESTAÑAS → [1] PANEL ACTIVO',
+        instruction: '[HAZ CLIC EN LAS PESTAÑAS PARA ALTERNAR EL CONTENIDO]',
+        architecture: 'Organiza vistas hermanas dentro de un mismo contexto espacial mediante una fila de pestañas contiguas. Solo muestra un panel cada vez manteniendo fijo el encabezado del recurso.',
+        css: `.tablist {\n  display: flex;\n  border-bottom: 2px solid #0A0A0A;\n}`,
+        examples: ['Navegadores web', 'GitHub Repos', 'Figma Inspector'],
+        pros: [
+          'Condensa múltiples vistas sin abandonar la URL actual.',
+          'Cambio instantáneo entre facetas de un mismo objeto.'
+        ],
+        cons: [
+          'Impide comparar dos pestañas simultáneamente.',
+          'No debe usarse para flujos secuenciales (usar Wizard).'
+        ]
+      },
+      {
+        id: 'hamburger-menu',
+        num: '06',
+        category: 'NAV',
+        categoryLabel: 'NAVEGACIÓN',
+        name: 'Hamburger Menu',
+        isNew: false,
+        density: 'BAJA',
+        cognitiveLoad: 'BAJA',
+        mobileAdapt: 'ESTÁNDAR MÓVIL',
+        idealUse: 'Navegación secundaria móvil o webs minimalistas',
+        readingFlow: '[1] LIENZO LIMPIO → [2] BOTÓN [☰] → OVERLAY MENÚ',
+        instruction: '[PULSA EL BOTÓN ☰ EN LA ESQUINA PARA DESPLEGAR EL MENÚ]',
+        architecture: 'Oculta toda la estructura de enlaces detrás de un botón disparador de tres líneas (☰). Maximiza la limpieza visual en reposo a cambio de exigir una pulsación extra para descubrir secciones.',
+        css: `.nav-overlay {\n  position: fixed; inset: 48px 0 0 0;\n  display: none;\n}\n.nav-overlay.open { display: flex; }`,
+        examples: ['Webs móviles', 'Portfolios minimalistas'],
+        pros: [
+          'Libera el máximo espacio en pantallas pequeñas.',
+          'Permite desplegar listas largas cuando se abre.'
+        ],
+        cons: [
+          'Reduce la descubribilidad al ocultar los destinos.',
+          'Evitar en escritorio si hay espacio disponible.'
+        ]
+      },
+      {
+        id: 'drawer',
+        num: '07',
+        category: 'NAV',
+        categoryLabel: 'NAVEGACIÓN',
+        name: 'Drawer (Cajón lateral)',
+        isNew: false,
+        density: 'MEDIA',
+        cognitiveLoad: 'MEDIA',
+        mobileAdapt: 'EXCELENTE',
+        idealUse: 'Filtros complejos, carritos, paneles de detalle rápido',
+        readingFlow: '[1] LIENZO BASE → [3] DISPARADOR → [2] PANEL SUPERPUESTO',
+        instruction: '[PULSA "ABRIR DRAWER" PARA DESLIZAR EL CAJÓN SUPERPUESTO]',
+        architecture: 'Contenedor que se desliza desde un borde lateral superponiéndose al contenido principal sobre un fondo oscurecido (backdrop). Permite ejecutar tareas auxiliares sin perder la vista subyacente.',
+        css: `.drawer {\n  position: fixed; top: 0; right: 0;\n  width: 320px; height: 100%;\n}`,
+        examples: ['Filtros e-commerce', 'Carritos de compra', 'Menús móviles'],
+        pros: [
+          'Conserva intacto el estado de la página detrás del panel.',
+          'Admite formularios y controles complejos.'
+        ],
+        cons: [
+          'Bloquea temporalmente la interacción con el lienzo principal.',
+          'Evitar apilar múltiples drawers uno sobre otro.'
+        ]
+      },
+      {
+        id: 'breadcrumbs',
+        num: '08',
+        category: 'NAV',
+        categoryLabel: 'NAVEGACIÓN',
+        name: 'Breadcrumbs (Migas de pan)',
+        isNew: false,
+        density: 'BAJA',
+        cognitiveLoad: 'BAJA',
+        mobileAdapt: 'TRUNCADO (... >)',
+        idealUse: 'Catálogos profundos, wikis, sistemas de archivos',
+        readingFlow: '[2] RUTA JERÁRQUICA (A > B > C) ↓ [1] CONTENIDO NIVEL',
+        instruction: '[HAZ CLIC EN LOS NIVELES DE LA RUTA O DESCIENDE DE NIVEL]',
+        architecture: 'Rastro lineal secundario que indica la ubicación exacta dentro de una jerarquía profunda (Inicio > Ciencia > Ondas > Acústica) y permite ascender directamente a cualquier nodo padre.',
+        css: `.breadcrumbs ol {\n  display: flex; gap: 0.5rem;\n  font-family: 'JetBrains Mono', monospace;\n}`,
+        examples: ['Amazon', 'Google Drive', 'Wikipedia'],
+        pros: [
+          'Elimina la desorientación en sitios con 3 o más niveles.',
+          'Ocupa una altura mínima y refuerza el modelo mental.'
+        ],
+        cons: [
+          'Innecesario en arquitecturas planas de un solo nivel.',
+          'Es navegación complementaria, nunca principal.'
+        ]
+      },
+      {
+        id: 'mega-menu',
+        num: '09',
+        category: 'NAV',
+        categoryLabel: 'NAVEGACIÓN',
+        name: 'Mega Menu',
+        isNew: false,
+        density: 'ALTA',
+        cognitiveLoad: 'ALTA',
+        mobileAdapt: 'ACORDEÓN ANIDADO',
+        idealUse: 'Grandes tiendas online, portales institucionales, cloud consoles',
+        readingFlow: '[2] NAVBAR → PANEL 2D MULTI-COLUMNA → [1] DESTINO',
+        instruction: '[PULSA "CATÁLOGO" EN LA BARRA SUPERIOR PARA ABRIR EL PANEL 2D]',
+        architecture: 'Panel desplegable de ancho completo que organiza decenas de enlaces en columnas temáticas y grupos visuales, permitiendo inspeccionar la arquitectura completa de un departamento sin clics intermedios.',
+        css: `.mega-panel {\n  position: absolute; left: 0; right: 0;\n  display: grid; grid-template-columns: repeat(3, 1fr);\n}`,
+        examples: ['IKEA', 'Nike', 'AWS Console'],
+        pros: [
+          'Expone subcategorías profundas de un solo vistazo.',
+          'Permite agrupar enlaces por afinidad temática.'
+        ],
+        cons: [
+          'Satura visualmente si carece de jerarquía tipográfica estricta.',
+          'Requiere rediseño completo en pantallas táctiles.'
+        ]
+      },
+      {
+        id: 'command-palette',
+        num: '10',
+        category: 'NAV',
+        categoryLabel: 'NAVEGACIÓN',
+        name: 'Command Palette',
+        isNew: false,
+        density: 'ALTA',
+        cognitiveLoad: 'MEDIA',
+        mobileAdapt: 'BOTÓN BÚSQUEDA',
+        idealUse: 'IDEs, herramientas de productividad, software para power-users',
+        readingFlow: '[3] ATAJO CTRL+K → [2] INPUT FILTRO → [1] ACCIÓN O(1)',
+        instruction: '[ESCRIBE EN EL CAMPO DE TEXTO PARA FILTRAR COMANDOS EN VIVO]',
+        architecture: 'Modal invocada por teclado (Ctrl+K) que unifica navegación, búsqueda global y ejecución de acciones en un único campo de texto con filtrado instantáneo.',
+        css: `.cmd-modal {\n  position: fixed; top: 18%; left: 50%;\n  transform: translateX(-50%);\n}`,
+        examples: ['VS Code', 'Linear', 'Raycast', 'GitHub'],
+        pros: [
+          'Velocidad máxima sin separar las manos del teclado.',
+          'Soporta cientos de comandos sin añadir botones a la UI.'
+        ],
+        cons: [
+          'Invisible para usuarios novatos si no hay disparador visual.',
+          'Exige conocer el nombre aproximado de lo que se busca.'
+        ]
+      },
+      {
+        id: 'scrollspy',
+        num: '11',
+        category: 'NAV',
+        categoryLabel: 'NAVEGACIÓN',
+        name: 'Scrollspy',
+        isNew: false,
+        density: 'MEDIA',
+        cognitiveLoad: 'BAJA',
+        mobileAdapt: 'ÍNDICE COLAPSABLE TOP',
+        idealUse: 'Documentación técnica larga, artículos, especificaciones',
+        readingFlow: '[1] DOCUMENTO CON SCROLL ⇄ [2] ÍNDICE STICKY SINCRONIZADO',
+        instruction: '[HAZ SCROLL EN EL DOCUMENTO IZQUIERDO O PULSA UN CAPÍTULO]',
+        architecture: 'Tabla de contenidos lateral fija sincronizada con la posición de desplazamiento vertical. Resalta automáticamente el capítulo visible en pantalla y permite saltar suavemente a cualquier ancla.',
+        css: `.toc-sticky {\n  position: sticky; top: 2rem;\n}\n/* IntersectionObserver marca .active */`,
+        examples: ['MDN Web Docs', 'Wikipedia Vector', 'Bootstrap Docs'],
+        pros: [
+          'Ofrece un mapa constante de la estructura y extensión del texto.',
+          'Permite saltar entre secciones largas sin perder contexto.'
+        ],
+        cons: [
+          'Solo aporta valor en documentos largos con encabezados claros.',
+          'Consume ancho lateral en pantallas medianas.'
+        ]
+      },
+      {
+        id: 'hub-and-spoke',
+        num: '12',
+        category: 'NAV',
+        categoryLabel: 'NAVEGACIÓN',
+        name: 'Hub & Spoke (Concentrador y radios)',
+        isNew: true,
+        density: 'BAJA',
+        cognitiveLoad: 'BAJA',
+        mobileAdapt: 'NATIVO ÓPTIMO',
+        idealUse: 'Apps bancarias, paneles de ajustes iOS, quioscos interactivos',
+        readingFlow: '[2] HUB CENTRAL → [1] RADIO AISLADO → RETORNO OBLIGATORIO',
+        instruction: '[PULSA UN MÓDULO DEL HUB PARA ENTRAR Y LUEGO VUELVE AL CENTRO]',
+        architecture: 'Una pantalla central (Hub) actúa como índice maestro de tareas independientes (Spokes). Al entrar en un radio, el usuario trabaja en una vista aislada sin navegación lateral y debe regresar al Hub para cambiar de ámbito.',
+        css: `/* Vista Hub: grid de accesos */\n/* Vista Spoke: header con botón retorno + lienzo aislado */`,
+        examples: ['Ajustes de iOS', 'Apps de banca móvil', 'Portales de trámites'],
+        pros: [
+          'Cero distracciones una vez dentro de una tarea específica.',
+          'Modelo mental extremadamente simple y predecible.'
+        ],
+        cons: [
+          'Frustrante si el usuario necesita saltar frecuentemente entre dos radios.',
+          'Añade pasos extra de ida y vuelta.'
+        ]
+      },
+      {
+        id: 'bottom-sheet',
+        num: '13',
+        category: 'NAV',
+        categoryLabel: 'NAVEGACIÓN',
+        name: 'Bottom Sheet (Hoja inferior deslizable)',
+        isNew: true,
+        density: 'MEDIA',
+        cognitiveLoad: 'BAJA',
+        mobileAdapt: 'NATIVO MOBILE / MAPAS',
+        idealUse: 'Mapas interactivos, reproductores multimedia, detalles contextuales',
+        readingFlow: '[1] LIENZO BASE (MAPA) ↑ [2] HOJA INFERIOR (20% / 55% / 92%)',
+        instruction: '[ALTERNA LAS 3 ALTURAS DE LA HOJA INFERIOR SOBRE EL MAPA]',
+        architecture: 'Panel anclado al borde inferior que se desliza verticalmente en tres estados de altura (colapsado, medio y expandido), permitiendo consultar información detallada sin abandonar ni ocultar del todo el lienzo interactivo de fondo.',
+        css: `.bottom-sheet {\n  position: absolute; bottom: 0; inset-x: 0;\n  transition: height 0.2s ease;\n}`,
+        examples: ['Google Maps', 'Apple Maps', 'Spotify Player', 'Uber'],
+        pros: [
+          'Mantiene la referencia espacial del mapa o lienzo detrás.',
+          'Se opera cómodamente con el pulgar en pantallas táctiles.'
+        ],
+        cons: [
+          'Poco habitual en aplicaciones puras de escritorio.',
+          'La gestión de scroll interno frente al arrastre requiere cuidado.'
+        ]
+      },
+      {
+        id: 'fab-speed-dial',
+        num: '14',
+        category: 'NAV',
+        categoryLabel: 'NAVEGACIÓN',
+        name: 'Floating Action Button (FAB) / Speed Dial',
+        isNew: true,
+        density: 'BAJA',
+        cognitiveLoad: 'BAJA',
+        mobileAdapt: 'EXCELENTE',
+        idealUse: 'Clientes de correo, gestores de notas, creación rápida',
+        readingFlow: '[1] LISTA / LIENZO → [2] BOTÓN FLOTANTE ESQUINA → [3] SUB-ACCIONES',
+        instruction: '[PULSA EL BOTÓN FLOTANTE [+] EN LA ESQUINA INFERIOR DERECHA]',
+        architecture: 'Botón flotante anclado en una esquina inferior reservado exclusivamente para la acción constructiva primaria de la pantalla. Al activarse en modo Speed Dial, despliega de 2 a 4 acciones rápidas relacionadas.',
+        css: `.fab {\n  position: fixed; right: 24px; bottom: 24px;\n  z-index: 30;\n}`,
+        examples: ['Gmail (Redactar)', 'Google Keep', 'Material Design Apps'],
+        pros: [
+          'Hace evidente al instante cuál es la acción principal de la vista.',
+          'Siempre accesible sin importar cuánto scroll haga el usuario.'
+        ],
+        cons: [
+          'Puede tapar contenido en la esquina inferior derecha si no hay margen.',
+          'No debe usarse para acciones destructivas o secundarias.'
+        ]
+      },
+      {
+        id: 'contextual-toolbar',
+        num: '15',
+        category: 'NAV',
+        categoryLabel: 'NAVEGACIÓN',
+        name: 'Contextual / Floating Toolbar',
+        isNew: true,
+        density: 'BAJA',
+        cognitiveLoad: 'BAJA',
+        mobileAdapt: 'BUENA (POPOVER)',
+        idealUse: 'Editores de texto enriquecido, lienzos de diseño, anotación',
+        readingFlow: '[1] ELEMENTO SELECCIONADO ↑ [2] BARRA FLOTANTE IN-SITU',
+        instruction: '[HAZ CLIC SOBRE UN PÁRRAFO PARA INVOCAR SU BARRA FLOTANTE]',
+        architecture: 'Barra de herramientas invisible en reposo que emerge dinámicamente justo encima del bloque o texto seleccionado por el usuario, ofreciendo exclusivamente las acciones aplicables a ese objeto.',
+        css: `.floating-toolbar {\n  position: absolute;\n  transform: translateY(-100%);\n}`,
+        examples: ['Notion', 'Medium Editor', 'Figma Canvas', 'Google Docs'],
+        pros: [
+          'Mantiene la interfaz limpia hasta que se necesita editar.',
+          'Reduce la distancia de recorrido del ratón/dedo (Ley de Fitts).'
+        ],
+        cons: [
+          'Requiere que el usuario descubra que los elementos son seleccionables.',
+          'Puede colisionar con los bordes superiores del viewport si no se reposiciona.'
+        ]
+      },
+      {
+        id: 'horizontal-rail-peeking',
+        num: '16',
+        category: 'NAV',
+        categoryLabel: 'NAVEGACIÓN',
+        name: 'Horizontal Rail / Carousel con Peeking',
+        isNew: true,
+        density: 'MEDIA',
+        cognitiveLoad: 'BAJA',
+        mobileAdapt: 'NATIVO TÁCTIL',
+        idealUse: 'Plataformas de streaming, tiendas de apps, colecciones temáticas',
+        readingFlow: '[2] FILA HORIZONTAL + TARJETA CORTADA → [1] SELECCIÓN',
+        instruction: '[USA LOS CONTROLES ← / → PARA DESPLAZAR EL RAIL CON PEEKING]',
+        architecture: 'Fila horizontal deslizable donde la última tarjeta visible queda deliberadamente cortada en el borde derecho (peeking). Este corte visual actúa como affordance natural indicando que existe más contenido lateral sin necesidad de textos explicativos.',
+        css: `.peek-rail {\n  display: grid; grid-auto-flow: column;\n  grid-auto-columns: 38%;\n  overflow-x: auto;\n}`,
+        examples: ['Netflix', 'Apple App Store', 'Spotify Home', 'Airbnb'],
+        pros: [
+          'Permite apilar múltiples categorías temáticas en una misma pantalla vertical.',
+          'El recorte lateral comunica scroll horizontal de forma intuitiva.'
+        ],
+        cons: [
+          'Los elementos situados al final del carrusel reciben mucha menos visibilidad.',
+          'En escritorio requiere botones de flecha claros para usuarios sin trackpad.'
+        ]
+      },
+      {
+        id: 'pagination-infinite-loadmore',
+        num: '17',
+        category: 'NAV',
+        categoryLabel: 'NAVEGACIÓN',
+        name: 'Pagination vs. Infinite Scroll vs. Load More',
+        isNew: true,
+        density: 'MEDIA',
+        cognitiveLoad: 'MEDIA',
+        mobileAdapt: 'LOAD MORE / INFINITE',
+        idealUse: 'Resultados de búsqueda, feeds sociales, catálogos extensos',
+        readingFlow: '[1] COLECCIÓN DE ÍTEMS ↓ [2] CONTROL DE CARGA ↓ [3] FOOTER',
+        instruction: '[ALTERNA ENTRE PAGINACIÓN, INFINITE SCROLL Y LOAD MORE]',
+        architecture: 'Tres estrategias para navegar colecciones largas: la Paginación permite saltar y memorizar posiciones exactas; el Infinite Scroll maximiza el consumo continuo ocultando el footer; y el botón Load More equilibra control del usuario y acceso al pie de página.',
+        css: `/* Paginación: nav[aria-label="Paginación"] */\n/* Infinite: IntersectionObserver en sentinel */\n/* Load More: button al final de lista */`,
+        examples: ['Google Search (Paginación)', 'TikTok (Infinite)', 'Smashing Mag (Load More)'],
+        pros: [
+          'Paginación: control exacto, compartible por URL y acceso inmediato al footer.',
+          'Load More: evita la fatiga y permite al usuario decidir cuándo cargar más.'
+        ],
+        cons: [
+          'Infinite Scroll impide alcanzar el footer y dificulta volver a un ítem visto.',
+          'Paginación añade fricción de clic en navegación móvil casual.'
+        ]
+      },
+
+      // ==================== B. ORGANIZACIÓN DEL CONTENIDO (18) ====================
+      {
+        id: 'acordeon',
+        num: '18',
+        category: 'ORG',
+        categoryLabel: 'CONTENIDO',
+        name: 'Acordeón',
+        isNew: false,
+        density: 'MEDIA',
+        cognitiveLoad: 'BAJA',
+        mobileAdapt: 'NATIVO ÓPTIMO',
+        idealUse: 'Catálogos por temáticas, FAQs, paneles de propiedades',
+        readingFlow: '[2] CABECERAS APILADAS ↓ [1] PANEL EXPANDIDO IN-SITU',
+        instruction: '[HAZ CLIC EN LAS TEMÁTICAS PARA DESPLEGAR O PLEGAR SU CONTENIDO]',
+        architecture: 'Lista vertical de cabeceras apiladas que se expanden o contraen en el mismo lugar para revelar u ocultar bloques de detalle. Permite escanear todo el índice temático antes de profundizar.',
+        css: `.accordion-panel[hidden] {\n  display: none;\n}\n.accordion-item { border-bottom: 2px solid #0A0A0A; }`,
+        examples: ['Portal por temáticas', 'FAQs', 'Paneles laterales de Figma'],
+        pros: [
+          'Compacta páginas muy largas manteniendo visibles todos los títulos.',
+          'Excelente aprovechamiento vertical en pantallas móviles.'
+        ],
+        cons: [
+          'Exige múltiples clics si el usuario desea leer todas las secciones.',
+          'Oculta texto frente a una lectura rápida de barrido.'
+        ]
+      },
+      {
+        id: 'cards',
+        num: '19',
+        category: 'ORG',
+        categoryLabel: 'CONTENIDO',
+        name: 'Cards / Tarjetas',
+        isNew: false,
+        density: 'MEDIA',
+        cognitiveLoad: 'BAJA',
+        mobileAdapt: 'REFLUJO A 1 COLUMNA',
+        idealUse: 'Catálogos de productos, blogs, directorios homogéneos',
+        readingFlow: '[1] REJILLA MODULAR → [A] MEDIA / [B] TÍTULO / [C] ACCIÓN',
+        instruction: '[FILTRA POR ESTADO O PULSA UNA TARJETA PARA VER SU ANATOMÍA]',
+        architecture: 'Contenedores modulares de dimensiones uniformes dispuestos en rejilla responsiva. Cada tarjeta encapsula una unidad autónoma de información facilitando la comparación visual entre pares.',
+        css: `.cards {\n  display: grid;\n  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));\n  gap: 1rem;\n}`,
+        examples: ['Airbnb', 'Trello', 'YouTube Home'],
+        pros: [
+          'Adaptación responsiva automática mediante CSS Grid.',
+          'Delimita sin ambigüedad cada unidad de contenido.'
+        ],
+        cons: [
+          'Puede generar monotonía si todos los elementos tienen igual peso.',
+          'No comunica jerarquía entre ítems destacados y secundarios.'
+        ]
+      },
+      {
+        id: 'bento-grid',
+        num: '20',
+        category: 'ORG',
+        categoryLabel: 'CONTENIDO',
+        name: 'Bento Grid',
+        isNew: false,
+        density: 'ALTA',
+        cognitiveLoad: 'BAJA',
+        mobileAdapt: 'APILADO VERTICAL',
+        idealUse: 'Resumen de funcionalidades, landing pages de producto, portfolios',
+        readingFlow: '[1] CELDA HERO [2x2] → [2] MÓDULO [2x1] → [3] KPIS [1x1]',
+        instruction: '[HAZ CLIC EN LAS CELDAS DEL BENTO PARA INSPECCIONAR SU JERARQUÍA]',
+        architecture: 'Organiza módulos heterogéneos dentro de una retícula estricta donde el área de cada celda (2x2, 2x1, 1x1) comunica directamente su jerarquía e importancia relativa.',
+        css: `.bento {\n  display: grid;\n  grid-template-columns: repeat(4, 1fr);\n  grid-auto-rows: 120px;\n}`,
+        examples: ['Apple Product Pages', 'Linear Features', 'Bento.me'],
+        pros: [
+          'Comunica jerarquía instantánea mediante contraste de proporción.',
+          'Integra métricas, textos cortos y diagramas en un solo bloque.'
+        ],
+        cons: [
+          'Sensible a textos dinámicos de longitud variable.',
+          'Requiere ajustar spans manualmente en móvil.'
+        ]
+      },
+      {
+        id: 'dashboard',
+        num: '21',
+        category: 'ORG',
+        categoryLabel: 'CONTENIDO',
+        name: 'Dashboard',
+        isNew: false,
+        density: 'ALTA',
+        cognitiveLoad: 'MEDIA',
+        mobileAdapt: 'COLUMNA ÚNICA DE WIDGETS',
+        idealUse: 'Auditoría de métricas, monitorización en tiempo real, analítica',
+        readingFlow: '[3] FILTRO TEMPORAL → [1] KPIS SUPERIORES ↓ [2] GRÁFICOS',
+        instruction: '[CAMBIA EL RANGO TEMPORAL (24H / 7D / 30D) PARA ACTUALIZAR DATOS]',
+        architecture: 'Panel de control orientado a la toma de decisiones que sitúa indicadores clave agregados (KPIs) en la franja superior y visualizaciones detalladas en la zona inferior bajo un mismo golpe de vista.',
+        css: `.dashboard {\n  display: grid;\n  grid-template-rows: auto 1fr;\n  gap: 12px;\n}`,
+        examples: ['Auditoría de Tokens', 'Grafana', 'Stripe Dashboard'],
+        pros: [
+          'Visión panorámica inmediata del estado del sistema.',
+          'Progresión clara de lo general (KPIs) a lo específico (gráficos).'
+        ],
+        cons: [
+          'Riesgo de saturación si se muestran demasiados indicadores.',
+          'Difícil de condensar en pantallas pequeñas sin scroll.'
+        ]
+      },
+      {
+        id: 'master-detail',
+        num: '22',
+        category: 'ORG',
+        categoryLabel: 'CONTENIDO',
+        name: 'Master-Detail',
+        isNew: false,
+        density: 'ALTA',
+        cognitiveLoad: 'BAJA',
+        mobileAdapt: '2 VISTAS SEPARADAS',
+        idealUse: 'Clientes de correo, mensajería, exploradores de registros',
+        readingFlow: '[2] LISTA MAESTRA [IZQ] → [1] PANEL DETALLE [DER]',
+        instruction: '[SELECCIONA UN ELEMENTO DE LA LISTA PARA ACTUALIZAR EL VISOR]',
+        architecture: 'Divide el espacio en dos columnas sincronizadas: una lista navegable a la izquierda (Master) y el contenido completo del elemento activo a la derecha (Detail), eliminando el ir y volver entre páginas.',
+        css: `.master-detail {\n  display: grid;\n  grid-template-columns: 300px 1fr;\n}`,
+        examples: ['Gmail', 'Apple Mail', 'Slack', 'Esta misma vista Atlas'],
+        pros: [
+          'Velocidad máxima de revisión y triaje secuencial.',
+          'Mantiene siempre visible el contexto de la lista.'
+        ],
+        cons: [
+          'En móvil debe dividirse en dos pantallas independientes.',
+          'Exige suficiente ancho horizontal.'
+        ]
+      },
+      {
+        id: 'wizard-stepper',
+        num: '23',
+        category: 'ORG',
+        categoryLabel: 'CONTENIDO',
+        name: 'Wizard / Stepper',
+        isNew: false,
+        density: 'BAJA',
+        cognitiveLoad: 'BAJA',
+        mobileAdapt: 'EXCELENTE',
+        idealUse: 'Checkout de compra, onboarding, formularios complejos',
+        readingFlow: '[2] STEPPER PROGRESO → [1] PASO AISLADO → [3] CONTROLES',
+        instruction: '[AVANZA O RETROCEDE POR LOS PASOS DEL ASISTENTE]',
+        architecture: 'Fragmenta un proceso complejo en una secuencia lineal de pasos numerados con barra de progreso, aislando al usuario en una sola decisión por pantalla para minimizar errores.',
+        css: `.stepper {\n  display: grid;\n  grid-template-columns: repeat(4, 1fr);\n}`,
+        examples: ['Pasarelas de pago', 'Onboarding SaaS', 'Instaladores'],
+        pros: [
+          'Incrementa la tasa de finalización en tareas largas.',
+          'Permite validación progresiva paso a paso.'
+        ],
+        cons: [
+          'Impide saltar libremente entre secciones.',
+          'Excesivo para formularios simples de pocos campos.'
+        ]
+      },
+      {
+        id: 'timeline',
+        num: '24',
+        category: 'ORG',
+        categoryLabel: 'CONTENIDO',
+        name: 'Timeline (Línea de tiempo)',
+        isNew: false,
+        density: 'MEDIA',
+        cognitiveLoad: 'BAJA',
+        mobileAdapt: 'VERTICAL NATIVO',
+        idealUse: 'Historial de cambios, seguimiento de envíos, roadmaps',
+        readingFlow: '[2] EJE CRONOLÓGICO → [1] NODO HITO SELECCIONADO',
+        instruction: '[PULSA LOS HITOS CRONOLÓGICOS PARA INSPECCIONAR CADA EVENTO]',
+        architecture: 'Ordena eventos o cambios de estado a lo largo de un eje continuo conectado por una línea estructural, comunicando secuencia temporal y causalidad de forma inmediata.',
+        css: `.timeline {\n  border-left: 2px solid #0A0A0A;\n  padding-left: 1.25rem;\n}`,
+        examples: ['GitHub Commits', 'Tracking de pedidos', 'Roadmaps'],
+        pros: [
+          'Expresa orden cronológico sin ambigüedad.',
+          'Escala verticalmente de forma natural.'
+        ],
+        cons: [
+          'No aplica cuando los datos carecen de dimensión temporal.',
+          'La variante horizontal puede dificultar la lectura.'
+        ]
+      },
+      {
+        id: 'kanban',
+        num: '25',
+        category: 'ORG',
+        categoryLabel: 'CONTENIDO',
+        name: 'Kanban',
+        isNew: false,
+        density: 'ALTA',
+        cognitiveLoad: 'MEDIA',
+        mobileAdapt: 'CARRUSEL DE COLUMNAS',
+        idealUse: 'Gestión de proyectos, pipelines comerciales, flujos editoriales',
+        readingFlow: '[2] COLUMNAS DE ESTADO → [1] TARJETAS EN FLUJO →',
+        instruction: '[HAZ CLIC EN CUALQUIER TARJETA PARA MOVERLA DE ESTADO]',
+        architecture: 'Organiza unidades de trabajo en columnas verticales que representan etapas consecutivas de un proceso, permitiendo visualizar la distribución de carga y cuellos de botella.',
+        css: `.kanban {\n  display: grid;\n  grid-template-columns: repeat(3, 1fr);\n  gap: 12px;\n}`,
+        examples: ['Trello', 'Jira', 'Linear Board'],
+        pros: [
+          'Detecta cuellos de botella de un solo vistazo.',
+          'Clarifica quién hace qué y en qué fase se encuentra.'
+        ],
+        cons: [
+          'Muchas columnas obligan a hacer scroll horizontal incómodo.',
+          'Complejo de operar en pantallas móviles estrechas.'
+        ]
+      },
+      {
+        id: 'masonry',
+        num: '26',
+        category: 'ORG',
+        categoryLabel: 'CONTENIDO',
+        name: 'Masonry',
+        isNew: false,
+        density: 'ALTA',
+        cognitiveLoad: 'MEDIA',
+        mobileAdapt: '2 COLUMNAS COMPACTAS',
+        idealUse: 'Bancos de imágenes, moodboards, galerías visuales',
+        readingFlow: '[1] COLUMNAS VERTICALES DE ALTURA VARIABLE ENCAJADAS',
+        instruction: '[PULSA "+ AÑADIR BLOQUE" PARA VER CÓMO ENCAJAN ALTURAS VARIABLES]',
+        architecture: 'Rejilla multi-columna sin filas rígidas donde cada elemento conserva su proporción original y se apila encajando en el hueco vertical disponible superior.',
+        css: `.masonry {\n  column-count: 3;\n  column-gap: 12px;\n}\n.item { break-inside: avoid; }`,
+        examples: ['Pinterest', 'Unsplash', 'Are.na'],
+        pros: [
+          'Aprovecha el espacio sin recortar imágenes de proporciones dispares.',
+          'Ritmo visual orgánico ideal para exploración libre.'
+        ],
+        cons: [
+          'Rompe el orden de lectura horizontal izquierda-derecha.',
+          'No apto para datos estructurados o comparativos.'
+        ]
+      },
+      {
+        id: 'hero-scroll',
+        num: '27',
+        category: 'ORG',
+        categoryLabel: 'CONTENIDO',
+        name: 'Hero + Scroll',
+        isNew: false,
+        density: 'BAJA',
+        cognitiveLoad: 'BAJA',
+        mobileAdapt: 'EXCELENTE',
+        idealUse: 'Landing pages de producto, campañas, lanzamientos',
+        readingFlow: '[1] PORTADA IMPACTO [100VH] ↓ [2] FRANJAS NARRATIVAS ↓ [3] CTA',
+        instruction: '[PULSA EL CTA DEL HERO PARA DESPLAZARTE A LAS SECCIONES]',
+        architecture: 'Abre con una portada de impacto a pantalla completa con propuesta de valor y acción principal, seguida de franjas horizontales que desarrollan argumentos y prueba social.',
+        css: `.hero {\n  min-height: 100vh;\n  display: flex; flex-direction: column;\n  justify-content: space-between;\n}`,
+        examples: ['Stripe Home', 'Webs SaaS marketing', 'Lanzamientos'],
+        pros: [
+          'Dirige la atención hacia una conversión clara.',
+          'Alto impacto visual y tipográfico inicial.'
+        ],
+        cons: [
+          'Ineficiente para herramientas de trabajo recurrente.',
+          'Depende de que el titular inicial enganche al visitante.'
+        ]
+      },
+      {
+        id: 'single-page',
+        num: '28',
+        category: 'ORG',
+        categoryLabel: 'CONTENIDO',
+        name: 'Single Page / One-Pager',
+        isNew: false,
+        density: 'MEDIA',
+        cognitiveLoad: 'BAJA',
+        mobileAdapt: 'ÓPTIMO',
+        idealUse: 'Eventos, portfolios personales, microsites, manifiestos',
+        readingFlow: '[2] BARRA DE ANCLAS [#01 #02 #03] ⇄ [1] BLOQUES APILADOS',
+        instruction: '[PULSA LAS ANCLAS SUPERIORES PARA SALTAR ENTRE BLOQUES]',
+        architecture: 'Consolida toda la arquitectura del sitio en un único documento continuo estructurado en secciones temáticas conectadas por enlaces de ancla desde una cabecera fija.',
+        css: `html { scroll-behavior: smooth; }\nsection[id] { scroll-margin-top: 48px; }`,
+        examples: ['Webs de conferencias', 'Portfolios', 'Microsites'],
+        pros: [
+          'Transición fluida y cero tiempos de carga entre secciones.',
+          'Arquitectura directa y fácil de mantener.'
+        ],
+        cons: [
+          'Se vuelve pesada si el volumen de contenido crece mucho.',
+          'Menor granularidad para indexación por temas separados.'
+        ]
+      },
+      {
+        id: 'holy-grail',
+        num: '29',
+        category: 'ORG',
+        categoryLabel: 'CONTENIDO',
+        name: 'Holy Grail Layout (Santo Grial)',
+        isNew: true,
+        density: 'ALTA',
+        cognitiveLoad: 'MEDIA',
+        mobileAdapt: 'APILADO EN 1 COLUMNA',
+        idealUse: 'Documentación técnica moderna, redes sociales web, portales',
+        readingFlow: '[2] NAVEGACIÓN IZQ + [1] LECTURA CENTRAL + [3] CONTEXTO DER',
+        instruction: '[INTERACTÚA CON LA NAVEGACIÓN IZQUIERDA Y EL ÍNDICE DERECHO]',
+        architecture: 'Estructura clásica de tres columnas bajo una cabecera global: navegación principal a la izquierda, columna central fluida de lectura/foco primario, y columna derecha para tabla de contenidos, metadatos o tendencias.',
+        css: `.holy-grail {\n  display: grid;\n  grid-template-columns: 200px 1fr 200px;\n  grid-template-rows: 48px 1fr;\n}`,
+        examples: ['X / Twitter Desktop', 'Stripe Docs', 'Tailwind CSS Docs'],
+        pros: [
+          'Equilibra navegación global, lectura cómoda y contexto local simultáneamente.',
+          'Aprovecha al máximo monitores de escritorio anchos.'
+        ],
+        cons: [
+          'En móvil y tablet debe colapsar las columnas laterales.',
+          'Puede resultar denso si las tres columnas compiten por atención.'
+        ]
+      },
+      {
+        id: 'split-screen',
+        num: '30',
+        category: 'ORG',
+        categoryLabel: 'CONTENIDO',
+        name: 'Split Screen (Pantalla dividida 50/50)',
+        isNew: true,
+        density: 'MEDIA',
+        cognitiveLoad: 'BAJA',
+        mobileAdapt: 'APILADO VERTICAL 50/50',
+        idealUse: 'Fichas de producto, procesos de login/registro, comparativas',
+        readingFlow: '[1] MITAD IZQUIERDA FIJA (STICKY) | [2] MITAD DERECHA SCROLL',
+        instruction: '[HAZ SCROLL EN LA MITAD DERECHA MIENTRAS LA IZQUIERDA QUEDA FIJA]',
+        architecture: 'Divide el viewport en dos mitades verticales simétricas (50% / 50%). Una mitad permanece anclada (sticky) mostrando la pieza visual o resumen fijo mientras la otra se desplaza verticalmente con especificaciones.',
+        css: `.split-screen {\n  display: grid;\n  grid-template-columns: 1fr 1fr;\n}\n.left-sticky { position: sticky; top: 0; height: 100vh; }`,
+        examples: ['Fichas de producto Apple/Nike', 'Pantallas de Login SaaS', 'Portfolios'],
+        pros: [
+          'Mantiene siempre visible el objeto visual mientras se leen sus detalles.',
+          'Contraste compositivo muy potente y equilibrado.'
+        ],
+        cons: [
+          'Limita el ancho disponible para textos largos o tablas.',
+          'En móvil pierde la simultaneidad al apilarse.'
+        ]
+      },
+      {
+        id: 'data-table',
+        num: '31',
+        category: 'ORG',
+        categoryLabel: 'CONTENIDO',
+        name: 'Data Table / Dense Grid (Tabla de datos densa)',
+        isNew: true,
+        density: 'ALTA',
+        cognitiveLoad: 'ALTA',
+        mobileAdapt: 'SCROLL HORIZONTAL / CARDS',
+        idealUse: 'Bases de datos, CRM, inventarios, auditoría de registros',
+        readingFlow: '[2] CABECERA ORDENABLE ↓ [1] FILAS SELECCIONABLES → [3] ACCIONES',
+        instruction: '[ORDENA POR COLUMNA O SELECCIONA FILAS PARA ACCIONES EN LOTE]',
+        architecture: 'Rejilla tabular de alta densidad con cabecera fija, ordenación por columnas, alineación numérica monoespaciada y casillas de selección múltiple para operar sobre decenas de registros simultáneamente.',
+        css: `table {\n  width: 100%; border-collapse: collapse;\n  font-variant-numeric: tabular-nums;\n}\nthead { position: sticky; top: 0; }`,
+        examples: ['Airtable', 'Linear Issues', 'Notion Database', 'Stripe Payments'],
+        pros: [
+          'Máxima eficiencia para comparar atributos entre cientos de registros.',
+          'Permite operaciones masivas (bulk actions) y ordenación rápida.'
+        ],
+        cons: [
+          'Muy difícil de leer en pantallas de teléfono sin ocultar columnas.',
+          'Alta carga cognitiva si no se cuida el espaciado y contraste.'
+        ]
+      },
+      {
+        id: 'feed-stream',
+        num: '32',
+        category: 'ORG',
+        categoryLabel: 'CONTENIDO',
+        name: 'Feed / Stream',
+        isNew: true,
+        density: 'MEDIA',
+        cognitiveLoad: 'BAJA',
+        mobileAdapt: 'NATIVO ÓPTIMO',
+        idealUse: 'Redes sociales, actividad de equipo, boletines y noticias',
+        readingFlow: '[3] FILTRO FLUJO ↓ [1] COLUMNA CENTRAL DE BLOQUES HETEROGÉNEOS',
+        instruction: '[FILTRA POR TIPO DE PUBLICACIÓN EN EL STREAM CENTRAL]',
+        architecture: 'Columna central única de ancho controlado (560px–680px) donde se apilan cronológica o algorítmicamente tarjetas heterogéneas (texto, gráficos, encuestas) diseñadas para consumo continuo.',
+        css: `.feed-stream {\n  max-width: 640px; margin: 0 auto;\n  display: flex; flex-direction: column; gap: 16px;\n}`,
+        examples: ['LinkedIn', 'Substack Notes', 'GitHub Activity Feed'],
+        pros: [
+          'Admite formatos de contenido muy distintos bajo un mismo ritmo vertical.',
+          'Se adapta sin cambios estructurales de escritorio a móvil.'
+        ],
+        cons: [
+          'Desaprovecha los márgenes laterales en monitores muy anchos.',
+          'Difícil recuperar una publicación antigua sin buscador.'
+        ]
+      },
+      {
+        id: 'scrollytelling',
+        num: '33',
+        category: 'ORG',
+        categoryLabel: 'CONTENIDO',
+        name: 'Scrollytelling (Narrativa vinculada al scroll)',
+        isNew: true,
+        density: 'MEDIA',
+        cognitiveLoad: 'MEDIA',
+        mobileAdapt: 'GRÁFICO TOP + TEXTO SCROLL',
+        idealUse: 'Periodismo de datos, explicaciones científicas, lanzamientos',
+        readingFlow: '[2] PASOS NARRATIVOS ⇄ [1] VISUALIZACIÓN REACTIVA FIJA',
+        instruction: '[AVANZA POR LOS 4 PASOS DE NARRATIVA PARA TRANSFORMAR EL GRÁFICO]',
+        architecture: 'Vincula el avance de la lectura a un escenario gráfico fijo (sticky). Conforme el usuario avanza por los bloques de texto, el gráfico, mapa o diagrama se transforma en tiempo real para ilustrar cada argumento.',
+        css: `.scrolly-stage {\n  position: sticky; top: 48px;\n}\n/* Pasos disparan estados del gráfico SVG/Canvas */`,
+        examples: ['New York Times Interactives', 'The Pudding', 'Apple Hardware'],
+        pros: [
+          'Explica conceptos complejos o evolución de datos con máxima claridad.',
+          'Mantiene sincronizada la explicación textual con la evidencia visual.'
+        ],
+        cons: [
+          'Costoso de diseñar y probar en distintos tamaños de pantalla.',
+          'El usuario no puede saltar directamente al final sin perder el hilo.'
+        ]
+      },
+      {
+        id: 'infinite-canvas',
+        num: '34',
+        category: 'ORG',
+        categoryLabel: 'CONTENIDO',
+        name: 'Infinite Canvas (Lienzo espacial)',
+        isNew: true,
+        density: 'ALTA',
+        cognitiveLoad: 'ALTA',
+        mobileAdapt: 'GESTOS PINCH-TO-ZOOM',
+        idealUse: 'Pizarras colaborativas, mapas mentales, diseño vectorial',
+        readingFlow: '[1] ESPACIO 2D SIN BORDES + NODOS CONECTADOS + [2] CONTROLES ZOOM',
+        instruction: '[CAMBIA EL ZOOM (50% / 100% / 150%) Y SELECCIONA NODOS DEL GRAFO]',
+        architecture: 'Superficie bidimensional ilimitada sin scrollbars tradicionales donde el usuario navega mediante paneo y zoom, organizando nodos, tarjetas y conexiones por proximidad espacial.',
+        css: `.canvas-world {\n  transform: scale(var(--zoom));\n  transform-origin: center center;\n}`,
+        examples: ['Figma', 'Miro', 'Obsidian Canvas', 'Apple Freeform'],
+        pros: [
+          'Libertad total para mapear relaciones no lineales y sistemas complejos.',
+          'Permite pasar de vista macro (zoom out) a detalle micro (zoom in).'
+        ],
+        cons: [
+          'Curva de aprendizaje mayor; fácil perderse si no hay minimapa.',
+          'Poco accesible para navegación lineal por teclado.'
+        ]
+      },
+      {
+        id: 'broken-grid',
+        num: '35',
+        category: 'ORG',
+        categoryLabel: 'CONTENIDO',
+        name: 'Asymmetric / Broken Grid (Retícula rota)',
+        isNew: true,
+        density: 'MEDIA',
+        cognitiveLoad: 'MEDIA',
+        mobileAdapt: 'REFLUJO CONTROLADO',
+        idealUse: 'Portfolios de arquitectura, revistas culturales, diseño brutalista',
+        readingFlow: '[1] TIPOGRAFÍA GIGANTE + BLOQUES SUPERPUESTOS + [3] ESPACIO NEGATIVO',
+        instruction: '[PULSA "VER RETÍCULA BASE" PARA REVELAR LAS COLUMNAS ROTAS]',
+        architecture: 'Parte de una retícula modular estricta para romperla deliberadamente mediante desplazamientos asimétricos, superposición de planos, tipografía a gran escala y vacíos estructurales que dirigen la mirada.',
+        css: `.broken-grid {\n  display: grid; grid-template-columns: repeat(12, 1fr);\n}\n.overlap-box { grid-column: 4 / 10; margin-top: -2rem; }`,
+        examples: ['Estudios de arquitectura', 'Editorial suiza', 'Webs experimentales'],
+        pros: [
+          'Identidad visual memorable y jerarquía expresiva única.',
+          'Rompe la monotonía de las plantillas estándar.'
+        ],
+        cons: [
+          'Exige control tipográfico riguroso para no comprometer la legibilidad.',
+          'No recomendado para aplicaciones transaccionales o formularios.'
+        ]
+      }
+    ];
+
+    // ESTADO GLOBAL DE LA APLICACIÓN
+    let currentState = {
+      mainView: 'atlas',          // 'atlas' | 'matriz' | 'hibridos'
+      activePatternId: 'rail-navigation',
+      categoryFilter: 'ALL',      // 'ALL' | 'NAV' | 'ORG' | 'NEW'
+      densityFilter: 'ALL',       // 'ALL' | 'BAJA' | 'MEDIA' | 'ALTA'
+      viewportMode: 'desktop',    // 'desktop' | 'mobile'
+      showHierarchy: true,
+      simState: {
+        railTab: 0,
+        sidebarDoc: '01-intro.md',
+        sidebarOpenFolder: true,
+        topNavTab: 0,
+        bottomTab: 0,
+        activeTab: 0,
+        hamburgerOpen: false,
+        drawerOpen: false,
+        breadcrumbLevel: 3, // 0: Inicio, 1: Ciencia, 2: Ondas, 3: Acústica
+        megaMenuOpen: false,
+        cmdQuery: '',
+        scrollspyActive: 0,
+        hubSpokeActive: null, // null = Hub central, 0..3 = Spoke
+        bottomSheetHeight: '55%', // '20%' | '55%' | '92%'
+        fabOpen: false,
+        toolbarSelectedBlock: 0,
+        toolbarBold: true,
+        toolbarItalic: false,
+        toolbarTag: false,
+        peekOffset: 0,
+        listNavMode: 'pagination', // 'pagination' | 'infinite' | 'loadmore'
+        pageNum: 1,
+        loadMoreCount: 4,
+        openAccordion: 0,
+        cardFilter: 'ALL',
+        selectedCard: 0,
+        selectedBento: 0,
+        dashPeriod: '7D',
+        masterSelected: 0,
+        wizardStep: 1,
+        timelineNode: 1,
+        kanbanTasks: [
+          { id: 'T-01', title: 'Retícula 12 columnas', col: 0 },
+          { id: 'T-02', title: 'Tokens contraste AAA', col: 1 },
+          { id: 'T-03', title: 'Test Rail móvil', col: 1 },
+          { id: 'T-04', title: 'Auditoría 35 patrones', col: 2 }
+        ],
+        masonryBlocks: [
+          { h: 'h-24', label: '01 [4:3]' },
+          { h: 'h-16', label: '02 [16:9]' },
+          { h: 'h-28', label: '03 [3:4]' },
+          { h: 'h-14', label: '04 [2:1]' },
+          { h: 'h-24', label: '05 [1:1]' },
+          { h: 'h-20', label: '06 [4:3]' }
+        ],
+        holyGrailSec: 0,
+        tableSortAsc: true,
+        tableSelected: [0, 2],
+        feedFilter: 'ALL',
+        scrollyStep: 0,
+        canvasZoom: 1,
+        canvasNode: 1,
+        showBrokenGuides: true
+      }
+    };
+
+    // =====================================================================
+    // INICIALIZACIÓN
+    // =====================================================================
+    window.onload = function() {
+      populateHybridSelects();
+      renderPatternList();
+      selectPattern('rail-navigation');
+      renderMatrixTable('ALL');
+      applyHybridPreset('rail-navigation', 'acordeon');
+
+      document.addEventListener('keydown', (e) => {
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+          e.preventDefault();
+          openCommandPalette();
+        } else if (e.key === 'Escape') {
+          closeCommandPalette();
+        }
+      });
+    };
+
+    // =====================================================================
+    // NAVEGACIÓN PRINCIPAL DEL RAIL
+    // =====================================================================
+    function switchMainView(viewName) {
+      currentState.mainView = viewName;
+      
+      ['atlas', 'matriz', 'hibridos'].forEach(v => {
+        document.getElementById(`view-${v}`).classList.add('hidden');
+        document.getElementById(`view-${v}`).classList.remove('flex');
+        const btn = document.getElementById(`rail-btn-${v}`);
+        btn.classList.remove('bg-paper', 'text-ink');
+        btn.classList.add('text-paper', 'hover:bg-paper/10');
+      });
+
+      const activeEl = document.getElementById(`view-${viewName}`);
+      activeEl.classList.remove('hidden');
+      if (viewName !== 'atlas') activeEl.classList.add('flex');
+
+      const activeBtn = document.getElementById(`rail-btn-${viewName}`);
+      activeBtn.classList.add('bg-paper', 'text-ink');
+      activeBtn.classList.remove('text-paper', 'hover:bg-paper/10');
+
+      updateTopBreadcrumb();
+    }
+
+    function updateTopBreadcrumb() {
+      const bc = document.getElementById('top-breadcrumb');
+      if (currentState.mainView === 'atlas') {
+        const p = PATTERNS.find(x => x.id === currentState.activePatternId);
+        bc.innerHTML = `SISTEMA // ATLAS &gt; ${p.categoryLabel} &gt; <span class="bg-ink text-paper px-1.5 py-0.5 font-bold">${p.num}. ${p.name.toUpperCase()}</span>`;
+      } else if (currentState.mainView === 'matriz') {
+        bc.innerHTML = `SISTEMA // <span class="bg-ink text-paper px-1.5 py-0.5 font-bold">MATRIZ COMPARATIVA [35]</span>`;
+      } else {
+        bc.innerHTML = `SISTEMA // <span class="bg-ink text-paper px-1.5 py-0.5 font-bold">LABORATORIO DE PATRONES HÍBRIDOS</span>`;
+      }
+    }
+
+    // =====================================================================
+    // LISTA IZQUIERDA DEL ATLAS Y FILTROS
+    // =====================================================================
+    function setCategoryFilter(cat) {
+      currentState.categoryFilter = cat;
+      ['ALL', 'NAV', 'ORG', 'NEW'].forEach(c => {
+        const btn = document.getElementById(`filter-${c}`);
+        if (c === cat) {
+          btn.classList.add('bg-ink', 'text-paper');
+          btn.classList.remove('bg-paper', 'text-ink', 'text-signal');
+        } else {
+          btn.classList.remove('bg-ink', 'text-paper');
+          btn.classList.add('bg-paper', c === 'NEW' ? 'text-signal' : 'text-ink');
+        }
+      });
+      renderPatternList();
+    }
+
+    function setDensityFilter(dens) {
+      currentState.densityFilter = dens;
+      ['ALL', 'BAJA', 'MEDIA', 'ALTA'].forEach(d => {
+        const btn = document.getElementById(`dens-${d}`);
+        if (d === dens) {
+          btn.classList.add('bg-ink', 'text-paper');
+          btn.classList.remove('text-ink');
+        } else {
+          btn.classList.remove('bg-ink', 'text-paper');
+          btn.classList.add('text-ink');
+        }
+      });
+      renderPatternList();
+    }
+
+    function clearSearch() {
+      document.getElementById('pattern-search').value = '';
+      renderPatternList();
+    }
+
+    function renderPatternList() {
+      const query = document.getElementById('pattern-search').value.toLowerCase().trim();
+      const clearBtn = document.getElementById('clear-search-btn');
+      clearBtn.classList.toggle('hidden', query.length === 0);
+
+      const container = document.getElementById('pattern-list-container');
+      const filtered = PATTERNS.filter(p => {
+        const matchesCat = currentState.categoryFilter === 'ALL' || 
+          (currentState.categoryFilter === 'NEW' ? p.isNew : p.category === currentState.categoryFilter);
+        const matchesDens = currentState.densityFilter === 'ALL' || p.density === currentState.densityFilter;
+        const matchesQuery = !query || 
+          p.name.toLowerCase().includes(query) || 
+          p.idealUse.toLowerCase().includes(query) ||
+          p.num.includes(query);
+        return matchesCat && matchesDens && matchesQuery;
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="p-6 font-mono text-xs text-center text-ink/60">SIN COINCIDENCIAS PARA EL FILTRO ACTUAL</div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map(p => {
+        const isActive = p.id === currentState.activePatternId;
+        const catColor = p.category === 'NAV' ? 'text-signal' : 'text-cobalt';
+        return `
+          <button onclick="selectPattern('${p.id}')" class="w-full text-left p-3 transition-colors flex items-start justify-between gap-2 ${isActive ? 'bg-ink text-paper' : 'bg-paper hover:bg-white text-ink'}">
+            <div class="min-w-0">
+              <div class="flex items-center gap-1.5 font-mono text-[10px] font-bold ${isActive ? 'text-paper/80' : catColor}">
+                <span>${p.num} // ${p.categoryLabel}</span>
+                ${p.isNew ? `<span class="bg-signal text-white px-1 text-[9px]">NEW</span>` : ''}
+                ${p.isHostLayout ? `<span class="bg-cobalt text-white px-1 text-[9px]">HOST</span>` : ''}
+              </div>
+              <div class="font-bold text-sm uppercase tracking-tight mt-0.5 truncate">${p.name}</div>
+              <div class="font-mono text-[9px] mt-0.5 ${isActive ? 'text-paper/60' : 'text-ink/50'}">DENSIDAD: ${p.density}</div>
+            </div>
+            <span class="font-mono text-xs mt-1 shrink-0 ${isActive ? 'text-signal' : 'text-ink/40'}">&rarr;</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    // =====================================================================
+    // SELECCIÓN Y RENDERIZADO DE FICHA + DIAGRAMA
+    // =====================================================================
+    function selectPattern(id) {
+      currentState.activePatternId = id;
+      const idx = PATTERNS.findIndex(p => p.id === id);
+      const p = PATTERNS[idx];
+
+      renderPatternList();
+      updateTopBreadcrumb();
+
+      document.getElementById('detail-code').textContent = `${p.num} // ${p.categoryLabel}`;
+      document.getElementById('detail-new-badge').classList.toggle('hidden', !p.isNew);
+      document.getElementById('detail-host-badge').classList.toggle('hidden', !p.isHostLayout);
+      document.getElementById('detail-density-badge').textContent = `DENSIDAD: ${p.density}`;
+      document.getElementById('detail-cognitive-badge').textContent = `CARGA COGNITIVA: ${p.cognitiveLoad}`;
+      document.getElementById('detail-title').textContent = `${p.num}. ${p.name}`;
+      document.getElementById('detail-counter').textContent = `${p.num} / 35`;
+
+      document.getElementById('detail-architecture').textContent = p.architecture;
+      document.getElementById('detail-reading-flow').textContent = p.readingFlow;
+      document.getElementById('detail-css').textContent = p.css;
+      document.getElementById('detail-examples').innerHTML = p.examples.map(ex => 
+        `<span class="font-mono text-xs bg-white border border-ink px-2 py-0.5 font-bold">${ex}</span>`
+      ).join('');
+
+      document.getElementById('detail-pros').innerHTML = p.pros.map(item => 
+        `<li class="flex items-start gap-2"><span class="font-mono font-bold text-ink">+</span><span>${item}</span></li>`
+      ).join('');
+
+      document.getElementById('detail-cons').innerHTML = p.cons.map(item => 
+        `<li class="flex items-start gap-2"><span class="font-mono font-bold text-signal">-</span><span>${item}</span></li>`
+      ).join('');
+
+      document.getElementById('diagram-instruction').textContent = p.instruction;
+      document.getElementById('sim-url').textContent = `https://sistema02.ui/${p.id}`;
+
+      renderInteractiveDiagram();
+    }
+
+    function navigatePattern(delta) {
+      const idx = PATTERNS.findIndex(p => p.id === currentState.activePatternId);
+      const nextIdx = (idx + delta + PATTERNS.length) % PATTERNS.length;
+      selectPattern(PATTERNS[nextIdx].id);
+    }
+
+    function toggleHierarchyTags() {
+      currentState.showHierarchy = !currentState.showHierarchy;
+      document.body.classList.toggle('hide-hierarchy', !currentState.showHierarchy);
+      const btn = document.getElementById('btn-toggle-hier');
+      if (currentState.showHierarchy) {
+        btn.textContent = 'JERARQUÍA [1][2][3]: ON';
+        btn.classList.add('bg-ink', 'text-paper');
+        btn.classList.remove('bg-white', 'text-ink');
+      } else {
+        btn.textContent = 'JERARQUÍA [1][2][3]: OFF';
+        btn.classList.remove('bg-ink', 'text-paper');
+        btn.classList.add('bg-white', 'text-ink');
+      }
+    }
+
+    function setViewportMode(mode) {
+      currentState.viewportMode = mode;
+      const frame = document.getElementById('simulator-frame');
+      const btnD = document.getElementById('vp-desktop');
+      const btnM = document.getElementById('vp-mobile');
+      const vpLabel = document.getElementById('sim-vp-label');
+
+      if (mode === 'mobile') {
+        frame.classList.remove('w-full');
+        frame.classList.add('w-[320px]', 'max-w-full');
+        btnM.classList.add('bg-ink', 'text-paper');
+        btnM.classList.remove('bg-white', 'text-ink');
+        btnD.classList.remove('bg-ink', 'text-paper');
+        btnD.classList.add('bg-white', 'text-ink');
+        vpLabel.textContent = 'VIEWPORT: 9:18 MÓVIL';
+      } else {
+        frame.classList.add('w-full');
+        frame.classList.remove('w-[320px]');
+        btnD.classList.add('bg-ink', 'text-paper');
+        btnD.classList.remove('bg-white', 'text-ink');
+        btnM.classList.remove('bg-ink', 'text-paper');
+        btnM.classList.add('bg-white', 'text-ink');
+        vpLabel.textContent = 'VIEWPORT: 16:10 DESKTOP';
+      }
+      renderInteractiveDiagram();
+    }
+
+    // =====================================================================
+    // HELPERS DE INTERACCIÓN DE DIAGRAMAS
+    // =====================================================================
+    function updateSimState(key, val) {
+      currentState.simState[key] = val;
+      renderInteractiveDiagram();
+    }
+
+    function advanceKanbanTask(taskId) {
+      const task = currentState.simState.kanbanTasks.find(t => t.id === taskId);
+      if (task) {
+        task.col = (task.col + 1) % 3;
+        renderInteractiveDiagram();
+      }
+    }
+
+    function addMasonryBlock() {
+      const heights = ['h-16', 'h-20', 'h-24', 'h-28'];
+      const ratios = ['[1:1]', '[4:3]', '[3:4]', '[16:9]'];
+      const idx = currentState.simState.masonryBlocks.length + 1;
+      const h = heights[idx % heights.length];
+      const r = ratios[idx % ratios.length];
+      currentState.simState.masonryBlocks.push({ h, label: `0${idx} ${r}` });
+      renderInteractiveDiagram();
+    }
+
+    function toggleTableRow(rowIdx) {
+      const sel = currentState.simState.tableSelected;
+      const pos = sel.indexOf(rowIdx);
+      if (pos >= 0) sel.splice(pos, 1);
+      else sel.push(rowIdx);
+      renderInteractiveDiagram();
+    }
+
+    function handleSimScrollspy(el) {
+      const scrollTop = el.scrollTop;
+      let active = 0;
+      if (scrollTop > 180) active = 2;
+      else if (scrollTop > 70) active = 1;
+      if (currentState.simState.scrollspyActive !== active) {
+        currentState.simState.scrollspyActive = active;
+        document.querySelectorAll('.spy-link').forEach((link, i) => {
+          if (i === active) {
+            link.classList.add('bg-signal', 'text-white');
+            link.classList.remove('bg-white', 'text-ink');
+          } else {
+            link.classList.remove('bg-signal', 'text-white');
+            link.classList.add('bg-white', 'text-ink');
+          }
+        });
+      }
+    }
+
+    // =====================================================================
+    // MOTOR DE DIAGRAMAS INTERACTIVOS PARA LOS 35 PATRONES
+    // =====================================================================
+    function renderInteractiveDiagram() {
+      const canvas = document.getElementById('interactive-canvas');
+      const id = currentState.activePatternId;
+      const s = currentState.simState;
+      const isMobile = currentState.viewportMode === 'mobile';
+
+      switch (id) {
+        // 01. RAIL NAVIGATION
+        case 'rail-navigation': {
+          const sections = [
+            { label: 'INICIO', code: 'SEC-01', desc: 'Vista general del sistema con métricas de arquitectura.' },
+            { label: 'ONDAS', code: 'SEC-02', desc: 'Simulador acústico en tiempo real con lienzo amplio.' },
+            { label: 'TOKENS', code: 'SEC-03', desc: 'Auditoría de contraste y espaciado tipográfico.' },
+            { label: 'AJUSTES', code: 'SEC-04', desc: 'Configuración de retícula y exportación.' }
+          ];
+          const cur = sections[s.railTab];
+          canvas.innerHTML = `
+            <div class="h-full flex ${isMobile ? 'flex-col-reverse' : 'flex-row'}">
+              <!-- [2] RAIL NAVEGACIÓN (Muta a Bottom Bar en móvil) -->
+              <div class="${isMobile ? 'h-12 w-full border-t-2 flex-row justify-around' : 'w-16 h-full border-r-2 flex-col py-2 gap-2'} bg-ink text-paper border-ink flex items-center shrink-0">
+                <span class="hier-tag font-mono text-[9px] bg-ink border border-paper text-paper px-1 font-bold">[2]</span>
+                ${sections.map((sec, idx) => `
+                  <button onclick="updateSimState('railTab', ${idx})" class="${isMobile ? 'px-2 py-1' : 'w-12 py-2'} flex flex-col items-center justify-center border ${s.railTab === idx ? 'bg-paper text-ink border-paper font-bold' : 'border-paper/20 text-paper/70 hover:text-white'}">
+                    <div class="w-3 h-3 border border-current mb-0.5 ${s.railTab === idx ? 'bg-signal' : ''}"></div>
+                    <span class="font-mono text-[8px]">${sec.label}</span>
+                  </button>
+                `).join('')}
+              </div>
+              <!-- [1] FOCO PRIMARIO -->
+              <div class="flex-1 p-4 flex flex-col justify-between architectural-grid-dense overflow-y-auto">
+                <div class="flex items-center justify-between border-b-2 border-ink bg-white p-2.5">
+                  <div>
+                    <span class="hier-tag font-mono text-[10px] bg-signal text-white px-1.5 py-0.5 font-bold">[1] FOCO PRIMARIO (92% ANCHO)</span>
+                    <h3 class="font-bold text-lg uppercase mt-1">${cur.code} // ${cur.label}</h3>
+                  </div>
+                  <span class="hier-tag font-mono text-[10px] bg-cobalt text-white px-2 py-1 font-bold">[3] CONTEXTO</span>
+                </div>
+                <div class="my-3 flex-1 border-2 border-ink bg-white p-4 flex flex-col justify-center">
+                  <p class="font-mono text-xs mb-3">${cur.desc}</p>
+                  <div class="grid grid-cols-3 gap-2 h-20">
+                    <div class="border border-ink hatch-pattern p-2 font-mono text-[10px]">MÓDULO A</div>
+                    <div class="border border-ink hatch-pattern p-2 font-mono text-[10px]">MÓDULO B</div>
+                    <div class="border border-ink bg-cobalt/10 p-2 font-mono text-[10px] text-cobalt font-bold">MÉTRICA</div>
+                  </div>
+                </div>
+                <div class="font-mono text-[10px] text-ink/70">${isMobile ? 'EN MÓVIL: El Rail muta automáticamente a barra inferior ergonómica.' : 'EN DESKTOP: Barra estrecha fija de 72px libera todo el ancho de trabajo.'}</div>
+              </div>
+            </div>
+          `;
+          break;
+        }
+
+        // 02. SIDEBAR
+        case 'sidebar': {
+          const docs = {
+            '01-intro.md': 'Documentación raíz: Principios del Sistema Tipográfico Internacional.',
+            '02-reticula.md': 'Especificación de columnas, medianiles de 16px y proporciones modulares.',
+            '03-tokens.md': 'Variables CSS de color, escala tipográfica y bordes sólidos de 2px.'
+          };
+          canvas.innerHTML = `
+            <div class="h-full flex">
+              <div class="${isMobile ? 'w-32' : 'w-52'} bg-paper border-r-2 border-ink p-3 flex flex-col justify-between shrink-0">
+                <div>
+                  <div class="hier-tag font-mono text-[10px] bg-ink text-paper px-1.5 py-0.5 inline-block mb-2">[2] SIDEBAR</div>
+                  <button onclick="updateSimState('sidebarOpenFolder', ${!s.sidebarOpenFolder})" class="w-full text-left font-mono text-xs font-bold py-1.5 px-2 bg-white border border-ink flex justify-between items-center mb-1">
+                    <span class="truncate">${s.sidebarOpenFolder ? '▼' : '▶'} SISTEMA</span>
+                    <span class="text-[10px] text-signal">3</span>
+                  </button>
+                  ${s.sidebarOpenFolder ? `
+                    <div class="pl-2 border-l-2 border-ink ml-1.5 space-y-1 mt-1">
+                      ${Object.keys(docs).map(doc => `
+                        <button onclick="updateSimState('sidebarDoc', '${doc}')" class="w-full text-left font-mono text-[10px] px-1.5 py-1 block truncate ${s.sidebarDoc === doc ? 'bg-signal text-white font-bold' : 'hover:bg-white'}">
+                          ${doc}
+                        </button>
+                      `).join('')}
+                    </div>
+                  ` : ''}
+                </div>
+                <div class="font-mono text-[9px] border-t border-ink pt-2">JERARQUÍA EN ÁRBOL</div>
+              </div>
+              <div class="flex-1 p-4 bg-white flex flex-col justify-between">
+                <div>
+                  <span class="hier-tag font-mono text-[10px] bg-signal text-white px-1.5 py-0.5 font-bold">[1] DOCUMENTO ACTIVO</span>
+                  <h3 class="font-mono font-bold text-base mt-2 border-b-2 border-ink pb-1">${s.sidebarDoc}</h3>
+                  <p class="text-xs md:text-sm mt-3 leading-relaxed">${docs[s.sidebarDoc]}</p>
+                </div>
+                <div class="h-24 border border-ink hatch-pattern p-2 font-mono text-[10px] flex justify-between items-end">
+                  <span>ÁREA DE LECTURA</span>
+                  <span class="hier-tag bg-cobalt text-white px-1">[3] METADATOS</span>
+                </div>
+              </div>
+            </div>
+          `;
+          break;
+        }
+
+        // 03. TOP BAR / NAVBAR
+        case 'top-bar': {
+          const pages = ['PRODUCTO', 'SISTEMA', 'PRECIOS', 'DOCS'];
+          canvas.innerHTML = `
+            <div class="h-full flex flex-col">
+              <div class="h-12 bg-ink text-paper px-3 flex items-center justify-between border-b-2 border-ink shrink-0">
+                <div class="flex items-center gap-2">
+                  <span class="hier-tag bg-ink border border-paper text-paper font-mono text-[10px] px-1.5 py-0.5 font-bold">[2] NAVBAR</span>
+                  <span class="font-bold text-xs tracking-wider">MARCA®</span>
+                </div>
+                <div class="flex items-center gap-1">
+                  ${pages.map((pg, idx) => `
+                    <button onclick="updateSimState('topNavTab', ${idx})" class="font-mono text-[10px] px-2 py-1 ${s.topNavTab === idx ? 'bg-paper text-ink font-bold' : 'text-paper/80 hover:text-white'}">
+                      ${pg}
+                    </button>
+                  `).join('')}
+                </div>
+                <span class="hier-tag hidden sm:inline font-mono text-[10px] bg-cobalt text-white px-2 py-1">[3] CTA</span>
+              </div>
+              <div class="flex-1 p-5 bg-white flex flex-col justify-between">
+                <div>
+                  <span class="hier-tag font-mono text-[10px] bg-signal text-white px-1.5 py-0.5 font-bold">[1] CONTENIDO 100% ANCHO</span>
+                  <h3 class="text-2xl font-bold uppercase mt-2">VISTA: ${pages[s.topNavTab]}</h3>
+                  <p class="font-mono text-xs mt-1 text-ink/70">La cabecera superior mantiene libre todo el ancho inferior.</p>
+                </div>
+                <div class="grid grid-cols-2 gap-3 h-36">
+                  <div class="border-2 border-ink p-3 bg-paper font-mono text-xs">BLOQUE EDITORIAL 01</div>
+                  <div class="border-2 border-ink p-3 hatch-pattern font-mono text-xs">BLOQUE VISUAL 02</div>
+                </div>
+              </div>
+            </div>
+          `;
+          break;
+        }
+
+        // 04. BOTTOM NAVIGATION
+        case 'bottom-navigation': {
+          const tabs = ['INICIO', 'BUSCAR', 'GUARDADOS', 'PERFIL'];
+          canvas.innerHTML = `
+            <div class="h-full flex justify-center items-center bg-surface p-3">
+              <div class="w-[260px] h-full border-2 border-ink bg-white flex flex-col justify-between">
+                <div class="p-2 border-b-2 border-ink bg-paper font-mono text-[10px] flex justify-between">
+                  <span>APP TÁCTIL</span>
+                  <span class="text-signal font-bold">ZONA PULGAR ↓</span>
+                </div>
+                <div class="flex-1 p-3 flex flex-col justify-between">
+                  <div>
+                    <span class="hier-tag font-mono text-[10px] bg-signal text-white px-1.5 py-0.5 font-bold">[1] VISTA: ${tabs[s.bottomTab]}</span>
+                    <div class="mt-3 h-28 border-2 border-ink hatch-pattern p-2 font-mono text-xs">
+                      CONTENIDO DE ${tabs[s.bottomTab]}
+                    </div>
+                  </div>
+                  <div class="font-mono text-[10px] text-ink/70">4 destinos raíz accesibles con el pulgar.</div>
+                </div>
+                <div class="grid grid-cols-4 border-t-2 border-ink bg-ink text-paper relative">
+                  ${tabs.map((t, i) => `
+                    <button onclick="updateSimState('bottomTab', ${i})" class="py-2 flex flex-col items-center justify-center border-r border-paper/20 last:border-r-0 ${s.bottomTab === i ? 'bg-signal text-white font-bold' : 'text-paper/70'}">
+                      <span class="w-3 h-3 border border-current mb-1 block"></span>
+                      <span class="font-mono text-[8px]">${t}</span>
+                    </button>
+                  `).join('')}
+                </div>
+              </div>
+            </div>
+          `;
+          break;
+        }
+
+        // 05. TABS
+        case 'tabs': {
+          const tabData = [
+            { name: 'RESUMEN', text: 'Vista general del componente, estado de versión v2.4 y métricas.' },
+            { name: 'CÓDIGO CSS', text: 'Reglas de retícula, tokens de espaciado y bordes sólidos.' },
+            { name: 'ACCESIBILIDAD', text: 'Roles ARIA tablist, tab y tabpanel con soporte de teclado.' }
+          ];
+          canvas.innerHTML = `
+            <div class="h-full p-4 bg-white flex flex-col">
+              <div class="border-2 border-ink p-3 bg-paper mb-3 flex justify-between items-center">
+                <div>
+                  <span class="hier-tag font-mono text-[10px] bg-cobalt text-white px-1.5 py-0.5">[3] OBJETO FIJO</span>
+                  <h3 class="font-bold text-lg uppercase mt-1">COMPONENTE: GRID_SYSTEM_02</h3>
+                </div>
+              </div>
+              <div class="flex border-b-2 border-ink font-mono text-xs font-bold">
+                <span class="hier-tag bg-ink text-paper px-2 py-2 flex items-center text-[10px]">[2] TABS</span>
+                ${tabData.map((t, i) => `
+                  <button onclick="updateSimState('activeTab', ${i})" class="px-3 py-2 border-t-2 border-r-2 border-ink ${s.activeTab === i ? 'bg-signal text-white' : 'bg-paper text-ink hover:bg-white'}">
+                    ${t.name}
+                  </button>
+                `).join('')}
+              </div>
+              <div class="flex-1 border-x-2 border-b-2 border-ink p-4 bg-white flex flex-col justify-between">
+                <div>
+                  <span class="hier-tag font-mono text-[10px] bg-signal text-white px-1.5 py-0.5 font-bold">[1] TABPANEL ACTIVO</span>
+                  <p class="text-sm mt-3 font-medium">${tabData[s.activeTab].text}</p>
+                </div>
+                <div class="h-20 border border-ink hatch-pattern p-2 font-mono text-[10px]">PANEL DE "${tabData[s.activeTab].name}"</div>
+              </div>
+            </div>
+          `;
+          break;
+        }
+
+        // 06. HAMBURGER MENU
+        case 'hamburger-menu': {
+          canvas.innerHTML = `
+            <div class="h-full flex flex-col relative bg-white">
+              <div class="h-12 bg-paper border-b-2 border-ink px-4 flex items-center justify-between">
+                <span class="font-bold text-sm">SITIO MINIMAL</span>
+                <button onclick="updateSimState('hamburgerOpen', ${!s.hamburgerOpen})" class="bg-ink text-paper px-3 py-1.5 font-mono text-xs font-bold flex items-center gap-2 border border-ink hover:bg-signal">
+                  <span class="hier-tag text-signal">[2]</span>
+                  <span>${s.hamburgerOpen ? '✕ CERRAR' : '☰ MENÚ'}</span>
+                </button>
+              </div>
+              <div class="flex-1 p-5 flex flex-col justify-center items-center text-center architectural-grid-dense">
+                <span class="hier-tag font-mono text-[10px] bg-signal text-white px-2 py-0.5 font-bold mb-2">[1] LIENZO DESPEJADO</span>
+                <p class="font-mono text-xs max-w-md">Navegación oculta bajo demanda tras el icono ☰.</p>
+              </div>
+              ${s.hamburgerOpen ? `
+                <div class="absolute inset-x-0 top-12 bottom-0 bg-ink text-paper p-5 flex flex-col justify-between z-20">
+                  <div class="space-y-2 font-bold text-xl uppercase">
+                    <div class="border-b border-paper/30 pb-2 text-signal">01 // PROYECTOS</div>
+                    <div class="border-b border-paper/30 pb-2">02 // MANIFIESTO</div>
+                    <div class="border-b border-paper/30 pb-2">03 // ARCHIVO</div>
+                    <div class="pb-2">04 // CONTACTO</div>
+                  </div>
+                  <button onclick="updateSimState('hamburgerOpen', false)" class="bg-signal text-white font-mono text-xs py-2 font-bold">CERRAR OVERLAY</button>
+                </div>
+              ` : ''}
+            </div>
+          `;
+          break;
+        }
+
+        // 07. DRAWER
+        case 'drawer': {
+          canvas.innerHTML = `
+            <div class="h-full relative flex flex-col bg-white p-4">
+              <div class="flex justify-between items-center border-b-2 border-ink pb-3 mb-3">
+                <div>
+                  <span class="hier-tag font-mono text-[10px] bg-signal text-white px-1.5 py-0.5 font-bold">[1] LIENZO PRINCIPAL</span>
+                  <h3 class="font-bold text-base uppercase mt-1">CATÁLOGO DE COMPONENTES [48]</h3>
+                </div>
+                <button onclick="updateSimState('drawerOpen', true)" class="bg-ink text-paper font-mono text-xs px-3 py-2 font-bold border-2 border-ink hover:bg-signal">
+                  <span class="hier-tag text-signal">[2]</span> ABRIR DRAWER &rarr;
+                </button>
+              </div>
+              <div class="grid grid-cols-3 gap-3 flex-1">
+                <div class="border border-ink hatch-pattern p-2 font-mono text-[10px]">ITEM 01</div>
+                <div class="border border-ink hatch-pattern p-2 font-mono text-[10px]">ITEM 02</div>
+                <div class="border border-ink hatch-pattern p-2 font-mono text-[10px]">ITEM 03</div>
+              </div>
+              ${s.drawerOpen ? `
+                <div class="absolute inset-0 bg-ink/60 flex justify-end z-20">
+                  <div class="w-64 bg-paper border-l-2 border-ink h-full p-4 flex flex-col justify-between">
+                    <div>
+                      <div class="flex justify-between items-center border-b-2 border-ink pb-2 mb-3">
+                        <span class="font-mono text-xs font-bold text-signal">[2] DRAWER SUPERPUESTO</span>
+                        <button onclick="updateSimState('drawerOpen', false)" class="bg-ink text-paper px-2 py-0.5 font-mono text-xs">✕</button>
+                      </div>
+                      <div class="space-y-2 font-mono text-xs">
+                        <label class="block border border-ink bg-white p-2">☑ SOLO DISPONIBLES</label>
+                        <label class="block border border-ink bg-white p-2">☑ CONTRASTE AAA</label>
+                      </div>
+                    </div>
+                    <button onclick="updateSimState('drawerOpen', false)" class="w-full bg-signal text-white font-mono text-xs py-2 font-bold">APLICAR Y CERRAR</button>
+                  </div>
+                </div>
+              ` : ''}
+            </div>
+          `;
+          break;
+        }
+
+        // 08. BREADCRUMBS
+        case 'breadcrumbs': {
+          const levels = [
+            { name: 'INICIO', desc: 'Raíz del portal del conocimiento (Nivel 0).' },
+            { name: 'CIENCIA', desc: 'Departamento de física y sistemas (Nivel 1).' },
+            { name: 'ONDAS', desc: 'Sección de mecánica ondulatoria (Nivel 2).' },
+            { name: 'ACÚSTICA', desc: 'Documento específico de propagación sonora (Nivel 3).' }
+          ];
+          const curLvl = s.breadcrumbLevel;
+          canvas.innerHTML = `
+            <div class="h-full p-4 bg-white flex flex-col justify-between">
+              <div>
+                <div class="bg-paper border-2 border-ink p-2.5 flex flex-wrap items-center gap-1.5 font-mono text-xs">
+                  <span class="hier-tag bg-ink text-paper px-1.5 py-0.5 text-[10px] font-bold">[2] RUTA</span>
+                  ${levels.map((lvl, idx) => {
+                    if (idx > curLvl) return '';
+                    const isLast = idx === curLvl;
+                    return `
+                      ${idx > 0 ? '<span class="text-ink/50">&gt;</span>' : ''}
+                      <button onclick="updateSimState('breadcrumbLevel', ${idx})" class="px-2 py-0.5 ${isLast ? 'bg-ink text-paper font-bold' : 'underline hover:bg-signal hover:text-white'}">
+                        ${lvl.name}
+                      </button>
+                    `;
+                  }).join('')}
+                </div>
+                <div class="mt-4 border-2 border-ink p-4 bg-white">
+                  <span class="hier-tag font-mono text-[10px] bg-signal text-white px-1.5 py-0.5 font-bold">[1] NIVEL ACTUAL: ${curLvl}</span>
+                  <h3 class="text-2xl font-bold uppercase mt-2">${levels[curLvl].name}</h3>
+                  <p class="text-sm mt-1">${levels[curLvl].desc}</p>
+                </div>
+              </div>
+              <div class="flex items-center justify-between border-t-2 border-ink pt-3 font-mono text-xs">
+                <span>PROFUNDIDAD: ${curLvl + 1} / 4</span>
+                ${curLvl < 3 ? `
+                  <button onclick="updateSimState('breadcrumbLevel', ${curLvl + 1})" class="bg-ink text-paper px-3 py-1.5 font-bold hover:bg-signal">
+                    DESCENDER A "${levels[curLvl + 1].name}" &rarr;
+                  </button>
+                ` : `
+                  <button onclick="updateSimState('breadcrumbLevel', 0)" class="border border-ink px-3 py-1.5 font-bold hover:bg-paper">
+                    VOLVER A INICIO
+                  </button>
+                `}
+              </div>
+            </div>
+          `;
+          break;
+        }
+
+        // 09. MEGA MENU
+        case 'mega-menu': {
+          canvas.innerHTML = `
+            <div class="h-full flex flex-col relative bg-white">
+              <div class="h-12 bg-ink text-paper px-4 flex items-center justify-between border-b-2 border-ink">
+                <span class="font-bold text-xs">CATÁLOGO TÉCNICO</span>
+                <button onclick="updateSimState('megaMenuOpen', ${!s.megaMenuOpen})" class="bg-signal text-white font-mono text-xs px-3 py-1.5 font-bold">
+                  <span class="hier-tag">[2]</span> DEPARTAMENTOS ${s.megaMenuOpen ? '▲' : '▼'}
+                </button>
+                <span class="hier-tag font-mono text-[10px] bg-cobalt px-1.5 py-0.5">[3] CART</span>
+              </div>
+              <div class="flex-1 p-5 architectural-grid-dense flex items-center justify-center">
+                <div class="border-2 border-ink bg-white p-4 text-center font-mono text-xs">
+                  <span class="hier-tag bg-signal text-white px-1.5 py-0.5 font-bold">[1] PORTADA</span><br><br>
+                  Pulsa "DEPARTAMENTOS" arriba para desplegar el panel 2D multi-columna.
+                </div>
+              </div>
+              ${s.megaMenuOpen ? `
+                <div class="absolute top-12 inset-x-0 bg-paper border-b-2 border-ink p-4 grid grid-cols-3 gap-3 z-20">
+                  <div class="border border-ink bg-white p-2.5">
+                    <div class="font-mono text-[10px] font-bold text-signal border-b border-ink pb-1 mb-1.5">COL 01 // HARDWARE</div>
+                    <ul class="font-mono text-[11px] space-y-1">
+                      <li>&rarr; Sintetizadores</li>
+                      <li>&rarr; Controladores</li>
+                      <li>&rarr; Interfaces</li>
+                    </ul>
+                  </div>
+                  <div class="border border-ink bg-white p-2.5">
+                    <div class="font-mono text-[10px] font-bold text-cobalt border-b border-ink pb-1 mb-1.5">COL 02 // SOFTWARE</div>
+                    <ul class="font-mono text-[11px] space-y-1">
+                      <li>&rarr; Design Systems</li>
+                      <li>&rarr; Motores DSP</li>
+                      <li>&rarr; Analizadores</li>
+                    </ul>
+                  </div>
+                  <div class="border border-ink bg-ink text-paper p-2.5 flex flex-col justify-between">
+                    <div class="font-mono text-[10px] text-signal font-bold">DESTACADO</div>
+                    <div class="font-bold text-xs uppercase">SISTEMA SWISS-02</div>
+                    <button onclick="updateSimState('megaMenuOpen', false)" class="bg-paper text-ink font-mono text-[10px] py-1 font-bold mt-2">CERRAR</button>
+                  </div>
+                </div>
+              ` : ''}
+            </div>
+          `;
+          break;
+        }
+
+        // 10. COMMAND PALETTE
+        case 'command-palette': {
+          const commands = [
+            { key: 'G + A', label: 'Ir a Auditoría de Tokens' },
+            { key: 'C + N', label: 'Crear Nuevo Documento' },
+            { key: 'T + D', label: 'Alternar Contraste AAA' },
+            { key: 'E + X', label: 'Exportar Esquema JSON' }
+          ];
+          const filteredCmds = commands.filter(c => c.label.toLowerCase().includes(s.cmdQuery.toLowerCase()));
+          canvas.innerHTML = `
+            <div class="h-full bg-ink/85 p-4 flex flex-col items-center justify-center relative">
+              <div class="w-full max-w-md bg-paper border-2 border-paper">
+                <div class="bg-signal text-white px-3 py-1 font-mono text-[10px] font-bold flex justify-between">
+                  <span><span class="hier-tag">[2]</span> COMMAND PALETTE (CTRL + K)</span>
+                  <span>ACCESO O(1)</span>
+                </div>
+                <div class="p-2.5 bg-white border-b-2 border-ink flex items-center gap-2">
+                  <span class="font-mono font-bold text-signal">&gt;</span>
+                  <input type="text" value="${s.cmdQuery}" oninput="updateSimState('cmdQuery', this.value)" placeholder="Filtrar acción..." class="w-full font-mono text-xs focus:outline-none">
+                </div>
+                <div class="divide-y divide-ink max-h-44 overflow-y-auto">
+                  ${filteredCmds.map(c => `
+                    <div class="p-2.5 bg-paper hover:bg-ink hover:text-paper flex justify-between items-center font-mono text-xs cursor-pointer">
+                      <span><span class="hier-tag text-signal font-bold">[1]</span> ${c.label}</span>
+                      <kbd class="border border-current px-1.5 py-0.5 text-[10px]">${c.key}</kbd>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+            </div>
+          `;
+          break;
+        }
+
+        // 11. SCROLLSPY
+        case 'scrollspy': {
+          canvas.innerHTML = `
+            <div class="h-full flex bg-white">
+              <div onscroll="handleSimScrollspy(this)" class="flex-1 p-4 overflow-y-auto space-y-6 border-r-2 border-ink">
+                <div class="border-2 border-ink p-3 bg-paper">
+                  <span class="hier-tag font-mono text-[10px] bg-signal text-white px-1.5 py-0.5 font-bold">[1] CAPÍTULO 01</span>
+                  <h4 class="font-bold text-base uppercase mt-1">Introducción a la Retícula</h4>
+                  <p class="text-xs mt-1 leading-relaxed">Desplaza este documento hacia abajo. El índice derecho detecta en tiempo real la sección visible.</p>
+                </div>
+                <div class="border-2 border-ink p-3 bg-white">
+                  <span class="font-mono text-[10px] bg-ink text-paper px-1.5 py-0.5 font-bold">CAPÍTULO 02</span>
+                  <h4 class="font-bold text-base uppercase mt-1">Escala Modular y Ritmo</h4>
+                  <p class="text-xs mt-1 leading-relaxed">Proporciones matemáticas constantes entre tipografía y bloques.</p>
+                </div>
+                <div class="border-2 border-ink p-3 bg-paper mb-12">
+                  <span class="font-mono text-[10px] bg-cobalt text-white px-1.5 py-0.5 font-bold">CAPÍTULO 03</span>
+                  <h4 class="font-bold text-base uppercase mt-1">Implementación CSS Grid</h4>
+                  <p class="text-xs mt-1 leading-relaxed">Cierre del documento técnico.</p>
+                </div>
+              </div>
+              <div class="w-40 p-3 bg-paper flex flex-col justify-between shrink-0">
+                <div>
+                  <div class="font-mono text-[10px] font-bold mb-2"><span class="hier-tag">[2]</span> ÍNDICE SPY</div>
+                  <div class="space-y-1.5 font-mono text-[10px]">
+                    <div class="spy-link p-1.5 border border-ink bg-signal text-white font-bold">01. RETÍCULA</div>
+                    <div class="spy-link p-1.5 border border-ink bg-white text-ink">02. ESCALA</div>
+                    <div class="spy-link p-1.5 border border-ink bg-white text-ink">03. CSS GRID</div>
+                  </div>
+                </div>
+                <div class="font-mono text-[9px] text-ink/70">SCROLL EN IZQ &uarr;&darr;</div>
+              </div>
+            </div>
+          `;
+          break;
+        }
+
+        // 12. HUB & SPOKE [NEW]
+        case 'hub-and-spoke': {
+          const spokes = [
+            { title: '01 // CUENTAS Y SALDOS', detail: 'Vista aislada de movimientos bancarios sin menús laterales.' },
+            { title: '02 // TRANSFERENCIAS', detail: 'Flujo dedicado de envío; obliga a regresar al Hub para salir.' },
+            { title: '03 // TARJETAS', detail: 'Gestión de límites y bloqueo inmediato.' },
+            { title: '04 // SEGURIDAD', detail: 'Autenticación biométrica y dispositivos.' }
+          ];
+          const activeSpoke = s.hubSpokeActive;
+          if (activeSpoke === null) {
+            canvas.innerHTML = `
+              <div class="h-full p-4 bg-paper flex flex-col justify-between">
+                <div class="flex justify-between items-center border-b-2 border-ink pb-2">
+                  <span class="font-bold text-sm uppercase">PORTAL CENTRAL (HUB)</span>
+                  <span class="hier-tag font-mono text-[10px] bg-ink text-paper px-1.5 py-0.5">[2] ÍNDICE RAÍZ</span>
+                </div>
+                <div class="grid grid-cols-2 gap-3 my-auto">
+                  ${spokes.map((sp, i) => `
+                    <button onclick="updateSimState('hubSpokeActive', ${i})" class="border-2 border-ink bg-white hover:bg-signal hover:text-white p-3 text-left transition-colors">
+                      <div class="font-mono text-[10px] opacity-75">RADIO 0${i + 1}</div>
+                      <div class="font-bold text-xs uppercase mt-1">${sp.title}</div>
+                    </button>
+                  `).join('')}
+                </div>
+                <div class="font-mono text-[10px] text-ink/70">Cada módulo es independiente; pulsa uno para entrar en su vista aislada.</div>
+              </div>
+            `;
+          } else {
+            const sp = spokes[activeSpoke];
+            canvas.innerHTML = `
+              <div class="h-full p-4 bg-white flex flex-col justify-between">
+                <div class="flex items-center justify-between border-b-2 border-ink pb-3">
+                  <button onclick="updateSimState('hubSpokeActive', null)" class="bg-ink text-paper hover:bg-signal font-mono text-xs px-3 py-1.5 font-bold">
+                    <span class="hier-tag text-signal">[2]</span> &larr; VOLVER AL HUB
+                  </button>
+                  <span class="font-mono text-[10px] bg-cobalt text-white px-2 py-0.5">VISTA AISLADA</span>
+                </div>
+                <div class="my-auto border-2 border-ink p-5 bg-paper">
+                  <span class="hier-tag font-mono text-[10px] bg-signal text-white px-1.5 py-0.5 font-bold">[1] RADIO ACTIVO</span>
+                  <h3 class="text-xl font-bold uppercase mt-2">${sp.title}</h3>
+                  <p class="text-xs md:text-sm mt-2">${sp.detail}</p>
+                </div>
+                <div class="font-mono text-[10px] text-ink/70">No existe navegación cruzada hacia otros radios; solo retorno al centro.</div>
+              </div>
+            `;
+          }
+          break;
+        }
+
+        // 13. BOTTOM SHEET [NEW]
+        case 'bottom-sheet': {
+          const hVal = s.bottomSheetHeight;
+          canvas.innerHTML = `
+            <div class="h-full relative bg-surface architectural-grid overflow-hidden flex flex-col justify-between">
+              <!-- [1] Lienzo de fondo (Mapa) -->
+              <div class="p-4 flex justify-between items-start">
+                <span class="hier-tag font-mono text-[10px] bg-signal text-white px-2 py-0.5 font-bold">[1] LIENZO BASE (MAPA / ESCENA)</span>
+                <div class="flex gap-1 font-mono text-[10px] bg-white border-2 border-ink p-1 z-10">
+                  <button onclick="updateSimState('bottomSheetHeight', '22%')" class="px-2 py-0.5 ${hVal === '22%' ? 'bg-ink text-paper font-bold' : ''}">20%</button>
+                  <button onclick="updateSimState('bottomSheetHeight', '55%')" class="px-2 py-0.5 ${hVal === '55%' ? 'bg-ink text-paper font-bold' : ''}">55%</button>
+                  <button onclick="updateSimState('bottomSheetHeight', '90%')" class="px-2 py-0.5 ${hVal === '90%' ? 'bg-ink text-paper font-bold' : ''}">92%</button>
+                </div>
+              </div>
+
+              <!-- Marcador en el mapa -->
+              <div class="mx-auto my-auto border-2 border-ink bg-signal text-white font-mono text-xs px-3 py-1 font-bold">
+                📍 NODO SELECCIONADO
+              </div>
+
+              <!-- [2] BOTTOM SHEET DESLIZABLE -->
+              <div style="height: ${hVal};" class="w-full bg-white border-t-2 border-ink p-3 flex flex-col justify-between transition-all duration-200 z-20">
+                <div>
+                  <div class="w-10 h-1 bg-ink mx-auto mb-2"></div>
+                  <div class="flex justify-between items-center">
+                    <span class="font-bold text-sm uppercase">DETALLE DEL PUNTO DE INTERÉS</span>
+                    <span class="hier-tag font-mono text-[10px] bg-ink text-paper px-1.5 py-0.5">[2] ALTURA: ${hVal}</span>
+                  </div>
+                </div>
+                <div class="font-mono text-xs text-ink/80 overflow-y-auto my-2">
+                  El Bottom Sheet permite inspeccionar atributos, horarios o acciones sin perder la referencia espacial del mapa superior.
+                </div>
+                <div class="font-mono text-[10px] text-cobalt font-bold">USA LOS BOTONES SUPERIORES [20% / 55% / 92%] PARA DESLIZAR</div>
+              </div>
+            </div>
+          `;
+          break;
+        }
+
+        // 14. FAB / SPEED DIAL [NEW]
+        case 'fab-speed-dial': {
+          canvas.innerHTML = `
+            <div class="h-full relative bg-white p-4 flex flex-col justify-between">
+              <div>
+                <span class="hier-tag font-mono text-[10px] bg-signal text-white px-1.5 py-0.5 font-bold">[1] LISTA DE REGISTROS</span>
+                <div class="mt-3 space-y-2">
+                  <div class="border border-ink p-2.5 bg-paper font-mono text-xs">REGISTRO_01 // AUDITORÍA SISTEMA</div>
+                  <div class="border border-ink p-2.5 bg-paper font-mono text-xs">REGISTRO_02 // ESPECIFICACIÓN GRID</div>
+                  <div class="border border-ink p-2.5 bg-paper font-mono text-xs">REGISTRO_03 // TOKENS TIPOGRAFÍA</div>
+                </div>
+              </div>
+
+              <!-- Speed Dial + FAB en esquina inferior derecha -->
+              <div class="absolute bottom-4 right-4 flex flex-col items-end gap-2 z-20">
+                ${s.fabOpen ? `
+                  <div class="flex flex-col items-end gap-1.5 font-mono text-xs">
+                    <button onclick="updateSimState('fabOpen', false)" class="bg-paper border-2 border-ink px-3 py-1.5 font-bold hover:bg-ink hover:text-paper">
+                      <span class="hier-tag text-cobalt">[3]</span> NUEVA NOTA
+                    </button>
+                    <button onclick="updateSimState('fabOpen', false)" class="bg-paper border-2 border-ink px-3 py-1.5 font-bold hover:bg-ink hover:text-paper">
+                      <span class="hier-tag text-cobalt">[3]</span> SUBIR ARCHIVO
+                    </button>
+                    <button onclick="updateSimState('fabOpen', false)" class="bg-paper border-2 border-ink px-3 py-1.5 font-bold hover:bg-ink hover:text-paper">
+                      <span class="hier-tag text-cobalt">[3]</span> CREAR PROYECTO
+                    </button>
+                  </div>
+                ` : ''}
+                <button onclick="updateSimState('fabOpen', ${!s.fabOpen})" class="bg-signal text-white border-2 border-ink px-4 py-3 font-mono text-sm font-bold flex items-center gap-2 hover:bg-ink">
+                  <span class="hier-tag">[2]</span>
+                  <span>${s.fabOpen ? '✕ CERRAR' : '+ CREAR'}</span>
+                </button>
+              </div>
+            </div>
+          `;
+          break;
+        }
+
+        // 15. CONTEXTUAL / FLOATING TOOLBAR [NEW]
+        case 'contextual-toolbar': {
+          const blocks = [
+            'La retícula tipográfica suiza organiza la información mediante proporciones objetivas.',
+            'Haz clic sobre este segundo bloque para desplazar la barra flotante hacia aquí.'
+          ];
+          canvas.innerHTML = `
+            <div class="h-full p-5 bg-white flex flex-col justify-center gap-6">
+              ${blocks.map((txt, idx) => {
+                const isSel = s.toolbarSelectedBlock === idx;
+                return `
+                  <div onclick="updateSimState('toolbarSelectedBlock', ${idx})" class="relative cursor-pointer border-2 p-4 transition-colors ${isSel ? 'border-signal bg-paper' : 'border-ink/30 bg-white hover:border-ink'}">
+                    ${isSel ? `
+                      <!-- [2] FLOATING TOOLBAR IN-SITU -->
+                      <div onclick="event.stopPropagation()" class="absolute -top-9 left-2 bg-ink text-paper border-2 border-ink flex items-center font-mono text-xs z-20">
+                        <span class="hier-tag bg-signal text-white px-1.5 py-1 font-bold">[2]</span>
+                        <button onclick="updateSimState('toolbarBold', ${!s.toolbarBold})" class="px-2.5 py-1 border-r border-paper/20 ${s.toolbarBold ? 'bg-paper text-ink font-bold' : ''}">B</button>
+                        <button onclick="updateSimState('toolbarItalic', ${!s.toolbarItalic})" class="px-2.5 py-1 border-r border-paper/20 ${s.toolbarItalic ? 'bg-paper text-ink italic' : ''}">I</button>
+                        <button onclick="updateSimState('toolbarTag', ${!s.toolbarTag})" class="px-2.5 py-1 ${s.toolbarTag ? 'bg-cobalt text-white' : ''}">TAG</button>
+                      </div>
+                    ` : ''}
+                    <span class="hier-tag font-mono text-[9px] bg-signal text-white px-1 mr-1">[1]</span>
+                    <span class="text-sm ${isSel && s.toolbarBold ? 'font-bold' : ''} ${isSel && s.toolbarItalic ? 'italic' : ''} ${isSel && s.toolbarTag ? 'bg-cobalt text-white px-1' : ''}">
+                      ${txt}
+                    </span>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          `;
+          break;
+        }
+
+        // 16. HORIZONTAL RAIL / CAROUSEL CON PEEKING [NEW]
+        case 'horizontal-rail-peeking': {
+          const cards = ['01. SISTEMAS', '02. TIPOGRAFÍA', '03. RETÍCULAS', '04. COLOR', '05. TOKENS'];
+          const maxOff = 2;
+          const off = s.peekOffset;
+          const visible = cards.slice(off, off + 3);
+          canvas.innerHTML = `
+            <div class="h-full p-4 bg-white flex flex-col justify-between overflow-hidden">
+              <div class="flex justify-between items-center">
+                <div>
+                  <span class="hier-tag font-mono text-[10px] bg-signal text-white px-1.5 py-0.5 font-bold">[1] COLECCIÓN HORIZONTAL</span>
+                  <h3 class="font-bold text-base uppercase mt-1">COLECCIÓN CON RECORTE LATERAL (PEEKING)</h3>
+                </div>
+                <div class="flex gap-1 font-mono text-xs font-bold">
+                  <button onclick="updateSimState('peekOffset', Math.max(0, ${off - 1}))" class="px-2.5 py-1 border-2 border-ink ${off === 0 ? 'opacity-30' : 'bg-paper hover:bg-ink hover:text-paper'}">&larr;</button>
+                  <button onclick="updateSimState('peekOffset', Math.min(${maxOff}, ${off + 1}))" class="px-2.5 py-1 border-2 border-ink ${off === maxOff ? 'opacity-30' : 'bg-paper hover:bg-ink hover:text-paper'}">&rarr;</button>
+                </div>
+              </div>
+
+              <!-- Fila con última tarjeta cortada a propósito en el borde derecho -->
+              <div class="flex gap-3 my-auto -mr-16">
+                ${visible.map((c, idx) => `
+                  <div class="${idx === 2 ? 'opacity-75 border-dashed' : ''} w-[42%] shrink-0 h-44 border-2 border-ink bg-paper p-3 flex flex-col justify-between">
+                    <span class="font-mono text-[10px] bg-ink text-paper px-1.5 py-0.5 self-start">${idx === 2 ? '[2] PEEKING CORTADA →' : 'TARJETA VISIBLE'}</span>
+                    <div class="font-bold text-sm uppercase">${c}</div>
+                  </div>
+                `).join('')}
+              </div>
+
+              <div class="font-mono text-[10px] text-ink/70">El corte en el borde derecho indica visualmente que hay más elementos deslizando hacia el lado.</div>
+            </div>
+          `;
+          break;
+        }
+
+        // 17. PAGINATION VS INFINITE SCROLL VS LOAD MORE [NEW]
+        case 'pagination-infinite-loadmore': {
+          const mode = s.listNavMode;
+          let count = 4;
+          if (mode === 'infinite') count = 12;
+          else if (mode === 'loadmore') count = s.loadMoreCount;
+
+          canvas.innerHTML = `
+            <div class="h-full flex flex-col bg-white">
+              <!-- Conmutador de estrategia -->
+              <div class="p-2.5 bg-paper border-b-2 border-ink flex flex-wrap gap-1.5 font-mono text-[10px] font-bold">
+                <span class="hier-tag bg-ink text-paper px-1.5 py-1">[2] MODO:</span>
+                <button onclick="updateSimState('listNavMode', 'pagination')" class="px-2 py-1 border border-ink ${mode === 'pagination' ? 'bg-signal text-white' : 'bg-white'}">PAGINACIÓN</button>
+                <button onclick="updateSimState('listNavMode', 'infinite')" class="px-2 py-1 border border-ink ${mode === 'infinite' ? 'bg-signal text-white' : 'bg-white'}">INFINITE SCROLL</button>
+                <button onclick="updateSimState('listNavMode', 'loadmore')" class="px-2 py-1 border border-ink ${mode === 'loadmore' ? 'bg-signal text-white' : 'bg-white'}">LOAD MORE</button>
+              </div>
+
+              <!-- Área de resultados + footer -->
+              <div class="flex-1 overflow-y-auto p-3 space-y-2">
+                ${Array.from({ length: count }).map((_, i) => {
+                  const num = mode === 'pagination' ? (s.pageNum - 1) * 4 + i + 1 : i + 1;
+                  return `<div class="border border-ink p-2 bg-paper font-mono text-xs flex justify-between"><span><span class="hier-tag text-signal font-bold">[1]</span> ÍTEM #0${num}</span><span class="text-ink/60">REGISTRO</span></div>`;
+                }).join('')}
+
+                ${mode === 'pagination' ? `
+                  <div class="pt-2 flex justify-center gap-1 font-mono text-xs font-bold">
+                    ${[1, 2, 3].map(p => `
+                      <button onclick="updateSimState('pageNum', ${p})" class="px-3 py-1 border-2 border-ink ${s.pageNum === p ? 'bg-ink text-paper' : 'bg-white'}">${p}</button>
+                    `).join('')}
+                  </div>
+                ` : ''}
+
+                ${mode === 'loadmore' ? `
+                  <div class="pt-2 text-center">
+                    <button onclick="updateSimState('loadMoreCount', ${s.loadMoreCount + 3})" class="bg-ink text-paper font-mono text-xs px-4 py-2 font-bold hover:bg-signal">
+                      CARGAR MÁS RESULTADOS (+3)
+                    </button>
+                  </div>
+                ` : ''}
+
+                <!-- Footer -->
+                <div class="mt-4 p-3 bg-ink text-paper font-mono text-[10px] flex justify-between">
+                  <span><span class="hier-tag text-cobalt">[3]</span> FOOTER DEL SITIO</span>
+                  <span>${mode === 'infinite' ? '⚠ DIFÍCIL DE ALCANZAR EN INFINITE SCROLL' : '✓ ACCESIBLE'}</span>
+                </div>
+              </div>
+            </div>
+          `;
+          break;
+        }
+
+        // 18. ACORDEÓN
+        case 'acordeon': {
+          const items = [
+            { title: '01 // FÍSICA DE ONDAS', body: '12 simuladores interactivos de interferencia, difracción y resonancia.' },
+            { title: '02 // ELECTROMAGNETISMO', body: 'Campos vectoriales, ley de Gauss y circuitos de corriente alterna.' },
+            { title: '03 // TERMODINÁMICA', body: 'Ciclos de Carnot, entropía y transferencia de calor.' }
+          ];
+          canvas.innerHTML = `
+            <div class="h-full p-4 bg-white flex flex-col justify-center">
+              <div class="hier-tag font-mono text-[10px] bg-ink text-paper px-2 py-0.5 self-start font-bold mb-2">[2] CABECERAS APILADAS EXPANDIBLES</div>
+              <div class="border-2 border-ink divide-y-2 divide-ink">
+                ${items.map((it, idx) => {
+                  const isOpen = s.openAccordion === idx;
+                  return `
+                    <div>
+                      <button onclick="updateSimState('openAccordion', ${isOpen ? -1 : idx})" class="w-full p-3 text-left font-bold text-xs uppercase flex justify-between items-center ${isOpen ? 'bg-ink text-paper' : 'bg-paper hover:bg-white'}">
+                        <span>${it.title}</span>
+                        <span class="font-mono text-sm">${isOpen ? '[-]' : '[+]'}</span>
+                      </button>
+                      ${isOpen ? `<div class="p-3 bg-white font-mono text-xs leading-relaxed"><span class="hier-tag bg-signal text-white px-1 mr-1">[1]</span>${it.body}</div>` : ''}
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+          `;
+          break;
+        }
+
+        // 19. CARDS / TARJETAS
+        case 'cards': {
+          const cards = [
+            { title: 'MÓDULO ALFA', type: 'UI' },
+            { title: 'MÓDULO BETA', type: 'DATA' },
+            { title: 'MÓDULO GAMMA', type: 'UI' }
+          ];
+          const filtered = cards.filter(c => s.cardFilter === 'ALL' || c.type === s.cardFilter);
+          canvas.innerHTML = `
+            <div class="h-full p-4 bg-paper flex flex-col justify-between">
+              <div class="flex justify-between items-center">
+                <span class="hier-tag font-mono text-[10px] bg-signal text-white px-2 py-0.5 font-bold">[1] REJILLA UNIFORME</span>
+                <div class="flex gap-1 font-mono text-[10px] font-bold">
+                  <button onclick="updateSimState('cardFilter', 'ALL')" class="px-2 py-0.5 border border-ink ${s.cardFilter === 'ALL' ? 'bg-ink text-paper' : 'bg-white'}">TODAS</button>
+                  <button onclick="updateSimState('cardFilter', 'UI')" class="px-2 py-0.5 border border-ink ${s.cardFilter === 'UI' ? 'bg-ink text-paper' : 'bg-white'}">UI</button>
+                </div>
+              </div>
+              <div class="grid ${isMobile ? 'grid-cols-1' : 'grid-cols-3'} gap-3 my-auto">
+                ${filtered.map((c, idx) => `
+                  <div onclick="updateSimState('selectedCard', ${idx})" class="cursor-pointer border-2 border-ink bg-white p-2.5 flex flex-col justify-between">
+                    <div class="h-14 border border-ink hatch-pattern mb-2 flex items-center justify-center font-mono text-[10px]">MEDIA</div>
+                    <div>
+                      <span class="font-mono text-[9px] bg-cobalt text-white px-1">${c.type}</span>
+                      <div class="font-bold text-xs uppercase mt-1">${c.title}</div>
+                    </div>
+                    <div class="mt-2 pt-1.5 border-t border-ink font-mono text-[10px] font-bold text-signal">ACCIÓN &rarr;</div>
+                  </div>
+                `).join('')}
+              </div>
+              <div class="font-mono text-[10px]">Cada tarjeta encapsula media, metadato y acción como unidad autónoma.</div>
+            </div>
+          `;
+          break;
+        }
+
+        // 20. BENTO GRID
+        case 'bento-grid': {
+          const cells = [
+            { span: 'col-span-2 row-span-2', title: 'CELDA HERO [2x2]', role: '[1] FOCO PRIMARIO (50%)', bg: 'bg-ink text-paper' },
+            { span: 'col-span-2 row-span-1', title: 'BLOQUE ANCHO [2x1]', role: '[2] SECUNDARIO', bg: 'bg-signal text-white' },
+            { span: 'col-span-1 row-span-1', title: 'KPI [1x1]', role: '[3] DATO', bg: 'bg-white text-ink' },
+            { span: 'col-span-1 row-span-1', title: 'CTA [1x1]', role: '[3] ACCIÓN', bg: 'bg-cobalt text-white' }
+          ];
+          canvas.innerHTML = `
+            <div class="h-full p-4 bg-paper flex flex-col">
+              <div class="font-mono text-[10px] font-bold mb-2">PROPORCIÓN Y ESCALA COMUNICAN JERARQUÍA DIRECTA:</div>
+              <div class="flex-1 grid grid-cols-4 grid-rows-2 gap-2.5">
+                ${cells.map((c, i) => `
+                  <button onclick="updateSimState('selectedBento', ${i})" class="${c.span} ${c.bg} border-2 border-ink p-3 text-left flex flex-col justify-between ${s.selectedBento === i ? 'outline outline-2 outline-offset-2 outline-signal' : ''}">
+                    <span class="hier-tag font-mono text-[10px] opacity-90">${c.role}</span>
+                    <span class="font-bold text-xs md:text-sm uppercase">${c.title}</span>
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+          `;
+          break;
+        }
+
+        // 21. DASHBOARD
+        case 'dashboard': {
+          const mult = s.dashPeriod === '24H' ? 1 : s.dashPeriod === '7D' ? 6 : 24;
+          canvas.innerHTML = `
+            <div class="h-full p-3 bg-paper flex flex-col justify-between gap-2">
+              <div class="flex justify-between items-center bg-white border border-ink px-2.5 py-1.5">
+                <span class="font-mono text-[10px] font-bold"><span class="hier-tag text-cobalt">[3]</span> RANGO ANALÍTICO</span>
+                <div class="flex gap-1 font-mono text-[10px]">
+                  ${['24H', '7D', '30D'].map(r => `
+                    <button onclick="updateSimState('dashPeriod', '${r}')" class="px-2 py-0.5 border border-ink ${s.dashPeriod === r ? 'bg-ink text-paper font-bold' : ''}">${r}</button>
+                  `).join('')}
+                </div>
+              </div>
+              <div class="grid grid-cols-3 gap-2">
+                <div class="bg-white border-2 border-ink p-2">
+                  <div class="font-mono text-[9px] text-ink/60"><span class="hier-tag text-signal">[1]</span> EVENTOS</div>
+                  <div class="font-bold text-lg text-signal">${140 * mult}</div>
+                </div>
+                <div class="bg-white border-2 border-ink p-2">
+                  <div class="font-mono text-[9px] text-ink/60">CONTRASTE</div>
+                  <div class="font-bold text-lg">99.1%</div>
+                </div>
+                <div class="bg-white border-2 border-ink p-2">
+                  <div class="font-mono text-[9px] text-ink/60">LATENCIA</div>
+                  <div class="font-bold text-lg text-cobalt">${11 + (mult % 5)}ms</div>
+                </div>
+              </div>
+              <div class="flex-1 bg-white border-2 border-ink p-3 flex flex-col justify-between">
+                <div class="font-mono text-[10px] font-bold"><span class="hier-tag">[2]</span> DISTRIBUCIÓN POR MÓDULO</div>
+                <div class="flex items-end gap-3 h-24 pt-2 border-b border-ink">
+                  <div class="flex-1 bg-ink h-[45%]"></div>
+                  <div class="flex-1 bg-signal h-[85%]"></div>
+                  <div class="flex-1 bg-ink h-[60%]"></div>
+                  <div class="flex-1 bg-cobalt h-[95%]"></div>
+                  <div class="flex-1 bg-ink h-[50%]"></div>
+                </div>
+              </div>
+            </div>
+          `;
+          break;
+        }
+
+        // 22. MASTER-DETAIL
+        case 'master-detail': {
+          const items = [
+            { from: 'SISTEMA 02', subj: 'Retícula 35 patrones', body: 'Catálogo ampliado con todos los patrones de navegación y organización.' },
+            { from: 'AUDITORÍA', subj: 'Contraste Swiss Brutalism', body: 'Bordes sólidos de 2px y eliminación total de radios de esquina.' },
+            { from: 'MUSE IA', subj: 'Combinaciones híbridas', body: 'Evaluación espacial entre contenedores raíz y bloques internos.' }
+          ];
+          const cur = items[s.masterSelected];
+          canvas.innerHTML = `
+            <div class="h-full flex bg-white">
+              <div class="${isMobile ? 'w-32' : 'w-56'} border-r-2 border-ink bg-paper flex flex-col shrink-0">
+                <div class="p-2 border-b-2 border-ink font-mono text-[10px] font-bold bg-ink text-paper"><span class="hier-tag text-signal">[2]</span> MASTER</div>
+                <div class="divide-y divide-ink overflow-y-auto">
+                  ${items.map((m, i) => `
+                    <button onclick="updateSimState('masterSelected', ${i})" class="w-full text-left p-2.5 ${s.masterSelected === i ? 'bg-signal text-white' : 'hover:bg-white'}">
+                      <div class="font-mono text-[9px] font-bold opacity-80">${m.from}</div>
+                      <div class="font-bold text-xs truncate">${m.subj}</div>
+                    </button>
+                  `).join('')}
+                </div>
+              </div>
+              <div class="flex-1 p-4 flex flex-col justify-between">
+                <div>
+                  <span class="hier-tag font-mono text-[10px] bg-signal text-white px-1.5 py-0.5 font-bold">[1] DETAIL SINCRONIZADO</span>
+                  <h3 class="font-bold text-base uppercase mt-2 border-b-2 border-ink pb-2">${cur.subj}</h3>
+                  <p class="text-xs md:text-sm mt-3 leading-relaxed">${cur.body}</p>
+                </div>
+                <div class="font-mono text-[10px] border-t border-ink pt-2">SIN RECARGA DE PÁGINA</div>
+              </div>
+            </div>
+          `;
+          break;
+        }
+
+        // 23. WIZARD / STEPPER
+        case 'wizard-stepper': {
+          const steps = ['DATOS', 'RETÍCULA', 'TOKENS', 'CONFIRMAR'];
+          const st = s.wizardStep;
+          canvas.innerHTML = `
+            <div class="h-full p-4 bg-white flex flex-col justify-between">
+              <div>
+                <div class="font-mono text-[10px] font-bold mb-2"><span class="hier-tag">[2]</span> STEPPER (PASO ${st} DE 4)</div>
+                <div class="grid grid-cols-4 gap-1.5">
+                  ${steps.map((label, i) => {
+                    const stepNum = i + 1;
+                    const done = stepNum < st;
+                    const cur = stepNum === st;
+                    return `
+                      <div class="border-2 border-ink p-2 font-mono text-[10px] ${cur ? 'bg-signal text-white font-bold' : done ? 'bg-ink text-paper' : 'bg-paper text-ink/50'}">
+                        <div>0${stepNum}</div>
+                        <div class="truncate">${label}</div>
+                      </div>
+                    `;
+                  }).join('')}
+                </div>
+              </div>
+              <div class="my-3 flex-1 border-2 border-ink p-4 bg-paper flex flex-col justify-center">
+                <span class="hier-tag font-mono text-[10px] bg-signal text-white px-1.5 py-0.5 self-start mb-2">[1] FASE AISLADA</span>
+                <h3 class="font-bold text-lg uppercase">PASO 0${st}: ${steps[st - 1]}</h3>
+                <p class="font-mono text-xs mt-1">Validación secuencial antes de avanzar.</p>
+              </div>
+              <div class="flex justify-between font-mono text-xs font-bold">
+                <button onclick="updateSimState('wizardStep', Math.max(1, ${st - 1}))" class="px-3 py-2 border-2 border-ink ${st === 1 ? 'opacity-30 pointer-events-none' : 'bg-white'}">&larr; ANTERIOR</button>
+                <button onclick="updateSimState('wizardStep', Math.min(4, ${st + 1}))" class="px-3 py-2 border-2 border-ink bg-ink text-paper hover:bg-signal">${st === 4 ? 'COMPLETADO ✓' : 'SIGUIENTE →'}</button>
+              </div>
+            </div>
+          `;
+          break;
+        }
+
+        // 24. TIMELINE
+        case 'timeline': {
+          const events = [
+            { date: '1950s', title: 'ESTILO INTERNACIONAL SUIZO', desc: 'Sistematización de retículas modulares.' },
+            { date: '2014', title: 'DISEÑO ATÓMICO', desc: 'Jerarquía de componentes reutilizables.' },
+            { date: '2026', title: 'SWISS BRUTALISM DIGITAL', desc: 'Honestidad estructural y alto contraste.' }
+          ];
+          canvas.innerHTML = `
+            <div class="h-full p-4 bg-white flex flex-col justify-center">
+              <div class="border-l-2 border-ink ml-3 pl-4 space-y-3">
+                ${events.map((ev, i) => `
+                  <div onclick="updateSimState('timelineNode', ${i})" class="cursor-pointer relative border border-ink p-2.5 ${s.timelineNode === i ? 'bg-paper border-2' : 'bg-white'}">
+                    <span class="w-3 h-3 border-2 border-ink absolute -left-[23px] top-3 ${s.timelineNode === i ? 'bg-signal' : 'bg-white'}"></span>
+                    <div class="flex justify-between font-mono text-[10px]">
+                      <span class="font-bold text-signal">${ev.date}</span>
+                      <span class="hier-tag">${s.timelineNode === i ? '[1] ACTIVO' : '[2] NODO'}</span>
+                    </div>
+                    <div class="font-bold text-xs uppercase">${ev.title}</div>
+                    <div class="text-[11px] text-ink/80 mt-0.5">${ev.desc}</div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          `;
+          break;
+        }
+
+        // 25. KANBAN
+        case 'kanban': {
+          const cols = ['PENDIENTE', 'EN CURSO', 'HECHO'];
+          canvas.innerHTML = `
+            <div class="h-full p-3 bg-paper flex flex-col">
+              <div class="font-mono text-[10px] font-bold mb-2"><span class="hier-tag">[2]</span> COLUMNAS DE ESTADO (CLIC EN TARJETA PARA AVANZAR)</div>
+              <div class="flex-1 grid grid-cols-3 gap-2.5 overflow-hidden">
+                ${cols.map((colName, colIdx) => {
+                  const colTasks = s.kanbanTasks.filter(t => t.col === colIdx);
+                  return `
+                    <div class="border-2 border-ink bg-white flex flex-col">
+                      <div class="p-2 border-b-2 border-ink font-mono text-[10px] font-bold flex justify-between ${colIdx === 2 ? 'bg-ink text-paper' : colIdx === 1 ? 'bg-signal text-white' : 'bg-paper'}">
+                        <span>${colName}</span>
+                        <span>[${colTasks.length}]</span>
+                      </div>
+                      <div class="p-2 space-y-2 overflow-y-auto flex-1">
+                        ${colTasks.map(task => `
+                          <button onclick="advanceKanbanTask('${task.id}')" class="w-full text-left border border-ink p-2 bg-paper hover:bg-ink hover:text-paper transition-colors">
+                            <div class="font-mono text-[9px] text-signal font-bold"><span class="hier-tag">[1]</span> ${task.id}</div>
+                            <div class="font-bold text-[11px] leading-tight mt-0.5">${task.title}</div>
+                          </button>
+                        `).join('')}
+                      </div>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+          `;
+          break;
+        }
+
+        // 26. MASONRY
+        case 'masonry': {
+          const colsCount = isMobile ? 2 : 3;
+          canvas.innerHTML = `
+            <div class="h-full p-3 bg-white flex flex-col">
+              <div class="flex justify-between items-center mb-2 border-b-2 border-ink pb-2">
+                <span class="hier-tag font-mono text-[10px] font-bold bg-signal text-white px-1.5 py-0.5">[1] COLUMNAS DE ALTURA VARIABLE</span>
+                <button onclick="addMasonryBlock()" class="font-mono text-[10px] border border-ink px-2 py-0.5 bg-ink text-paper font-bold hover:bg-signal">+ AÑADIR BLOQUE</button>
+              </div>
+              <div class="flex-1 overflow-y-auto" style="column-count: ${colsCount}; column-gap: 10px;">
+                ${s.masonryBlocks.map(b => `
+                  <div class="${b.h} mb-2.5 border-2 border-ink hatch-pattern p-2 font-mono text-[10px] font-bold break-inside-avoid flex items-end bg-paper">
+                    <span class="bg-white border border-ink px-1">${b.label}</span>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          `;
+          break;
+        }
+
+        // 27. HERO + SCROLL
+        case 'hero-scroll': {
+          canvas.innerHTML = `
+            <div class="h-full overflow-y-auto scroll-smooth bg-white">
+              <div class="h-full bg-ink text-paper p-6 flex flex-col justify-between border-b-2 border-ink">
+                <span class="hier-tag font-mono text-[10px] bg-signal text-white px-2 py-0.5 self-start font-bold">[1] HERO SECTION (100% VIEWPORT)</span>
+                <div>
+                  <h3 class="text-2xl md:text-3xl font-bold uppercase tracking-tight leading-none">PROPUESTA DE VALOR INMEDIATA</h3>
+                  <p class="font-mono text-xs text-paper/70 mt-2">Impacto tipográfico antes del primer desplazamiento.</p>
+                </div>
+                <button onclick="document.getElementById('hero-sec-2').scrollIntoView({behavior:'smooth'})" class="self-start bg-signal text-white font-mono text-xs px-4 py-2.5 font-bold">
+                  <span class="hier-tag">[3]</span> EXPLORAR SECCIONES &darr;
+                </button>
+              </div>
+              <div id="hero-sec-2" class="p-6 bg-paper space-y-3">
+                <span class="hier-tag font-mono text-[10px] bg-ink text-paper px-2 py-0.5 font-bold">[2] ARGUMENTACIÓN INFERIOR</span>
+                <div class="grid grid-cols-2 gap-3 h-28">
+                  <div class="border-2 border-ink bg-white p-3 font-mono text-xs">BENEFICIO 01</div>
+                  <div class="border-2 border-ink bg-white p-3 font-mono text-xs">BENEFICIO 02</div>
+                </div>
+              </div>
+            </div>
+          `;
+          break;
+        }
+
+        // 28. SINGLE PAGE / ONE-PAGER
+        case 'single-page': {
+          canvas.innerHTML = `
+            <div class="h-full flex flex-col bg-white">
+              <div class="h-10 bg-ink text-paper px-3 flex items-center justify-between border-b-2 border-ink shrink-0 font-mono text-[10px]">
+                <span class="hier-tag text-signal font-bold">[2] ANCLAS:</span>
+                <div class="flex gap-2">
+                  <button onclick="document.getElementById('op-1').scrollIntoView({behavior:'smooth'})" class="hover:text-signal">#01_INTRO</button>
+                  <button onclick="document.getElementById('op-2').scrollIntoView({behavior:'smooth'})" class="hover:text-signal">#02_TEMAS</button>
+                  <button onclick="document.getElementById('op-3').scrollIntoView({behavior:'smooth'})" class="hover:text-signal">#03_CIERRE</button>
+                </div>
+              </div>
+              <div class="flex-1 overflow-y-auto p-4 space-y-4">
+                <div id="op-1" class="border-2 border-ink p-4 bg-paper">
+                  <div class="font-mono text-[10px] font-bold text-signal"><span class="hier-tag">[1]</span> #01_INTRO</div>
+                  <div class="font-bold text-base uppercase">DOCUMENTO ÚNICO CONTINUO</div>
+                </div>
+                <div id="op-2" class="border-2 border-ink p-4 bg-white">
+                  <div class="font-mono text-[10px] font-bold text-cobalt">#02_TEMAS</div>
+                  <div class="font-bold text-base uppercase">SECCIONES APILADAS SIN RECARGA</div>
+                </div>
+                <div id="op-3" class="border-2 border-ink p-4 bg-ink text-paper mb-6">
+                  <div class="font-mono text-[10px] font-bold text-signal">#03_CIERRE</div>
+                  <div class="font-bold text-base uppercase">CONVERSIÓN FINAL</div>
+                </div>
+              </div>
+            </div>
+          `;
+          break;
+        }
+
+        // 29. HOLY GRAIL LAYOUT [NEW]
+        case 'holy-grail': {
+          const topics = ['ARQUITECTURA', 'RETÍCULA', 'TIPOGRAFÍA'];
+          canvas.innerHTML = `
+            <div class="h-full flex flex-col bg-white">
+              <!-- Cabecera global -->
+              <div class="h-9 bg-ink text-paper px-3 flex items-center justify-between font-mono text-[10px] shrink-0">
+                <span>PORTAL DOCUMENTACIÓN</span>
+                <span>HEADER GLOBAL</span>
+              </div>
+              <!-- 3 Columnas -->
+              <div class="flex-1 grid ${isMobile ? 'grid-cols-1 overflow-y-auto' : 'grid-cols-12'} overflow-hidden">
+                <!-- Columna Izquierda: Navegación -->
+                <div class="${isMobile ? 'border-b-2' : 'col-span-3 border-r-2'} border-ink bg-paper p-2.5 space-y-1 font-mono text-[10px]">
+                  <div class="hier-tag font-bold text-ink mb-1">[2] NAV IZQ</div>
+                  ${topics.map((t, i) => `
+                    <button onclick="updateSimState('holyGrailSec', ${i})" class="w-full text-left p-1.5 border border-ink ${s.holyGrailSec === i ? 'bg-ink text-paper font-bold' : 'bg-white'}">${t}</button>
+                  `).join('')}
+                </div>
+                <!-- Columna Central: Lectura Principal -->
+                <div class="${isMobile ? 'border-b-2' : 'col-span-6 border-r-2'} border-ink bg-white p-3 flex flex-col justify-between">
+                  <div>
+                    <span class="hier-tag font-mono text-[10px] bg-signal text-white px-1.5 py-0.5 font-bold">[1] FOCO CENTRAL</span>
+                    <h4 class="font-bold text-base uppercase mt-2">${topics[s.holyGrailSec]}</h4>
+                    <p class="text-xs mt-1 leading-relaxed">Columna central fluida optimizada para lectura cómoda mientras las columnas laterales mantienen orientación y contexto.</p>
+                  </div>
+                  <div class="h-16 border border-ink hatch-pattern p-2 font-mono text-[10px]">DIAGRAMA DE ${topics[s.holyGrailSec]}</div>
+                </div>
+                <!-- Columna Derecha: Contexto / TOC -->
+                <div class="${isMobile ? '' : 'col-span-3'} bg-surface p-2.5 font-mono text-[10px] flex flex-col justify-between">
+                  <div>
+                    <div class="hier-tag font-bold text-cobalt mb-1">[3] CONTEXTO DER</div>
+                    <div class="space-y-1 text-ink/80">
+                      <div>• Ancla A</div>
+                      <div>• Ancla B</div>
+                      <div>• Metadatos</div>
+                    </div>
+                  </div>
+                  <div class="text-[9px] text-ink/60">3 COLUMNAS</div>
+                </div>
+              </div>
+            </div>
+          `;
+          break;
+        }
+
+        // 30. SPLIT SCREEN 50/50 [NEW]
+        case 'split-screen': {
+          canvas.innerHTML = `
+            <div class="h-full grid ${isMobile ? 'grid-cols-1 overflow-y-auto' : 'grid-cols-2'} bg-white">
+              <!-- Mitad Izquierda: Sticky fija -->
+              <div class="${isMobile ? 'border-b-2' : 'border-r-2'} border-ink bg-ink text-paper p-5 flex flex-col justify-between">
+                <span class="hier-tag font-mono text-[10px] bg-signal text-white px-2 py-0.5 self-start font-bold">[1] MITAD IZQUIERDA STICKY (50%)</span>
+                <div>
+                  <h3 class="text-2xl font-bold uppercase">MÓDULO SUIZO X-02</h3>
+                  <p class="font-mono text-xs text-paper/70 mt-1">Permanece anclado en pantalla mientras haces scroll a la derecha.</p>
+                </div>
+                <div class="font-mono text-xs border border-paper/40 p-2">ESTADO: FIJO EN VIEWPORT</div>
+              </div>
+              <!-- Mitad Derecha: Scroll continuo -->
+              <div class="p-4 overflow-y-auto space-y-3 bg-paper">
+                <span class="hier-tag font-mono text-[10px] bg-ink text-paper px-2 py-0.5 font-bold">[2] MITAD DERECHA CON SCROLL (50%)</span>
+                <div class="border-2 border-ink bg-white p-3 font-mono text-xs">01 // ESPECIFICACIÓN TÉCNICA: Acero anodizado y retícula 2px.</div>
+                <div class="border-2 border-ink bg-white p-3 font-mono text-xs">02 // DIMENSIONES: 72mm &times; 144mm modular.</div>
+                <div class="border-2 border-ink bg-white p-3 font-mono text-xs">03 // CONTRASTE: Cumplimiento AAA garantizado.</div>
+                <div class="border-2 border-ink bg-signal text-white p-3 font-mono text-xs font-bold">04 // ADQUIRIR CONFIGURACIÓN &rarr;</div>
+              </div>
+            </div>
+          `;
+          break;
+        }
+
+        // 31. DATA TABLE / DENSE GRID [NEW]
+        case 'data-table': {
+          let rows = [
+            { id: 'TK-01', name: 'bg-paper', val: 98 },
+            { id: 'TK-02', name: 'accent-signal', val: 84 },
+            { id: 'TK-03', name: 'border-ink', val: 100 },
+            { id: 'TK-04', name: 'accent-cobalt', val: 91 }
+          ];
+          rows.sort((a, b) => s.tableSortAsc ? a.val - b.val : b.val - a.val);
+
+          canvas.innerHTML = `
+            <div class="h-full flex flex-col bg-white">
+              <div class="p-2.5 bg-paper border-b-2 border-ink flex justify-between items-center font-mono text-[10px]">
+                <span><span class="hier-tag bg-cobalt text-white px-1 font-bold">[3]</span> SELECCIONADOS: <strong>${s.tableSelected.length}</strong></span>
+                <button onclick="updateSimState('tableSortAsc', ${!s.tableSortAsc})" class="bg-ink text-paper px-2 py-1 font-bold hover:bg-signal">
+                  ORDENAR SCORE ${s.tableSortAsc ? '↑' : '↓'}
+                </button>
+              </div>
+              <div class="flex-1 overflow-auto">
+                <table class="w-full text-left font-mono text-xs border-collapse">
+                  <thead class="bg-surface border-b-2 border-ink sticky top-0">
+                    <tr>
+                      <th class="p-2 border-r border-ink w-8">SEL</th>
+                      <th class="p-2 border-r border-ink"><span class="hier-tag">[2]</span> ID</th>
+                      <th class="p-2 border-r border-ink">TOKEN</th>
+                      <th class="p-2 text-right">SCORE</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-ink">
+                    ${rows.map((r, i) => {
+                      const isSel = s.tableSelected.includes(i);
+                      return `
+                        <tr onclick="toggleTableRow(${i})" class="cursor-pointer ${isSel ? 'bg-signal/15 font-bold' : 'hover:bg-paper'}">
+                          <td class="p-2 border-r border-ink text-center">${isSel ? '☑' : '☐'}</td>
+                          <td class="p-2 border-r border-ink"><span class="hier-tag text-signal">[1]</span> ${r.id}</td>
+                          <td class="p-2 border-r border-ink">${r.name}</td>
+                          <td class="p-2 text-right">${r.val}%</td>
+                        </tr>
+                      `;
+                    }).join('')}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          `;
+          break;
+        }
+
+        // 32. FEED / STREAM [NEW]
+        case 'feed-stream': {
+          const posts = [
+            { type: 'TEXTO', author: '@SISTEMA_02', content: 'Nota editorial: La claridad tipográfica prevalece sobre el adorno.' },
+            { type: 'GRÁFICO', author: '@AUDITORÍA', content: 'Métrica de adopción del Rail Navigation en apps SaaS: +64%.' },
+            { type: 'ENCUESTA', author: '@MUSE_IA', content: '¿Qué patrón prefieres para paneles densos? [A] Rail + Dashboard  [B] Sidebar + Table' }
+          ];
+          const vis = posts.filter(p => s.feedFilter === 'ALL' || p.type === s.feedFilter);
+          canvas.innerHTML = `
+            <div class="h-full bg-surface flex flex-col">
+              <div class="p-2 bg-white border-b-2 border-ink flex justify-center gap-1.5 font-mono text-[10px] font-bold">
+                <span class="hier-tag bg-cobalt text-white px-1.5 py-0.5">[3] FILTRO:</span>
+                ${['ALL', 'TEXTO', 'GRÁFICO', 'ENCUESTA'].map(f => `
+                  <button onclick="updateSimState('feedFilter', '${f}')" class="px-2 py-0.5 border border-ink ${s.feedFilter === f ? 'bg-ink text-paper' : 'bg-paper'}">${f}</button>
+                `).join('')}
+              </div>
+              <div class="flex-1 overflow-y-auto p-3">
+                <div class="max-w-md mx-auto space-y-2.5">
+                  ${vis.map(p => `
+                    <div class="border-2 border-ink bg-white p-3">
+                      <div class="flex justify-between font-mono text-[10px] mb-1">
+                        <span class="font-bold">${p.author}</span>
+                        <span class="bg-signal text-white px-1">${p.type}</span>
+                      </div>
+                      <p class="text-xs leading-relaxed"><span class="hier-tag font-mono text-[9px] text-signal font-bold">[1]</span> ${p.content}</p>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+            </div>
+          `;
+          break;
+        }
+
+        // 33. SCROLLYTELLING [NEW]
+        case 'scrollytelling': {
+          const stages = [
+            { title: 'PASO 01 // ESTADO INICIAL', desc: 'Los datos parten de una distribución uniforme sin jerarquía.', bars: [40, 40, 40, 40] },
+            { title: 'PASO 02 // DETECCIÓN DE PICO', desc: 'El segundo trimestre concentra el 75% de la carga operativa.', bars: [25, 90, 35, 30] },
+            { title: 'PASO 03 // OPTIMIZACIÓN RAIL', desc: 'Al liberar ancho horizontal, la eficiencia se equilibra al alza.', bars: [75, 85, 80, 92] },
+            { title: 'PASO 04 // CONCLUSIÓN', desc: 'El gráfico fijo ha ilustrado toda la historia paso a paso.', bars: [95, 95, 95, 95] }
+          ];
+          const curSt = stages[s.scrollyStep];
+          canvas.innerHTML = `
+            <div class="h-full grid ${isMobile ? 'grid-cols-1' : 'grid-cols-12'} bg-white">
+              <!-- Escenario Visual Fijo (Sticky) -->
+              <div class="${isMobile ? 'border-b-2' : 'col-span-7 border-r-2'} border-ink bg-ink text-paper p-4 flex flex-col justify-between">
+                <span class="hier-tag font-mono text-[10px] bg-signal text-white px-1.5 py-0.5 self-start font-bold">[1] ESCENARIO GRÁFICO STICKY</span>
+                <div class="flex items-end gap-4 h-36 px-4 border-b-2 border-paper/40 my-auto">
+                  ${curSt.bars.map((val, idx) => `
+                    <div style="height: ${val}%;" class="flex-1 transition-all duration-300 ${idx === 1 ? 'bg-signal' : idx === 3 ? 'bg-cobalt' : 'bg-paper'} flex items-start justify-center pt-1 font-mono text-[10px] text-ink font-bold">
+                      ${val}%
+                    </div>
+                  `).join('')}
+                </div>
+                <div class="font-mono text-[10px] text-paper/70">EL GRÁFICO MUTA SEGÚN EL PASO NARRATIVO</div>
+              </div>
+              <!-- Pasos Narrativos -->
+              <div class="${isMobile ? '' : 'col-span-5'} p-3 bg-paper flex flex-col justify-between">
+                <div class="font-mono text-[10px] font-bold"><span class="hier-tag">[2]</span> CAPÍTULOS NARRATIVOS:</div>
+                <div class="space-y-1.5 my-auto">
+                  ${stages.map((st, i) => `
+                    <button onclick="updateSimState('scrollyStep', ${i})" class="w-full text-left p-2 border border-ink ${s.scrollyStep === i ? 'bg-signal text-white font-bold' : 'bg-white hover:bg-surface'}">
+                      <div class="font-mono text-[10px]">${st.title}</div>
+                      ${s.scrollyStep === i ? `<div class="text-[11px] font-normal mt-1">${st.desc}</div>` : ''}
+                    </button>
+                  `).join('')}
+                </div>
+              </div>
+            </div>
+          `;
+          break;
+        }
+
+        // 34. INFINITE CANVAS [NEW]
+        case 'infinite-canvas': {
+          const z = s.canvasZoom;
+          canvas.innerHTML = `
+            <div class="h-full relative architectural-grid overflow-hidden flex flex-col justify-between p-3">
+              <div class="flex justify-between items-center z-20">
+                <span class="hier-tag font-mono text-[10px] bg-signal text-white px-2 py-0.5 font-bold">[1] ESPACIO 2D SIN BORDES</span>
+                <div class="flex gap-1 font-mono text-[10px] bg-white border-2 border-ink p-1 font-bold">
+                  <span class="hier-tag px-1 text-cobalt">[2] ZOOM:</span>
+                  ${[0.75, 1, 1.25].map(zv => `
+                    <button onclick="updateSimState('canvasZoom', ${zv})" class="px-2 py-0.5 ${z === zv ? 'bg-ink text-paper' : ''}">${Math.round(zv * 100)}%</button>
+                  `).join('')}
+                </div>
+              </div>
+
+              <!-- Mundo escalable con líneas SVG -->
+              <div style="transform: scale(${z});" class="relative w-full h-56 my-auto transition-transform duration-200 flex items-center justify-center">
+                <svg class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 400 200">
+                  <line x1="90" y1="60" x2="200" y2="110" stroke="#0A0A0A" stroke-width="2" />
+                  <line x1="200" y1="110" x2="310" y2="55" stroke="#FF3B00" stroke-width="2" />
+                  <line x1="200" y1="110" x2="290" y2="160" stroke="#0A0A0A" stroke-width="2" stroke-dasharray="4" />
+                </svg>
+                <button onclick="updateSimState('canvasNode', 0)" class="absolute left-6 top-8 border-2 border-ink px-3 py-2 font-mono text-[10px] font-bold ${s.canvasNode === 0 ? 'bg-signal text-white' : 'bg-white'}">NODO A</button>
+                <button onclick="updateSimState('canvasNode', 1)" class="border-2 border-ink px-3 py-2 font-mono text-[10px] font-bold ${s.canvasNode === 1 ? 'bg-ink text-paper' : 'bg-paper'}">NÚCLEO CENTRAL</button>
+                <button onclick="updateSimState('canvasNode', 2)" class="absolute right-6 top-6 border-2 border-ink px-3 py-2 font-mono text-[10px] font-bold ${s.canvasNode === 2 ? 'bg-cobalt text-white' : 'bg-white'}">NODO B</button>
+                <button onclick="updateSimState('canvasNode', 3)" class="absolute right-10 bottom-4 border-2 border-ink px-3 py-2 font-mono text-[10px] font-bold ${s.canvasNode === 3 ? 'bg-signal text-white' : 'bg-white'}">NODO C</button>
+              </div>
+
+              <div class="font-mono text-[10px] bg-white border border-ink px-2 py-1 self-start z-20">
+                ORGANIZACIÓN POR PROXIMIDAD ESPACIAL Y CONEXIONES
+              </div>
+            </div>
+          `;
+          break;
+        }
+
+        // 35. ASYMMETRIC / BROKEN GRID [NEW]
+        case 'broken-grid': {
+          canvas.innerHTML = `
+            <div class="h-full relative bg-paper p-4 overflow-hidden flex flex-col justify-between">
+              <!-- Guías de 12 columnas revelables -->
+              ${s.showBrokenGuides ? `
+                <div class="absolute inset-0 grid grid-cols-12 gap-1 px-4 pointer-events-none opacity-25">
+                  ${Array.from({ length: 12 }).map(() => `<div class="bg-signal/30 border-x border-signal h-full"></div>`).join('')}
+                </div>
+              ` : ''}
+
+              <div class="flex justify-between items-center z-20">
+                <span class="hier-tag font-mono text-[10px] bg-signal text-white px-2 py-0.5 font-bold">[1] COMPOSICIÓN ASIMÉTRICA</span>
+                <button onclick="updateSimState('showBrokenGuides', ${!s.showBrokenGuides})" class="bg-ink text-paper font-mono text-[10px] px-2.5 py-1 font-bold hover:bg-signal">
+                  ${s.showBrokenGuides ? 'OCULTAR RETÍCULA BASE' : 'VER RETÍCULA BASE'}
+                </button>
+              </div>
+
+              <!-- Bloques superpuestos rompiendo alineación -->
+              <div class="relative flex-1 my-2">
+                <div class="text-4xl md:text-5xl font-bold uppercase tracking-tighter leading-none text-ink select-none">
+                  FORMA<br>SIGUE<br>FUNCIÓN
+                </div>
+                <div class="absolute right-4 top-8 w-44 border-2 border-ink bg-signal text-white p-3 font-mono text-xs font-bold z-10">
+                  BLOQUE SUPERPUESTO [COL 7–12]
+                </div>
+                <div class="absolute left-12 bottom-2 w-56 border-2 border-ink bg-white p-3 font-mono text-[11px] z-20">
+                  <span class="hier-tag text-cobalt font-bold">[3]</span> DESPLAZAMIENTO DELIBERADO CON ESPACIO NEGATIVO
+                </div>
+              </div>
+            </div>
+          `;
+          break;
+        }
+      }
+    }
+
+    // =====================================================================
+    // VISTA 02: MATRIZ COMPARATIVA
+    // =====================================================================
+    function filterMatrix(cat) {
+      ['ALL', 'NAV', 'ORG', 'NEW'].forEach(c => {
+        const btn = document.getElementById(`mx-${c}`);
+        if (c === cat) {
+          btn.classList.add('bg-ink', 'text-paper');
+          btn.classList.remove('bg-white', 'text-ink', 'text-signal');
+        } else {
+          btn.classList.remove('bg-ink', 'text-paper');
+          btn.classList.add('bg-white', c === 'NEW' ? 'text-signal' : 'text-ink');
+        }
+      });
+      renderMatrixTable(cat);
+    }
+
+    function renderMatrixTable(cat) {
+      const tbody = document.getElementById('matrix-table-body');
+      const rows = PATTERNS.filter(p => {
+        if (cat === 'ALL') return true;
+        if (cat === 'NEW') return p.isNew;
+        return p.category === cat;
+      });
+
+      tbody.innerHTML = rows.map(p => `
+        <tr onclick="jumpToPatternFromMatrix('${p.id}')" class="cursor-pointer hover:bg-signal hover:text-white transition-colors">
+          <td class="p-3 font-mono text-xs font-bold border-r border-ink">${p.num}</td>
+          <td class="p-3 font-bold uppercase border-r border-ink">
+            ${p.name}
+            ${p.isNew ? '<span class="ml-1.5 bg-signal text-white font-mono text-[9px] px-1 py-0.5">NEW</span>' : ''}
+          </td>
+          <td class="p-3 font-mono text-xs border-r border-ink">
+            <span class="px-1.5 py-0.5 border border-current">${p.categoryLabel}</span>
+          </td>
+          <td class="p-3 font-mono text-xs font-bold border-r border-ink">${p.density}</td>
+          <td class="p-3 font-mono text-xs border-r border-ink">${p.cognitiveLoad}</td>
+          <td class="p-3 font-mono text-xs border-r border-ink">${p.mobileAdapt}</td>
+          <td class="p-3 text-xs font-medium">${p.idealUse}</td>
+        </tr>
+      `).join('');
+    }
+
+    function jumpToPatternFromMatrix(id) {
+      switchMainView('atlas');
+      selectPattern(id);
+    }
+
+    // =====================================================================
+    // VISTA 03: LABORATORIO DE HÍBRIDOS (17 NAV x 18 CONTENIDO)
+    // =====================================================================
+    function populateHybridSelects() {
+      const navSel = document.getElementById('hybrid-nav-select');
+      const orgSel = document.getElementById('hybrid-org-select');
+
+      const navPatterns = PATTERNS.filter(p => p.category === 'NAV');
+      const orgPatterns = PATTERNS.filter(p => p.category === 'ORG');
+
+      navSel.innerHTML = navPatterns.map(p => 
+        `<option value="${p.id}">${p.num}. ${p.name} ${p.isNew ? '[NEW]' : ''}</option>`
+      ).join('');
+
+      orgSel.innerHTML = orgPatterns.map(p => 
+        `<option value="${p.id}">${p.num}. ${p.name} ${p.isNew ? '[NEW]' : ''}</option>`
+      ).join('');
+    }
+
+    function applyHybridPreset(navId, orgId) {
+      const navSel = document.getElementById('hybrid-nav-select');
+      const orgSel = document.getElementById('hybrid-org-select');
+      if (!navSel || !orgSel) return;
+
+      // Validar que ambos IDs existan en sus respectivos selectores antes de asignar
+      const hasNav = Array.from(navSel.options).some(opt => opt.value === navId);
+      const hasOrg = Array.from(orgSel.options).some(opt => opt.value === orgId);
+
+      navSel.value = hasNav ? navId : (navSel.options[0]?.value || '');
+      orgSel.value = hasOrg ? orgId : (orgSel.options[0]?.value || '');
+      renderHybridCanvas();
+    }
+
+    function renderHybridCanvas() {
+      const navId = document.getElementById('hybrid-nav-select').value;
+      const orgId = document.getElementById('hybrid-org-select').value;
+
+      const navObj = PATTERNS.find(p => p.id === navId);
+      const orgObj = PATTERNS.find(p => p.id === orgId);
+
+      // Protección defensiva ante selecciones no válidas
+      if (!navObj || !orgObj) return;
+
+      document.getElementById('hybrid-formula-title').innerHTML = 
+        `FÓRMULA: <span class="text-signal">${navObj.name.toUpperCase()}</span> + <span class="text-cobalt">${orgObj.name.toUpperCase()}</span>`;
+
+      let scoreText = 'COMPATIBILIDAD UX: ÓPTIMA (EQUILIBRIO ESTRUCTURAL)';
+      let diagNote = `<strong>Diagnóstico arquitectónico:</strong> El contenedor <em>${navObj.name}</em> (${navObj.density} densidad) enmarca el área de trabajo de <em>${orgObj.name}</em> (${orgObj.density} densidad), manteniendo clara la separación entre control de navegación [2] y contenido primario [1].`;
+
+      if (navId === 'rail-navigation' && orgId === 'acordeon') {
+        scoreText = 'COMPATIBILIDAD UX: EXCELENTE (ARQUITECTURA PORTAL MUSE)';
+        diagNote = `<strong>Sinergia recomendada:</strong> El <em>Rail Navigation</em> fijo (72px) libera más del 90% del ancho horizontal para que el <em>Acordeón</em> despliegue temáticas extensas sin compresión lateral.`;
+      } else if (navId === 'sidebar' && orgId === 'data-table') {
+        scoreText = 'COMPATIBILIDAD UX: EXCELENTE (OPERACIÓN SAAS DENSA)';
+        diagNote = `<strong>Sinergia recomendada:</strong> El <em>Sidebar</em> organiza múltiples vistas o bases de datos mientras la <em>Data Table</em> aprovecha el lienzo principal para comparación tabular y acciones en lote.`;
+      } else if (navId === 'scrollspy' && orgId === 'scrollytelling') {
+        scoreText = 'COMPATIBILIDAD UX: EXCELENTE (NARRATIVA GUIADA)';
+        diagNote = `<strong>Sinergia recomendada:</strong> El índice <em>Scrollspy</em> proporciona mapa mental de capítulos mientras <em>Scrollytelling</em> transforma las visualizaciones conforme avanza el relato.`;
+      } else if (navId === 'bottom-navigation' && orgId === 'feed-stream') {
+        scoreText = 'COMPATIBILIDAD UX: EXCELENTE (ERGONOMÍA MÓVIL)';
+        diagNote = `<strong>Sinergia recomendada:</strong> La barra inferior (<em>Bottom Navigation</em>) mantiene el cambio de secciones al alcance del pulgar mientras el <em>Feed / Stream</em> apila bloques heterogéneos de lectura continua.`;
+      } else if (navObj.density === 'ALTA' && orgObj.density === 'ALTA') {
+        scoreText = 'COMPATIBILIDAD UX: PRECAUCIÓN (ALTA DENSIDAD COMBINADA)';
+        diagNote = `<strong>Advertencia de carga cognitiva:</strong> Combinar <em>${navObj.name}</em> con <em>${orgObj.name}</em> concentra muchos controles simultáneos. Asegura jerarquía tipográfica estricta y colapsado en pantallas medianas.`;
+      }
+
+      document.getElementById('hybrid-score-badge').textContent = scoreText;
+      document.getElementById('hybrid-diagnosis').innerHTML = diagNote;
+
+      // 1. Renderizar bloque interno según Organización del Contenido [1]
+      let innerHTML = '';
+      if (orgId === 'acordeon') {
+        innerHTML = `
+          <div class="h-full flex flex-col justify-center gap-2">
+            <div class="border-2 border-ink bg-ink text-paper p-2.5 font-mono text-xs font-bold flex justify-between">
+              <span>[-] 01 // TEMÁTICA EXPANDIDA</span>
+              <span class="text-signal">[1] ACTIVO</span>
+            </div>
+            <div class="border-2 border-ink bg-white p-3 font-mono text-xs">
+              Contenido detallado desplegado in-situ dentro del contenedor principal.
+            </div>
+            <div class="border-2 border-ink bg-paper p-2.5 font-mono text-xs font-bold flex justify-between">
+              <span>[+] 02 // TEMÁTICA PLEGADA</span>
+              <span>14 ÍTEMS</span>
+            </div>
+            <div class="border-2 border-ink bg-paper p-2.5 font-mono text-xs font-bold flex justify-between">
+              <span>[+] 03 // TEMÁTICA PLEGADA</span>
+              <span>09 ÍTEMS</span>
+            </div>
+          </div>
+        `;
+      } else if (orgId === 'data-table' || orgId === 'dashboard') {
+        innerHTML = `
+          <div class="h-full flex flex-col gap-2">
+            <div class="grid grid-cols-3 gap-2">
+              <div class="border-2 border-ink bg-white p-2 font-mono text-xs"><span class="text-signal font-bold">KPI 01</span><div class="text-base font-bold">98.4%</div></div>
+              <div class="border-2 border-ink bg-white p-2 font-mono text-xs"><span class="text-cobalt font-bold">KPI 02</span><div class="text-base font-bold">1,240</div></div>
+              <div class="border-2 border-ink bg-white p-2 font-mono text-xs"><span class="font-bold">KPI 03</span><div class="text-base font-bold">12ms</div></div>
+            </div>
+            <div class="flex-1 border-2 border-ink bg-white p-3 hatch-pattern font-mono text-xs flex items-end">
+              <span class="bg-white border border-ink px-2 py-1 font-bold">[1] ${orgObj.name.toUpperCase()} OPERATIVO</span>
+            </div>
+          </div>
+        `;
+      } else if (orgId === 'feed-stream') {
+        innerHTML = `
+          <div class="h-full max-w-md mx-auto flex flex-col gap-2">
+            <div class="border-2 border-ink bg-white p-2.5 font-mono text-xs">
+              <span class="bg-signal text-white px-1 text-[10px] font-bold">[1] POST 01</span> Bloque editorial en columna central única.
+            </div>
+            <div class="flex-1 border-2 border-ink bg-white p-2.5 font-mono text-xs hatch-pattern flex items-end">
+              <span class="bg-white border border-ink px-1.5 py-0.5 text-[10px]">[1] POST 02 // STREAM CONTINUO</span>
+            </div>
+          </div>
+        `;
+      } else if (orgId === 'scrollytelling') {
+        innerHTML = `
+          <div class="h-full grid grid-cols-12 gap-2">
+            <div class="col-span-7 border-2 border-ink bg-ink text-paper p-3 flex flex-col justify-between font-mono text-xs">
+              <span class="bg-signal text-white px-1.5 py-0.5 self-start text-[10px] font-bold">[1] GRÁFICO STICKY</span>
+              <div class="flex items-end gap-2 h-24 border-b border-paper/40">
+                <div class="flex-1 bg-paper h-[45%]"></div>
+                <div class="flex-1 bg-signal h-[90%]"></div>
+                <div class="flex-1 bg-cobalt h-[70%]"></div>
+              </div>
+            </div>
+            <div class="col-span-5 border-2 border-ink bg-white p-2.5 font-mono text-[11px] flex flex-col justify-between">
+              <span class="font-bold text-signal">PASO NARRATIVO</span>
+              <span>El gráfico reacciona al avance vertical de lectura.</span>
+            </div>
+          </div>
+        `;
+      } else if (orgId === 'bento-grid' || orgId === 'cards' || orgId === 'masonry') {
+        innerHTML = `
+          <div class="h-full grid grid-cols-3 grid-rows-2 gap-2">
+            <div class="col-span-2 row-span-2 border-2 border-ink bg-white p-3 flex flex-col justify-between font-mono text-xs">
+              <span class="bg-signal text-white px-1.5 py-0.5 self-start text-[10px] font-bold">[1] MÓDULO PRINCIPAL</span>
+              <span class="font-bold uppercase">${orgObj.name}</span>
+            </div>
+            <div class="border-2 border-ink bg-paper p-2 font-mono text-[10px] hatch-pattern">BLOQUE B</div>
+            <div class="border-2 border-ink bg-cobalt text-white p-2 font-mono text-[10px] font-bold">BLOQUE C</div>
+          </div>
+        `;
+      } else if (orgId === 'kanban' || orgId === 'master-detail' || orgId === 'holy-grail' || orgId === 'split-screen') {
+        innerHTML = `
+          <div class="h-full grid grid-cols-3 gap-2">
+            <div class="border-2 border-ink bg-paper p-2.5 font-mono text-[10px] flex flex-col justify-between">
+              <span class="font-bold">COLUMNA A</span>
+              <div class="border border-ink bg-white p-1.5">UNIDAD 01</div>
+            </div>
+            <div class="border-2 border-ink bg-white p-2.5 font-mono text-[10px] flex flex-col justify-between">
+              <span class="bg-signal text-white px-1 self-start font-bold">[1] FOCO ACTIVO</span>
+              <div class="border border-ink bg-paper p-1.5">${orgObj.name.toUpperCase()}</div>
+            </div>
+            <div class="border-2 border-ink bg-paper p-2.5 font-mono text-[10px] flex flex-col justify-between">
+              <span class="font-bold">COLUMNA C</span>
+              <div class="border border-ink bg-white p-1.5">ESTADO / META</div>
+            </div>
+          </div>
+        `;
+      } else {
+        innerHTML = `
+          <div class="h-full border-2 border-ink bg-white p-4 flex flex-col justify-between">
+            <div class="flex justify-between items-center">
+              <span class="bg-signal text-white font-mono text-[10px] px-2 py-0.5 font-bold">[1] ${orgObj.name.toUpperCase()}</span>
+              <span class="font-mono text-[10px] border border-ink px-1.5 py-0.5">DENSIDAD: ${orgObj.density}</span>
+            </div>
+            <div class="my-3 flex-1 border border-ink hatch-pattern p-3 font-mono text-xs flex items-center justify-center text-center">
+              DISPOSICIÓN ESTRUCTURAL DE ${orgObj.name.toUpperCase()}
+            </div>
+            <div class="font-mono text-[10px] text-ink/70">${orgObj.idealUse}</div>
+          </div>
+        `;
+      }
+
+      // 2. Envolver con el contenedor de Navegación [2]
+      const canvas = document.getElementById('hybrid-canvas');
+      if (navId === 'rail-navigation') {
+        canvas.innerHTML = `
+          <div class="h-full flex">
+            <div class="w-14 bg-ink text-paper border-r-2 border-ink flex flex-col items-center py-3 gap-2 shrink-0">
+              <span class="font-mono text-[9px] border border-paper px-1 font-bold">[2]</span>
+              <div class="w-7 h-7 bg-signal border border-paper"></div>
+              <div class="w-7 h-7 border border-paper/40"></div>
+              <div class="w-7 h-7 border border-paper/40"></div>
+            </div>
+            <div class="flex-1 p-4 bg-paper overflow-hidden">${innerHTML}</div>
+          </div>
+        `;
+      } else if (navId === 'sidebar') {
+        canvas.innerHTML = `
+          <div class="h-full flex">
+            <div class="w-44 bg-ink text-paper border-r-2 border-ink p-3 flex flex-col justify-between shrink-0 font-mono text-[10px]">
+              <div class="space-y-1.5">
+                <div class="text-signal font-bold">[2] SIDEBAR</div>
+                <div class="bg-paper text-ink p-1.5 font-bold">&gt; VISTA ACTIVA</div>
+                <div class="border border-paper/30 p-1.5">SECCIÓN 02</div>
+                <div class="border border-paper/30 p-1.5">SECCIÓN 03</div>
+              </div>
+              <div class="text-paper/60">240PX FIJO</div>
+            </div>
+            <div class="flex-1 p-4 bg-paper overflow-hidden">${innerHTML}</div>
+          </div>
+        `;
+      } else if (navId === 'bottom-navigation') {
+        canvas.innerHTML = `
+          <div class="h-full flex flex-col">
+            <div class="flex-1 p-4 bg-paper overflow-hidden">${innerHTML}</div>
+            <div class="h-12 bg-ink text-paper border-t-2 border-ink grid grid-cols-4 font-mono text-[10px] shrink-0">
+              <div class="bg-signal text-white flex items-center justify-center font-bold">[2] INICIO</div>
+              <div class="flex items-center justify-center border-l border-paper/20">EXPLORAR</div>
+              <div class="flex items-center justify-center border-l border-paper/20">GUARDADO</div>
+              <div class="flex items-center justify-center border-l border-paper/20">PERFIL</div>
+            </div>
+          </div>
+        `;
+      } else if (navId === 'scrollspy') {
+        canvas.innerHTML = `
+          <div class="h-full flex">
+            <div class="flex-1 p-4 bg-paper overflow-hidden">${innerHTML}</div>
+            <div class="w-36 bg-white border-l-2 border-ink p-3 font-mono text-[10px] space-y-1.5 shrink-0">
+              <div class="font-bold text-cobalt">[2] SCROLLSPY</div>
+              <div class="bg-signal text-white p-1 font-bold">01. CAPÍTULO</div>
+              <div class="border border-ink p-1">02. ANÁLISIS</div>
+              <div class="border border-ink p-1">03. SÍNTESIS</div>
+            </div>
+          </div>
+        `;
+      } else {
+        canvas.innerHTML = `
+          <div class="h-full flex flex-col">
+            <div class="h-11 bg-ink text-paper px-3 flex items-center justify-between border-b-2 border-ink font-mono text-[10px] shrink-0">
+              <span class="bg-signal text-white px-1.5 py-0.5 font-bold">[2] ${navObj.name.toUpperCase()}</span>
+              <span class="text-paper/80">CONTROL DE NAVEGACIÓN ACTIVO</span>
+            </div>
+            <div class="flex-1 p-4 bg-paper overflow-hidden">${innerHTML}</div>
+          </div>
+        `;
+      }
+    }
+
+    // =====================================================================
+    // COMMAND PALETTE GLOBAL (CTRL + K)
+    // =====================================================================
+    function openCommandPalette() {
+      const modal = document.getElementById('command-palette-modal');
+      const input = document.getElementById('cmd-input');
+      modal.classList.remove('hidden');
+      input.value = '';
+      filterCommandPalette();
+      setTimeout(() => input.focus(), 10);
+    }
+
+    function closeCommandPalette() {
+      document.getElementById('command-palette-modal').classList.add('hidden');
+    }
+
+    function filterCommandPalette() {
+      const q = document.getElementById('cmd-input').value.toLowerCase().trim();
+      const resultsEl = document.getElementById('cmd-results');
+
+      const matches = PATTERNS.filter(p =>
+        !q ||
+        p.name.toLowerCase().includes(q) ||
+        p.num.includes(q) ||
+        p.categoryLabel.toLowerCase().includes(q) ||
+        p.density.toLowerCase().includes(q) ||
+        p.idealUse.toLowerCase().includes(q)
+      );
+
+      if (matches.length === 0) {
+        resultsEl.innerHTML = `<div class="p-4 font-mono text-xs text-center text-ink/60">SIN RESULTADOS PARA "${q.toUpperCase()}"</div>`;
+        return;
+      }
+
+      resultsEl.innerHTML = matches.map(p => `
+        <button onclick="selectFromCmd('${p.id}')" class="w-full text-left p-3 bg-paper hover:bg-ink hover:text-paper flex items-center justify-between gap-2 transition-colors">
+          <div class="min-w-0">
+            <div class="font-mono text-[10px] font-bold text-signal">${p.num} // ${p.categoryLabel} ${p.isNew ? '[NEW]' : ''}</div>
+            <div class="font-bold text-sm uppercase truncate">${p.name}</div>
+          </div>
+          <span class="font-mono text-[10px] border border-current px-2 py-0.5 shrink-0">DENS: ${p.density}</span>
+        </button>
+      `).join('');
+    }
+
+    function selectFromCmd(id) {
+      closeCommandPalette();
+      switchMainView('atlas');
+      selectPattern(id);
+    }
+  </script>
+</body>
+</html>
