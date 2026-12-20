@@ -305,6 +305,44 @@
     background: rgba(255,255,255,.18); border-color: rgba(255,255,255,.65);
     box-shadow: 0 36px 80px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.7);
   }
+  /* ===== Texto de categoría: efecto reciclado de TYPO.LAB (efectos-tipograficos-hover) =====
+     Eco triplicado (.fx-echo: clones con contorno de color que se separan) +
+     expansión de tracking (.fx-accordion), adaptados al tamaño de las categorías. */
+  summary .cat-title { position: relative; }
+  summary .cat-title::before, summary .cat-title::after {
+    content: attr(data-text); position: absolute; inset: 0; pointer-events: none;
+    color: transparent; opacity: 0; white-space: nowrap;
+    transition: transform .45s cubic-bezier(.16,1,.3,1), opacity .25s ease;
+  }
+  summary .cat-title::before { z-index: -1; -webkit-text-stroke: 1.5px var(--echo-1, #ff2a85); }
+  summary .cat-title::after { z-index: -2; -webkit-text-stroke: 1.5px var(--echo-2, #00c2d8); }
+  details:hover summary .cat-title, details:focus-within summary .cat-title {
+    transform: translateZ(38px) translate(-2px, 2px) scale(1.035); letter-spacing: .09em;
+  }
+  details:hover summary .cat-title::before, details:focus-within summary .cat-title::before {
+    opacity: .95; transform: translate(5px, -5px); transition-delay: .03s;
+  }
+  details:hover summary .cat-title::after, details:focus-within summary .cat-title::after {
+    opacity: .8; transform: translate(10px, -10px); transition-delay: .07s;
+  }
+  /* :active — el eco se abre más y el texto se hunde, como el .force-active de TYPO.LAB */
+  details:active summary .cat-title {
+    transform: translateZ(20px) translate(-3px, 3px) scale(.985); letter-spacing: .14em;
+    transition-duration: .12s;
+  }
+  details:active summary .cat-title::before { opacity: 1; transform: translate(8px, -8px); transition-delay: 0s; }
+  details:active summary .cat-title::after { opacity: .9; transform: translate(13px, -13px); transition-delay: .02s; }
+  /* Colores del eco por frontend */
+  [data-theme="isometric"] details { --echo-1: #ff2a85; --echo-2: #1b7fbf; }
+  [data-theme="consola"] details { --echo-1: #baffd0; --echo-2: #1db954; }
+  [data-theme="memphis"] details { --echo-1: #ff4d6d; --echo-2: #00a8a8; }
+  [data-theme="vaporwave"] details { --echo-1: #ff71ce; --echo-2: #01cdfe; }
+  [data-theme="brutalism"] details { --echo-1: #ff2a85; --echo-2: #0000ee; }
+  [data-theme="spatial"] details { --echo-1: #c471ed; --echo-2: #5e9eff; }
+  @media (prefers-reduced-motion: reduce) {
+    summary .cat-title::before, summary .cat-title::after { display: none; }
+    details:hover summary .cat-title, details:active summary .cat-title { letter-spacing: inherit; }
+  }
 </style>
 </head>
 <body>
@@ -332,7 +370,7 @@
 </header>
 <main>
   <details>
-    <summary><span class="cat-title">Redes</span> <span class="count">2 páginas</span></summary>
+    <summary><span class="cat-title" data-text="Redes">Redes</span> <span class="count">2 páginas</span></summary>
     <div class="pages">
       <a class="card" href="switch-ethernet/">
         <h2>Switch Ethernet RJ-45</h2>
@@ -346,7 +384,7 @@
   </details>
 
   <details>
-    <summary><span class="cat-title">Hardware</span> <span class="count">3 páginas</span></summary>
+    <summary><span class="cat-title" data-text="Hardware">Hardware</span> <span class="count">3 páginas</span></summary>
     <div class="pages">
       <a class="card" href="arquitectura-microprocesador/">
         <h2>Arquitectura completa del microprocesador</h2>
@@ -364,7 +402,7 @@
   </details>
 
   <details>
-    <summary><span class="cat-title">Bases de datos</span> <span class="count">1 página</span></summary>
+    <summary><span class="cat-title" data-text="Bases de datos">Bases de datos</span> <span class="count">1 página</span></summary>
     <div class="pages">
       <a class="card" href="laboratorio-sql/">
         <h2>Laboratorio visual de SQL</h2>
@@ -374,7 +412,7 @@
   </details>
 
   <details>
-    <summary><span class="cat-title">Ciencia</span> <span class="count">1 página</span></summary>
+    <summary><span class="cat-title" data-text="Ciencia">Ciencia</span> <span class="count">1 página</span></summary>
     <div class="pages">
       <a class="card" href="ondas-electromagneticas/">
         <h2>Ondas electromagnéticas</h2>
@@ -384,11 +422,19 @@
   </details>
 
   <details>
-    <summary><span class="cat-title">Diseño e interfaces</span> <span class="count">1 página</span></summary>
+    <summary><span class="cat-title" data-text="Diseño e interfaces">Diseño e interfaces</span> <span class="count">3 páginas</span></summary>
     <div class="pages">
       <a class="card" href="galeria-de-frontends/">
         <h2>Galería de frontends</h2>
         <p>Museo vivo de estilos UI / frontend: 70 estilos de diseño para consultar y comparar.</p>
+      </a>
+      <a class="card" href="efectos-tipograficos-hover/">
+        <h2>TYPO.LAB — Efectos tipográficos en hover</h2>
+        <p>Laboratorio de microinteracciones tipográficas: eco triplicado, glitch RGB, ola por letras, sombra brutalista y más efectos al pasar el cursor.</p>
+      </a>
+      <a class="card" href="multimedia-en-hover/">
+        <h2>Multimedia en hover</h2>
+        <p>Vista previa multimedia que sigue al cursor con inercia (lerp): al pasar sobre un nombre aparece la imagen y al hacer clic alterna.</p>
       </a>
     </div>
   </details>
