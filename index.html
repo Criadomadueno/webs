@@ -489,10 +489,57 @@
   [data-theme="consola"] details:not([open]) summary .cat-title .char,
   [data-theme="spatial"] details:not([open]) summary .cat-title .char { transition-delay: 0s; }
 
+  /* ===== Móvil: títulos de categoría siempre en una sola línea =====
+     El tamaño del título es fluido según su longitud (--len, puesto por JS)
+     y el ancho útil que dejan marcador y contador, para que ni el texto
+     normal ni las fichas/ecos del efecto se partan en dos líneas.
+     --charw estima el ancho medio por carácter en cada frontend
+     (fuente + padding/borde de ficha + tracking), en em. */
   @media (max-width: 560px) {
-    summary { font-size: 1.08rem; }
+    body { padding: 1.6rem .7rem 2.5rem; }
+    header { padding: 1.1rem; }
+    summary { font-size: 1.08rem; padding: .95rem .75rem; gap: .5rem; }
     [data-theme="brutalism"] summary { font-size: 1.35rem; }
-    summary .count { font-size: .8rem; }
+    summary::before { flex: none; }
+    summary .count { flex: none; font-size: .72rem; letter-spacing: 0; }
+    summary .cat-title {
+      --charw: .74;
+      flex: 1 1 auto; min-width: 0; white-space: nowrap; text-align: center;
+      font-size: min(1.08rem, calc((100vw - 158px) / (var(--len, 10) * var(--charw))));
+    }
+    [data-theme="brutalism"] summary .cat-title {
+      font-size: min(1.35rem, calc((100vw - 158px) / (var(--len, 10) * var(--charw))));
+    }
+    [data-theme="isometric"] summary .cat-title { --charw: .78; }
+    [data-theme="consola"] summary .cat-title { --charw: .8; }
+    [data-theme="memphis"] summary .cat-title { --charw: .82; }
+    [data-theme="vaporwave"] summary .cat-title { --charw: .8; }
+    [data-theme="brutalism"] summary .cat-title { --charw: .74; }
+    [data-theme="spatial"] summary .cat-title { --charw: .78; }
+    /* Fichas más compactas y escala del efecto contenida, sin recortes */
+    details[open] summary .cat-title { transform: translateZ(38px) scale(1.01); }
+    [data-theme="isometric"] summary .cat-title .char {
+      padding: .03em .05em; margin: 0 -.05em; border-width: 1px;
+    }
+    [data-theme="consola"] summary .cat-title .char {
+      padding: .04em .07em; margin: 0 -.05em; border-width: 1px;
+    }
+    [data-theme="spatial"] summary .cat-title .char {
+      padding: .06em .1em; margin: 0 -.06em;
+    }
+    [data-theme="memphis"] summary .cat-title .win-bar { gap: .8em; }
+    [data-theme="memphis"] summary .cat-title .win-body { padding: .12em .3em .14em; }
+    [data-theme="memphis"] details[open] summary .cat-title {
+      transform: translateZ(38px) translate(-2px,-4px) rotate(1deg);
+    }
+    [data-theme="vaporwave"] details[open] summary .cat-title {
+      transform: translateZ(38px) translate(-1px, 1px) scale(1.01); letter-spacing: .04em;
+    }
+    [data-theme="vaporwave"] details[open]:active summary .cat-title { letter-spacing: .07em; }
+    [data-theme="brutalism"] summary .cat-title { padding: .08em .25em; }
+    [data-theme="brutalism"] details[open] summary .cat-title {
+      transform: translateZ(38px) translateX(2px);
+    }
   }
   @media (prefers-reduced-motion: reduce) {
     summary .cat-title .char,
@@ -643,6 +690,7 @@
     document.querySelectorAll(".cat-title").forEach(function (el) {
       var text = el.getAttribute("data-text") || el.textContent;
       el.setAttribute("aria-label", text);
+      el.style.setProperty("--len", text.length);
       var bar = document.createElement("span");
       bar.className = "win-bar";
       bar.setAttribute("aria-hidden", "true");
