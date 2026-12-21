@@ -9,6 +9,7 @@ Aquí voy a guardar varias páginas webs que sirven para estudiar temas relacion
 Cada página vive en su propia carpeta con un `index.html`, y el `index.html` de la raíz es el catálogo que enlaza a todas:
 
 - [`ondas-electromagneticas/`](ondas-electromagneticas/) — Ondas electromagnéticas interactivas
+- [`explicacion-adn/`](explicacion-adn/) — Guía interactiva del ADN (ADN_Explorer_95.exe, vaporwave)
 - [`memoria-ram-dram/`](memoria-ram-dram/) — Arquitectura de memoria RAM, DRAM, DDR y Flash
 - [`dram-1t1c/`](dram-1t1c/) — Simulador 3D de la celda DRAM 1T1C
 - [`switch-ethernet/`](switch-ethernet/) — Switch Ethernet RJ-45, full duplex y búfer

@@ -1,0 +1,2110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ADN_Explorer_95.exe — Guía Interactiva del ADN [Vaporwave Edition]</title>
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+  <!-- Google Fonts para estética retro terminal + legibilidad moderna -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=VT323&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      --win-gray: #c0c0c0;
+      --win-light: #ffffff;
+      --win-shadow: #808080;
+      --win-dark: #000000;
+      --vw-purple: #7b2cbf;
+      --vw-purple-hover: #8a2be2;
+      --vw-pink: #ff007f;
+      --vw-cyan: #00f5d4;
+      --vw-navy: #10002b;
+    }
+
+    * {
+      box-sizing: border-box;
+      user-select: none;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Space Mono', monospace;
+      background: linear-gradient(180deg, #0b021d 0%, #240046 38%, #7b2cbf 65%, #ff007f 85%, #ff9e00 100%);
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      color: #111;
+    }
+
+    /* Rejilla perspectiva Vaporwave en el fondo */
+    .vaporwave-grid-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .vaporwave-sun {
+      position: absolute;
+      bottom: 28%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 280px;
+      height: 280px;
+      border-radius: 50%;
+      background: linear-gradient(180deg, #ffea00 0%, #ff5400 50%, #ff007f 100%);
+      box-shadow: 0 0 60px rgba(255, 0, 127, 0.8);
+      -webkit-mask-image: linear-gradient(
+        to bottom,
+        black 0%, black 52%,
+        transparent 52%, transparent 55%,
+        black 55%, black 63%,
+        transparent 63%, transparent 67%,
+        black 67%, black 75%,
+        transparent 75%, transparent 80%,
+        black 80%, black 88%,
+        transparent 88%, transparent 93%,
+        black 93%, black 100%
+      );
+      mask-image: linear-gradient(
+        to bottom,
+        black 0%, black 52%,
+        transparent 52%, transparent 55%,
+        black 55%, black 63%,
+        transparent 63%, transparent 67%,
+        black 67%, black 75%,
+        transparent 75%, transparent 80%,
+        black 80%, black 88%,
+        transparent 88%, transparent 93%,
+        black 93%, black 100%
+      );
+    }
+
+    .vaporwave-floor {
+      position: absolute;
+      bottom: 0;
+      left: -50%;
+      width: 200%;
+      height: 36%;
+      background-color: #10002b;
+      background-image: 
+        linear-gradient(to right, rgba(0, 245, 212, 0.45) 2px, transparent 2px),
+        linear-gradient(to bottom, rgba(255, 0, 127, 0.55) 2px, transparent 2px);
+      background-size: 60px 35px;
+      transform: perspective(320px) rotateX(62deg);
+      transform-origin: top center;
+      border-top: 3px solid #00f5d4;
+      box-shadow: 0 -10px 35px rgba(0, 245, 212, 0.6);
+      animation: gridScroll 6s linear infinite;
+    }
+
+    @keyframes gridScroll {
+      0% { background-position: 0 0; }
+      100% { background-position: 0 35px; }
+    }
+
+    /* Efecto Scanlines CRT sutil */
+    .crt-overlay {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 9999;
+      background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.14) 50%);
+      background-size: 100% 3px;
+    }
+
+    /* Tipografías retro */
+    .font-pixel {
+      font-family: 'Press Start 2P', cursive;
+    }
+    .font-vt {
+      font-family: 'VT323', monospace;
+    }
+
+    /* Marcos Win95 Outset & Inset */
+    .win95-outset {
+      background-color: var(--win-gray);
+      border-top: 2px solid var(--win-light);
+      border-left: 2px solid var(--win-light);
+      border-right: 2px solid var(--win-dark);
+      border-bottom: 2px solid var(--win-dark);
+      box-shadow: inset -1px -1px 0px var(--win-shadow), inset 1px 1px 0px #dfdfdf;
+    }
+
+    .win95-inset {
+      background-color: #ffffff;
+      border-top: 2px solid var(--win-shadow);
+      border-left: 2px solid var(--win-shadow);
+      border-right: 2px solid var(--win-light);
+      border-bottom: 2px solid var(--win-light);
+      box-shadow: inset 1px 1px 0px var(--win-dark);
+    }
+
+    .win95-inset-dark {
+      background-color: #120428;
+      border-top: 2px solid #000000;
+      border-left: 2px solid #000000;
+      border-right: 2px solid #9d4edd;
+      border-bottom: 2px solid #9d4edd;
+      box-shadow: inset 2px 2px 6px rgba(0,0,0,0.85);
+    }
+
+    /* =================================================================
+       BOTÓN RETRO WIN95 + VAPORWAVE CON HOVER PÚRPURA Y PULSACIÓN REALISTA
+       ================================================================= */
+    .btn-retro {
+      background-color: var(--win-gray);
+      color: #000000;
+      border-top: 2px solid var(--win-light);
+      border-left: 2px solid var(--win-light);
+      border-right: 2px solid var(--win-dark);
+      border-bottom: 2px solid var(--win-dark);
+      box-shadow: inset -1px -1px 0px var(--win-shadow), 2px 2px 0px rgba(0, 0, 0, 0.35);
+      cursor: pointer;
+      transition: background-color 0.14s ease, color 0.14s ease, transform 0.08s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.08s ease;
+      position: relative;
+    }
+
+    /* Hover púrpura + efecto de hundimiento / pulsación realista */
+    .btn-retro:hover {
+      background-color: #8a2be2 !important; /* Púrpura vibrante Vaporwave */
+      color: #ffffff !important;
+      text-shadow: 0 0 6px rgba(0, 245, 212, 0.85);
+      /* Inversión parcial de bisel + hundimiento físico táctil */
+      border-top: 2px solid #240046;
+      border-left: 2px solid #240046;
+      border-right: 2px solid #e0aaff;
+      border-bottom: 2px solid #e0aaff;
+      transform: translate(2px, 2px);
+      box-shadow: inset 2px 2px 5px rgba(16, 0, 43, 0.75), 0px 0px 10px rgba(138, 43, 226, 0.7);
+    }
+
+    .btn-retro:active {
+      background-color: #6a0dad !important;
+      transform: translate(3px, 3px);
+      box-shadow: inset 3px 3px 7px rgba(0, 0, 0, 0.9);
+    }
+
+    /* Estado activo / seleccionado persistente */
+    .btn-retro.active-item {
+      background-color: #5a189a;
+      color: #00f5d4;
+      border-top: 2px solid #000000;
+      border-left: 2px solid #000000;
+      border-right: 2px solid #ffffff;
+      border-bottom: 2px solid #ffffff;
+      transform: translate(1px, 1px);
+      box-shadow: inset 2px 2px 4px rgba(0, 0, 0, 0.7);
+      text-shadow: 0 0 6px rgba(0, 245, 212, 0.7);
+    }
+
+    .btn-retro.active-item:hover {
+      background-color: #8a2be2 !important;
+      color: #ffffff !important;
+      transform: translate(2px, 2px);
+    }
+
+    /* Barra de título degradada Vaporwave */
+    .win95-titlebar {
+      background: linear-gradient(90deg, #000080 0%, #5a189a 45%, #ff007f 85%, #00f5d4 100%);
+      color: white;
+      padding: 4px 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-weight: bold;
+    }
+
+    /* Scrollbar personalizada estilo Win95 Vaporwave */
+    ::-webkit-scrollbar {
+      width: 16px;
+      height: 16px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #dfdfdf;
+      border-left: 1px solid #808080;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #c0c0c0;
+      border-top: 2px solid #ffffff;
+      border-left: 2px solid #ffffff;
+      border-right: 2px solid #000000;
+      border-bottom: 2px solid #000000;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #8a2be2;
+    }
+
+    /* Animación glitch sutil para el David */
+    @keyframes vaporGlitch {
+      0%, 92%, 100% { filter: drop-shadow(-3px 0px 0px #00f5d4) drop-shadow(3px 0px 0px #ff007f); }
+      94% { filter: drop-shadow(4px 0px 0px #00f5d4) drop-shadow(-4px 0px 0px #ff007f) hue-rotate(25deg); }
+      96% { filter: drop-shadow(-4px 0px 0px #ff007f) drop-shadow(4px 0px 0px #00f5d4); }
+      98% { filter: drop-shadow(-1px 0px 0px #00f5d4) drop-shadow(1px 0px 0px #ff007f); }
+    }
+
+    .david-vapor-anim {
+      animation: vaporGlitch 5s infinite;
+    }
+
+    /* Contenedor cuadrado fijo + imagen interna escalada para efecto Parallax suave */
+    .david-parallax-frame {
+      overflow: hidden;
+      position: relative;
+    }
+
+    .david-parallax-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scale(1.24) translate3d(0px, 0px, 0px);
+      will-change: transform;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body class="select-none">
+  <!-- Fondo Vaporwave con Sol Synthwave y Rejilla 3D -->
+  <div class="vaporwave-grid-bg">
+    <div class="vaporwave-sun"></div>
+    <div class="vaporwave-floor"></div>
+  </div>
+
+  <!-- Efecto Monitor CRT -->
+  <div class="crt-overlay"></div>
+
+  <!-- Escenario Principal del Escritorio -->
+  <main class="relative z-10 flex-1 flex items-center justify-center p-2 sm:p-4 md:p-5 overflow-hidden">
+    
+    <!-- VENTANA PRINCIPAL DE APLICACIÓN WIN95 -->
+    <div id="mainAppWindow" class="win95-outset w-full max-w-7xl h-full flex flex-col shadow-2xl overflow-hidden">
+      
+      <!-- Barra de Título de la Ventana -->
+      <div class="win95-titlebar shrink-0">
+        <div class="flex items-center gap-2 overflow-hidden">
+          <!-- Icono Mini Doble Hélice -->
+          <span class="inline-flex items-center justify-center w-5 h-5 bg-black/40 border border-cyan-300 text-cyan-300 text-xs font-bold">🧬</span>
+          <span class="font-pixel text-[10px] sm:text-xs tracking-wider truncate drop-shadow">
+            ADN_EXPLORER_95.EXE — [C:\GENOMA\DAVID_EDITION]
+          </span>
+        </div>
+        <div class="flex items-center gap-1 shrink-0">
+          <button onclick="showToast('Ventana minimizada en espíritu Vaporwave ✨')" class="btn-retro w-6 h-5 flex items-center justify-center text-xs font-bold leading-none" title="Minimizar">_</button>
+          <button onclick="toggleMaximize()" class="btn-retro w-6 h-5 flex items-center justify-center text-xs font-bold leading-none" title="Maximizar">□</button>
+          <button onclick="showToast('No puedes cerrar la ciencia del ADN (¡Es esencial para la vida!) 🧬')" class="btn-retro w-6 h-5 flex items-center justify-center text-xs font-bold leading-none" title="Cerrar">X</button>
+        </div>
+      </div>
+
+      <!-- Barra de Menú Clásica Win95 -->
+      <div class="bg-[#c0c0c0] border-b border-[#808080] px-2 py-1 flex flex-wrap items-center justify-between text-xs shrink-0 gap-2">
+        <div class="flex items-center gap-1 sm:gap-2">
+          <button onclick="selectCategory('que-es')" class="btn-retro px-2 py-0.5 text-xs"><u>A</u>rchivo</button>
+          <button onclick="selectCategory('bases')" class="btn-retro px-2 py-0.5 text-xs"><u>B</u>ases</button>
+          <button onclick="selectCategory('lab')" class="btn-retro px-2 py-0.5 text-xs"><u>S</u>imulador</button>
+          <button onclick="openDavidModal()" class="btn-retro px-2 py-0.5 text-xs"><u>A</u>cerca de David.svg</button>
+        </div>
+        <div class="hidden md:flex items-center gap-2 font-vt text-base text-[#240046] bg-[#e0aaff]/40 px-2 border border-[#808080]">
+          <span>MEMORIA GENÉTICA: 3.200 MILLONES PB</span>
+          <span class="text-[#ff007f] font-bold">● ONLINE</span>
+        </div>
+      </div>
+
+      <!-- CONTENEDOR CENTRAL: RAIL NAVIGATION + MASTER-DETAIL -->
+      <div class="flex-1 flex flex-col md:flex-row overflow-hidden p-1.5 sm:p-2 gap-2 bg-[#c0c0c0]">
+        
+        <!-- ==========================================================
+             1. NAVIGATION RAIL (BOTONES CUADRADOS A LA IZQUIERDA)
+             ========================================================== -->
+        <nav aria-label="Navegación Principal" class="win95-inset bg-[#b5b5b5] p-1.5 flex flex-row md:flex-col items-center justify-around md:justify-start gap-2 shrink-0 overflow-x-auto md:overflow-y-auto md:w-28">
+          <div class="hidden md:block text-[10px] font-pixel text-center text-[#240046] border-b border-gray-500 pb-1 w-full mb-0.5">
+            MÓDULOS
+          </div>
+          
+          <!-- Botones Cuadrados del Rail -->
+          <button id="rail-que-es" onclick="selectCategory('que-es')" class="btn-retro rail-btn w-16 h-16 sm:w-20 sm:h-20 md:w-22 md:h-22 flex flex-col items-center justify-center p-1 text-center shrink-0">
+            <span class="text-xl sm:text-2xl mb-1">🧬</span>
+            <span class="font-pixel text-[8px] sm:text-[9px] leading-tight">¿QUÉ ES?</span>
+          </button>
+
+          <button id="rail-bases" onclick="selectCategory('bases')" class="btn-retro rail-btn w-16 h-16 sm:w-20 sm:h-20 md:w-22 md:h-22 flex flex-col items-center justify-center p-1 text-center shrink-0">
+            <span class="text-xl sm:text-2xl mb-1">🧪</span>
+            <span class="font-pixel text-[8px] sm:text-[9px] leading-tight">BASES</span>
+          </button>
+
+          <button id="rail-replicacion" onclick="selectCategory('replicacion')" class="btn-retro rail-btn w-16 h-16 sm:w-20 sm:h-20 md:w-22 md:h-22 flex flex-col items-center justify-center p-1 text-center shrink-0">
+            <span class="text-xl sm:text-2xl mb-1">💾</span>
+            <span class="font-pixel text-[8px] sm:text-[9px] leading-tight">COPIADO</span>
+          </button>
+
+          <button id="rail-sintesis" onclick="selectCategory('sintesis')" class="btn-retro rail-btn w-16 h-16 sm:w-20 sm:h-20 md:w-22 md:h-22 flex flex-col items-center justify-center p-1 text-center shrink-0">
+            <span class="text-xl sm:text-2xl mb-1">⚙️</span>
+            <span class="font-pixel text-[8px] sm:text-[9px] leading-tight">SÍNTESIS</span>
+          </button>
+
+          <button id="rail-lab" onclick="selectCategory('lab')" class="btn-retro rail-btn w-16 h-16 sm:w-20 sm:h-20 md:w-22 md:h-22 flex flex-col items-center justify-center p-1 text-center shrink-0">
+            <span class="text-xl sm:text-2xl mb-1">🕹️</span>
+            <span class="font-pixel text-[8px] sm:text-[9px] leading-tight">LAB 3D</span>
+          </button>
+
+          <!-- Decoración inferior del Rail -->
+          <div class="hidden md:flex flex-col items-center mt-auto pt-2 border-t border-gray-500 w-full text-center">
+            <span class="font-vt text-sm text-[#4a0e4e] leading-none">A E S T H E T I C</span>
+            <span class="font-vt text-xs text-gray-700">1953 - 1995</span>
+          </div>
+        </nav>
+
+        <!-- ==========================================================
+             2. ÁREA DE CONTENIDO CON ORGANIZACIÓN MASTER - DETAIL
+             ========================================================== -->
+        <div class="flex-1 flex flex-col lg:flex-row overflow-hidden gap-2">
+          
+          <!-- PANEL MASTER (Selector de Subtemas / Explorador) -->
+          <aside class="win95-outset w-full lg:w-72 xl:w-80 flex flex-col shrink-0 max-h-44 lg:max-h-full">
+            <div class="bg-[#000080] text-white px-2 py-1 text-xs font-bold flex items-center justify-between">
+              <span id="masterTitle" class="truncate">📂 ÍNDICE_DEL_MÓDULO</span>
+              <span id="masterCount" class="font-vt text-sm bg-pink-600 px-1.5">4 ITEMS</span>
+            </div>
+            
+            <!-- Lista de elementos Master -->
+            <div id="masterList" class="win95-inset flex-1 overflow-y-auto p-1.5 space-y-1.5 bg-[#f4ebff]">
+              <!-- Se rellena dinámicamente con JS -->
+            </div>
+
+            <!-- Mini tarjeta estética del David de Miguel Ángel en el Master -->
+            <div class="hidden lg:flex items-center gap-2 p-2 bg-[#1a0536] border-t-2 border-gray-600 text-cyan-300">
+              <div class="david-parallax-frame w-12 h-12 shrink-0 border border-pink-500 bg-gradient-to-tr from-[#14032b] via-[#2b0954] to-[#ff007f]/40 flex items-center justify-center">
+                <img src="https://img.magnific.com/foto-gratis/fondo-estetico-busto-griego_23-2150705047.jpg?semt=ais_hybrid&w=740&q=80" referrerpolicy="no-referrer" alt="David de Miguel Ángel Vaporwave" onerror="handleDavidImgError(this)" data-parallax-range="5" class="david-parallax-img david-vapor-anim drop-shadow-[0_0_6px_rgba(0,245,212,0.75)]" />
+              </div>
+              <div class="text-[11px] leading-tight">
+                <div class="font-pixel text-[8px] text-pink-400">DAVID_GENOME.EXE</div>
+                <div class="font-vt text-sm text-cyan-200">Escultura clásica esculpida por 20.000 genes humanos.</div>
+              </div>
+            </div>
+          </aside>
+
+          <!-- PANEL DETAIL (Vista Detallada Interactiva + Arte Vaporwave) -->
+          <section class="win95-outset flex-1 flex flex-col overflow-hidden">
+            <!-- Cabecera del Detail -->
+            <div class="bg-gradient-to-r from-[#240046] via-[#7b2cbf] to-[#ff007f] text-white px-3 py-1.5 flex items-center justify-between shrink-0">
+              <div class="flex items-center gap-2 truncate">
+                <span id="detailIcon" class="text-base">🧬</span>
+                <h1 id="detailHeaderTitle" class="font-pixel text-[10px] sm:text-xs truncate">CARGANDO MÓDULO...</h1>
+              </div>
+              <span id="detailBadge" class="font-vt text-sm bg-black/50 border border-cyan-300 text-cyan-300 px-2">SECCIÓN 1.1</span>
+            </div>
+
+            <!-- Contenido Scrolleable del Detail -->
+            <div id="detailContent" class="win95-inset flex-1 overflow-y-auto p-3 sm:p-5 bg-[#faf5ff] text-gray-900">
+              <!-- Renderizado dinámico de contenido divulgativo, tarjetas vaporwave del David y herramientas interactivas -->
+            </div>
+          </section>
+
+        </div>
+      </div>
+
+      <!-- Barra de Estado Inferior de la Ventana -->
+      <footer class="bg-[#c0c0c0] border-t-2 border-white px-2 py-1 flex items-center justify-between text-xs shrink-0 gap-2">
+        <div class="win95-inset px-2 py-0.5 flex-1 truncate font-vt text-base text-[#240046]" id="statusBarText">
+          Listo. Selecciona un botón del rail izquierdo o un tema en el panel Master.
+        </div>
+        <div class="win95-inset px-2 py-0.5 hidden sm:block font-vt text-base text-pink-700 font-bold">
+          A=T | C≡G
+        </div>
+        <div class="win95-inset px-2 py-0.5 font-vt text-base text-blue-900">
+          v19.95_VW
+        </div>
+      </footer>
+    </div>
+  </main>
+
+  <!-- ==========================================================
+       BARRA DE TAREAS INFERIOR WINDOWS 95 + MENÚ INICIO
+       ========================================================== -->
+  <div class="relative z-50 bg-[#c0c0c0] border-t-2 border-white px-1.5 py-1 flex items-center justify-between shrink-0 shadow-lg">
+    <div class="flex items-center gap-2">
+      <!-- Botón Inicio con efecto hover púrpura y pulsación realista -->
+      <button id="startBtn" onclick="toggleStartMenu()" class="btn-retro px-2.5 py-1 flex items-center gap-1.5 font-bold text-xs sm:text-sm">
+        <span class="inline-block w-4 h-4 bg-gradient-to-br from-pink-500 via-purple-600 to-cyan-400 border border-black"></span>
+        <span class="font-pixel text-[10px]">Inicio</span>
+      </button>
+
+      <div class="h-5 w-[2px] bg-gray-500 border-r border-white"></div>
+
+      <!-- Pestaña de ventana abierta en la barra de tareas -->
+      <button onclick="showToast('ADN_Explorer_95.exe ya está en primer plano 🧬')" class="btn-retro active-item px-3 py-1 text-xs font-bold flex items-center gap-1.5 max-w-[160px] sm:max-w-xs truncate">
+        <span>🧬</span>
+        <span class="truncate">ADN_Explorer_95.exe</span>
+      </button>
+    </div>
+
+    <!-- Reproductor Winamp / Win95 Vaporwave en la Barra de Tareas (Audio oculto de YouTube) -->
+    <div class="flex items-center gap-1.5">
+      <div class="win95-outset px-1.5 py-0.5 flex items-center gap-1.5 bg-[#c0c0c0]">
+        <button id="ytPlayPauseBtn" onclick="toggleVaporAudio()" class="btn-retro px-2 py-0.5 text-xs font-bold flex items-center gap-1" title="Reproducir / Pausar Música Vaporwave">
+          <span id="ytPlayIcon">▶</span>
+          <span class="hidden md:inline font-pixel text-[8px]">PLAY</span>
+        </button>
+        <button id="ytMuteBtn" onclick="toggleVaporMute()" class="btn-retro px-1.5 py-0.5 text-xs font-bold" title="Silenciar / Activar sonido">
+          🔊
+        </button>
+        <div class="win95-inset-dark px-2 py-0.5 hidden sm:flex items-center gap-1.5 max-w-[175px] md:max-w-[230px] overflow-hidden">
+          <span id="ytAudioEq" class="text-[10px] text-pink-400 font-bold">▮▯▮</span>
+          <span id="ytTrackLabel" class="font-vt text-sm text-cyan-300 truncate">VAPORWAVE_FM.MP3 [PAUSA]</span>
+        </div>
+      </div>
+
+      <!-- Bandeja del Sistema y Reloj -->
+      <div class="win95-inset px-2.5 py-0.5 flex items-center gap-2 bg-[#c0c0c0]">
+        <span class="text-xs hidden sm:inline" title="ADN Sincronizado">🧬</span>
+        <span id="winClock" class="font-vt text-base font-bold text-black">19:95</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- MENÚ INICIO DESPLEGABLE -->
+  <div id="startMenu" class="hidden fixed bottom-10 left-1.5 z-50 win95-outset w-64 flex shadow-2xl">
+    <!-- Franja lateral vertical estilo Win95 Vaporwave -->
+    <div class="w-8 bg-gradient-to-t from-[#10002b] via-[#7b2cbf] to-[#ff007f] flex items-end justify-center pb-2">
+      <span class="text-white font-pixel text-[9px] tracking-widest" style="writing-mode: vertical-rl; transform: rotate(180deg);">
+        GENOME 95
+      </span>
+    </div>
+    <div class="flex-1 p-1 space-y-1 bg-[#c0c0c0]">
+      <button onclick="selectCategory('que-es'); toggleStartMenu();" class="btn-retro w-full text-left px-2 py-1.5 text-xs flex items-center gap-2">
+        <span>🧬</span> <span>1. Introducción al ADN</span>
+      </button>
+      <button onclick="selectCategory('bases'); toggleStartMenu();" class="btn-retro w-full text-left px-2 py-1.5 text-xs flex items-center gap-2">
+        <span>🧪</span> <span>2. Las 4 Bases (A, T, C, G)</span>
+      </button>
+      <button onclick="selectCategory('replicacion'); toggleStartMenu();" class="btn-retro w-full text-left px-2 py-1.5 text-xs flex items-center gap-2">
+        <span>💾</span> <span>3. Replicación Celular</span>
+      </button>
+      <button onclick="selectCategory('sintesis'); toggleStartMenu();" class="btn-retro w-full text-left px-2 py-1.5 text-xs flex items-center gap-2">
+        <span>⚙️</span> <span>4. Síntesis de Proteínas</span>
+      </button>
+      <button onclick="selectCategory('lab'); toggleStartMenu();" class="btn-retro w-full text-left px-2 py-1.5 text-xs flex items-center gap-2">
+        <span>🕹️</span> <span>5. Laboratorio 3D Interactivo</span>
+      </button>
+      <div class="border-t border-gray-500 my-1"></div>
+      <button onclick="openDavidModal(); toggleStartMenu();" class="btn-retro w-full text-left px-2 py-1.5 text-xs flex items-center gap-2">
+        <span>🏛️</span> <span>Arte: David_Vaporwave.svg</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- MODAL FLOTANTE DEL DAVID DE MIGUEL ÁNGEL VAPORWAVE -->
+  <div id="davidModal" class="hidden fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4">
+    <div class="win95-outset w-full max-w-md flex flex-col shadow-2xl">
+      <div class="win95-titlebar">
+        <span class="font-pixel text-[10px]">VISOR_DE_IMÁGENES: DAVID_1504.PNG</span>
+        <button onclick="closeDavidModal()" class="btn-retro w-6 h-5 text-xs font-bold">X</button>
+      </div>
+      <div class="p-3 bg-[#c0c0c0] space-y-3">
+        <div class="win95-inset-dark p-4 flex flex-col items-center justify-center relative overflow-hidden bg-gradient-to-b from-[#120329] via-[#240046] to-[#3c096c]">
+          <!-- Rejilla synthwave sutil detrás del busto holográfico -->
+          <div class="absolute inset-0 opacity-25 pointer-events-none" style="background-image: linear-gradient(to right, #00f5d4 1px, transparent 1px), linear-gradient(to bottom, #ff007f 1px, transparent 1px); background-size: 24px 24px;"></div>
+          <div class="david-parallax-frame relative z-10 w-60 h-60 border-2 border-cyan-300 bg-[#14032b] shadow-xl">
+            <img src="https://img.magnific.com/foto-gratis/fondo-estetico-busto-griego_23-2150705047.jpg?semt=ais_hybrid&w=740&q=80" referrerpolicy="no-referrer" alt="Busto del David de Miguel Ángel estilo Vaporwave" onerror="handleDavidImgError(this)" data-parallax-range="22" class="david-parallax-img david-vapor-anim drop-shadow-[0_0_16px_rgba(255,0,127,0.75)]" />
+          </div>
+          <span class="relative z-10 font-pixel text-[9px] text-cyan-300 mt-2 tracking-widest drop-shadow">ＡＥＳＴＨＥＴＩＣ ＤＮＡ // PARALLAX_3D</span>
+        </div>
+        <p class="text-xs leading-relaxed text-gray-800">
+          El <strong>David de Miguel Ángel</strong> representa la perfección anatómica esculpida en mármol. En la biología molecular, nuestro propio "escultor" es el <strong>ADN</strong>: una secuencia de 4 letras químicas que contiene las instrucciones exactas para construir cada célula, músculo y neurona del cuerpo humano.
+        </p>
+        <div class="flex justify-end">
+          <button onclick="closeDavidModal()" class="btn-retro px-4 py-1 text-xs font-bold">Aceptar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- NOTIFICACIÓN TOAST RETRO -->
+  <div id="retroToast" class="hidden fixed bottom-12 right-4 z-50 win95-outset p-2.5 max-w-xs shadow-xl">
+    <div class="flex items-center gap-2 text-xs">
+      <span class="text-base">💿</span>
+      <span id="toastMsg" class="font-bold text-[#240046]">Mensaje del sistema</span>
+    </div>
+  </div>
+
+  <!-- =================================================================
+       LÓGICA DE LA APLICACIÓN Y BASE DE DATOS DIVULGATIVA DEL ADN
+       ================================================================= -->
+  <script>
+    const DAVID_IMG_URL = 'https://img.magnific.com/foto-gratis/fondo-estetico-busto-griego_23-2150705047.jpg?semt=ais_hybrid&w=740&q=80';
+
+    // Respaldo holográfico SVG en Data-URI en caso de que el navegador o red bloquee la URL externa
+    const DAVID_FALLBACK_URI = 'data:image/svg+xml;utf8,' + encodeURIComponent(`
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240">
+        <defs>
+          <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#10002b"/>
+            <stop offset="50%" stop-color="#5a189a"/>
+            <stop offset="100%" stop-color="#ff007f"/>
+          </linearGradient>
+          <linearGradient id="marble" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#ffffff"/>
+            <stop offset="45%" stop-color="#00f5d4"/>
+            <stop offset="100%" stop-color="#ff70a6"/>
+          </linearGradient>
+        </defs>
+        <rect width="240" height="240" fill="url(#bg)"/>
+        <g stroke="#00f5d4" stroke-opacity="0.25" stroke-width="1">
+          <line x1="0" y1="180" x2="240" y2="180"/><line x1="0" y1="200" x2="240" y2="200"/><line x1="0" y1="220" x2="240" y2="220"/>
+          <line x1="40" y1="160" x2="10" y2="240"/><line x1="120" y1="160" x2="120" y2="240"/><line x1="200" y1="160" x2="230" y2="240"/>
+        </g>
+        <path d="M82,195 C84,170 95,158 98,142 C85,135 80,118 80,96 C78,72 95,48 122,48 C149,48 164,70 162,96 C162,118 155,134 142,142 C145,158 156,170 158,195 Z" fill="url(#marble)" stroke="#10002b" stroke-width="2.5"/>
+        <circle cx="95" cy="66" r="14" fill="#ffea00" opacity="0.85"/>
+        <circle cx="116" cy="54" r="15" fill="#ff007f" opacity="0.85"/>
+        <circle cx="140" cy="62" r="14" fill="#00f5d4" opacity="0.85"/>
+        <circle cx="86" cy="84" r="12" fill="#e0aaff" opacity="0.9"/>
+        <path d="M104,98 Q112,94 118,98 M126,98 Q134,94 142,98 M121,98 L119,116 L125,118 M112,128 Q122,132 132,128" fill="none" stroke="#10002b" stroke-width="2.5" stroke-linecap="round"/>
+        <rect x="74" y="195" width="92" height="14" fill="#c0c0c0" stroke="#10002b" stroke-width="2"/>
+      </svg>
+    `);
+
+    function handleDavidImgError(imgEl) {
+      imgEl.onerror = null;
+      imgEl.src = DAVID_FALLBACK_URI;
+    }
+
+    // Base de datos estructurada por Módulos (Rail) -> Subtemas (Master) -> Detalle (Detail)
+    const DNA_DATA = {
+      'que-es': {
+        title: '📂 01_QUE_ES_EL_ADN',
+        items: [
+          {
+            id: 'doble-helice',
+            icon: '🧬',
+            title: 'La Doble Hélice',
+            subtitle: 'La arquitectura de la vida',
+            badge: 'ESTRUCTURA 1.1',
+            summary: 'El Ácido Desoxirribonucleico (ADN) es la molécula que almacena toda la información genética de los seres vivos. Tiene forma de escalera de caracol.',
+            body: `
+              <p class="mb-3">Imagina una <strong>escalera de caracol microscópica</strong> girando suavemente hacia la derecha. Esa es la famosa estructura de <strong>doble hélice</strong> del ADN, descubierta en 1953 gracias al trabajo clave de Rosalind Franklin, James Watson y Francis Crick.</p>
+              <p class="mb-3">Los dos pasamanos laterales de esta escalera están formados por cadenas alternas de <strong>azúcar (desoxirribosa)</strong> y grupos <strong>fosfato</strong>. Los peldaños centrales son pares de bases nitrogenadas unidas entre sí.</p>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 my-4">
+                <div class="win95-outset p-3 bg-[#f3e8ff]">
+                  <div class="font-pixel text-[9px] text-purple-900 mb-1">📏 LONGITUD INCREÍBLE</div>
+                  <p class="text-xs">Si estiraras todo el ADN de <strong>una sola célula humana</strong>, mediría unos <strong>2 metros</strong> de largo, pero está empaquetado en un núcleo de apenas 6 micrómetros.</p>
+                </div>
+                <div class="win95-outset p-3 bg-[#e0fbfc]">
+                  <div class="font-pixel text-[9px] text-teal-900 mb-1">💾 CAPACIDAD DE DATOS</div>
+                  <p class="text-xs">1 solo gramo de ADN puede almacenar hasta <strong>215 petabytes</strong> (215 millones de gigabytes) de información digital durante miles de años.</p>
+                </div>
+              </div>
+            `,
+            fact: 'Compartes aproximadamente el 99,9% de tu secuencia de ADN con cualquier otro ser humano del planeta.'
+          },
+          {
+            id: 'nucleotidos',
+            icon: '🧱',
+            title: 'Los Nucleótidos',
+            subtitle: 'Los ladrillos básicos del código',
+            badge: 'ESTRUCTURA 1.2',
+            summary: 'Cada unidad individual que forma la cadena de ADN se llama nucleótido y consta de tres piezas fundamentales.',
+            body: `
+              <p class="mb-3">Al igual que un archivo digital está hecho de bits (0 y 1), el ADN está construido con piezas llamadas <strong>nucleótidos</strong>. Cada nucleótido tiene exactamente 3 componentes:</p>
+              <ul class="list-disc pl-5 space-y-2 mb-4 text-sm">
+                <li><strong>1. Grupo Fosfato:</strong> Conecta un nucleótido con el siguiente, dando carga negativa a la molécula.</li>
+                <li><strong>2. Azúcar Desoxirribosa:</strong> Un anillo de 5 carbonos que actúa como ancla estructural (de ahí viene la "D" de ADN).</li>
+                <li><strong>3. Base Nitrogenada:</strong> La parte variable que lleva la información genética (A, T, C o G).</li>
+              </ul>
+              <div class="win95-inset p-3 bg-[#10002b] text-cyan-300 font-vt text-lg">
+                [FOSFATO] ── [DESOXIRRIBOSA] ═══ [BASE NITROGENADA (A, T, C, G)]
+              </div>
+            `,
+            fact: 'La diferencia entre el ADN y el ARN es que el ARN usa azúcar ribosa (con un oxígeno extra) y Uracilo (U) en lugar de Timina.'
+          },
+          {
+            id: 'cromosomas',
+            icon: '📦',
+            title: 'Cromosomas y Genoma',
+            subtitle: 'Cómo se comprime el archivo',
+            badge: 'ESTRUCTURA 1.3',
+            summary: 'Para caber dentro del núcleo celular, el ADN se enrolla alrededor de proteínas llamadas histonas formando cromosomas.',
+            body: `
+              <p class="mb-3">Meter 2 metros de hilo en una esfera microscópica sin que se enrede es una obra maestra de ingeniería biológica:</p>
+              <p class="mb-3">El ADN se enrolla como un carrete alrededor de unas proteínas llamadas <strong>histonas</strong>, formando una fibra llamada <strong>cromatina</strong>. Cuando la célula va a dividirse, esta fibra se compacta al máximo formando los <strong>cromosomas</strong>.</p>
+              <div class="win95-outset p-3 bg-white">
+                <div class="font-bold text-xs text-purple-900 mb-1">📊 Jerarquía de Compresión:</div>
+                <div class="text-xs font-mono bg-gray-100 p-2 border border-gray-400">
+                  Doble Hélice (2 nm) ➔ Nucleosoma (11 nm) ➔ Cromatina (30 nm) ➔ Cromosoma (1.400 nm)
+                </div>
+              </div>
+            `,
+            fact: 'Los seres humanos tenemos 46 cromosomas organizados en 23 pares (23 heredados de la madre y 23 del padre).'
+          },
+          {
+            id: 'historia',
+            icon: '📜',
+            title: 'Historia: Foto 51',
+            subtitle: 'El descubrimiento de 1953',
+            badge: 'HISTORIA 1.4',
+            summary: 'La difracción de rayos X de Rosalind Franklin reveló la geometría helicoidal que cambió la medicina para siempre.',
+            body: `
+              <p class="mb-3">En 1952, la química y cristalógrafa <strong>Rosalind Franklin</strong> junto a Raymond Gosling obtuvieron la célebre <strong>Fotografía 51</strong> mediante difracción de rayos X. La forma de "X" oscura en la placa demostró matemáticamente que el ADN era una hélice de dos hebras con los fosfatos hacia el exterior.</p>
+              <p class="mb-3">En 1953, <strong>James Watson y Francis Crick</strong> ensamblaron el modelo tridimensional correcto basándose en estos datos y en las reglas de proporcionalidad química descubiertas por <strong>Erwin Chargaff</strong>.</p>
+            `,
+            fact: 'El ADN fue aislado por primera vez en 1869 por Friedrich Miescher a partir de glóbulos blancos, llamándolo "nucleína".'
+          }
+        ]
+      },
+
+      'bases': {
+        title: '🧪 02_BASES_NITROGENADAS',
+        items: [
+          {
+            id: 'regla-chargaff',
+            icon: '🔗',
+            title: 'Emparejamiento A-T / C-G',
+            subtitle: 'La complementariedad perfecta',
+            badge: 'CÓDIGO 2.1',
+            summary: 'Las bases siempre se unen en parejas específicas mediante puentes de hidrógeno: Adenina con Timina y Citosina con Guanina.',
+            body: `
+              <p class="mb-3">El secreto que permite que el ADN se copie sin errores es la <strong>complementariedad de bases</strong>. No se unen al azar; encajan como piezas de puzzle químicas:</p>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 my-3">
+                <div class="win95-outset p-3 bg-pink-100 border-pink-600">
+                  <div class="font-pixel text-[10px] text-pink-800 mb-1">A ══ T (2 Puentes H)</div>
+                  <p class="text-xs"><strong>Adenina (A)</strong> siempre se empareja con <strong>Timina (T)</strong> mediante <strong>2 puentes de hidrógeno</strong>.</p>
+                </div>
+                <div class="win95-outset p-3 bg-cyan-100 border-cyan-600">
+                  <div class="font-pixel text-[10px] text-cyan-900 mb-1">C ≡≡ G (3 Puentes H)</div>
+                  <p class="text-xs"><strong>Citosina (C)</strong> siempre se empareja con <strong>Guanina (G)</strong> mediante <strong>3 puentes de hidrógeno</strong> (unión más fuerte).</p>
+                </div>
+              </div>
+              <p class="text-xs text-gray-700">Gracias a esta regla, si conoces la secuencia de una hebra (ej. <code>A-T-G-C</code>), sabes automáticamente que la hebra opuesta es <code>T-A-C-G</code>.</p>
+            `,
+            fact: 'Las regiones de ADN ricas en C-G requieren más temperatura para separarse porque tienen 3 puentes de hidrógeno en vez de 2.'
+          },
+          {
+            id: 'adenina-guanina',
+            icon: '🟣',
+            title: 'Purinas: Adenina y Guanina',
+            subtitle: 'Bases de doble anillo',
+            badge: 'CÓDIGO 2.2',
+            summary: 'La Adenina (A) y la Guanina (G) pertenecen a la familia de las purinas, caracterizadas por tener una estructura de dos anillos.',
+            body: `
+              <p class="mb-3">Químicamente, las 4 bases se dividen en dos grupos según su tamaño:</p>
+              <p class="mb-3">Las <strong>Purinas (A y G)</strong> tienen <strong>dos anillos</strong> fusionados de carbono y nitrógeno. Son moléculas más grandes y siempre se unen a una pirimidina (de un solo anillo) para que el ancho de la doble hélice se mantenga constante en <strong>2 nanómetros</strong> en toda su longitud.</p>
+              <div class="win95-inset p-3 bg-purple-950 text-purple-200 text-xs">
+                <strong>Dato Bioquímico:</strong> La Adenina también forma parte del <strong>ATP</strong> (Adenosín Trifosfato), la moneda energética que alimenta todas tus células.
+              </div>
+            `,
+            fact: 'Si dos purinas intentaran emparejarse entre sí, la doble hélice se abultaría y deformaría.'
+          },
+          {
+            id: 'timina-citosina',
+            icon: '🩵',
+            title: 'Pirimidinas: Timina y Citosina',
+            subtitle: 'Bases de un solo anillo',
+            badge: 'CÓDIGO 2.3',
+            summary: 'La Timina (T) y la Citosina (C) tienen un único anillo hexagonal y completan el alfabeto genético.',
+            body: `
+              <p class="mb-3">Las <strong>Pirimidinas (T y C)</strong> poseen un <strong>único anillo</strong> aromático de 6 átomos.</p>
+              <ul class="list-disc pl-5 space-y-2 text-sm mb-3">
+                <li><strong>Timina (T):</strong> Exclusiva del ADN. Protege el mensaje genético frente a mutaciones espontáneas por desaminación.</li>
+                <li><strong>Citosina (C):</strong> Presente tanto en ADN como en ARN. Además, puede recibir marcas químicas (<em>metilación</em>) para encender o apagar genes sin cambiar la secuencia (epigenética).</li>
+              </ul>
+            `,
+            fact: 'La luz ultravioleta del sol puede hacer que dos Timinas vecinas se peguen formando un "dímero de timina", causa principal del daño solar en la piel.'
+          }
+        ]
+      },
+
+      'replicacion': {
+        title: '💾 03_REPLICACION_CELULAR',
+        items: [
+          {
+            id: 'semiconservativa',
+            icon: '🧬',
+            title: 'Modelo Semiconservativo',
+            subtitle: 'Cada copia guarda una hebra original',
+            badge: 'PROCESO 3.1',
+            summary: 'Antes de que una célula se divida, duplica su ADN usando cada hebra vieja como molde para fabricar una nueva.',
+            body: `
+              <p class="mb-3">Cuando una célula se divide para regenerar tejido o crecer, necesita entregar una copia idéntica de su manual de instrucciones a cada célula hija.</p>
+              <p class="mb-3">Este proceso se llama <strong>replicación semiconservativa</strong>: las dos hebras originales se separan como una cremallera, y sobre cada una se construye una hebra nueva complementaria. Así, cada doble hélice resultante tiene <strong>50% ADN antiguo y 50% ADN recién sintetizado</strong>.</p>
+              <div class="win95-outset p-3 bg-pink-50 text-xs">
+                <strong>Velocidad de vértigo:</strong> En humanos, las enzimas copian unos <strong>50 nucleótidos por segundo</strong> en múltiples puntos a la vez, completando los 3.200 millones de pares en unas pocas horas.
+              </div>
+            `,
+            fact: 'El experimento de Meselson y Stahl en 1958 demostró este mecanismo usando isótopos pesados de nitrógeno.'
+          },
+          {
+            id: 'enzimas',
+            icon: '🛠️',
+            title: 'Las Enzimas Obreras',
+            subtitle: 'Helicasa, Polimerasa y Ligasa',
+            badge: 'PROCESO 3.2',
+            summary: 'Un equipo de máquinas moleculares abre, copia, corrige y sella el ADN con una precisión casi perfecta.',
+            body: `
+              <p class="mb-3">La replicación es ejecutada por enzimas especializadas que trabajan en la llamada <strong>horquilla de replicación</strong>:</p>
+              <div class="space-y-2 text-xs">
+                <div class="win95-outset p-2 bg-white">
+                  <strong class="text-purple-800">1. ADN Helicasa (La Cremallera):</strong> Rompe los puentes de hidrógeno entre las bases, desenrollando y separando las dos hebras.
+                </div>
+                <div class="win95-outset p-2 bg-white">
+                  <strong class="text-pink-700">2. ADN Polimerasa (La Constructora):</strong> Lee la hebra molde y coloca los nuevos nucleótidos complementarios. Además, ¡tiene función "retroceso" para corregir errores!
+                </div>
+                <div class="win95-outset p-2 bg-white">
+                  <strong class="text-teal-800">3. ADN Ligasa (La Soldadora):</strong> Une los fragmentos de la hebra rezagada (fragmentos de Okazaki) dejando una cadena continua.
+                </div>
+              </div>
+            `,
+            fact: 'La ADN Polimerasa comete apenas 1 error cada 10.000 millones de nucleótidos gracias a su sistema de autocorrección.'
+          }
+        ]
+      },
+
+      'sintesis': {
+        title: '⚙️ 04_SINTESIS_DE_PROTEINAS',
+        items: [
+          {
+            id: 'dogma-central',
+            icon: '📡',
+            title: 'El Dogma Central',
+            subtitle: 'ADN ➔ ARN ➔ Proteína',
+            badge: 'FLUJO 4.1',
+            summary: 'El ADN nunca sale del núcleo celular. Envía copias temporales en forma de ARN mensajero hacia los ribosomas.',
+            body: `
+              <p class="mb-3">El ADN es tan valioso que permanece protegido dentro del núcleo celular como un libro antiguo en una caja fuerte. Para fabricar las proteínas que hacen funcionar tu cuerpo, la célula sigue dos pasos:</p>
+              <div class="win95-inset p-3 bg-[#10002b] text-center my-3">
+                <span class="font-pixel text-[10px] sm:text-xs text-cyan-300">ADN</span>
+                <span class="text-pink-400 font-bold mx-2">──(Transcripción)──▶</span>
+                <span class="font-pixel text-[10px] sm:text-xs text-yellow-300">ARNm</span>
+                <span class="text-pink-400 font-bold mx-2">──(Traducción)──▶</span>
+                <span class="font-pixel text-[10px] sm:text-xs text-green-400">PROTEÍNA</span>
+              </div>
+              <p class="text-sm">Las proteínas resultantes forman tus músculos (actina/miosina), transportan oxígeno (hemoglobina), defienden tu cuerpo (anticuerpos) y esculpen tu anatomía.</p>
+            `,
+            fact: 'Solo alrededor del 1,5% al 2% de todo nuestro ADN codifica directamente proteínas; el resto regula cuándo y dónde se activan los genes.'
+          },
+          {
+            id: 'codones',
+            icon: '🔤',
+            title: 'El Código Genético (Codones)',
+            subtitle: 'Palabras de 3 letras = 1 Aminoácido',
+            badge: 'FLUJO 4.2',
+            summary: 'Los ribosomas leen el ARN mensajero en grupos de tres bases llamados codones para ensamblar aminoácidos.',
+            body: `
+              <p class="mb-3">Como solo hay 4 letras (A, U, C, G) pero existen <strong>20 aminoácidos</strong> diferentes para construir proteínas, la naturaleza agrupa las bases de <strong>3 en 3</strong>. Cada triplete se llama <strong>codón</strong> (4³ = 64 combinaciones posibles).</p>
+              <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 text-xs my-3">
+                <div class="win95-outset p-2 bg-green-100"><strong>AUG:</strong> Codón de INICIO (Metionina)</div>
+                <div class="win95-outset p-2 bg-purple-100"><strong>UGG:</strong> Triptófano</div>
+                <div class="win95-outset p-2 bg-red-100"><strong>UAA / UAG / UGA:</strong> Codones de STOP</div>
+              </div>
+              <p class="text-xs text-gray-700">El código genético es prácticamente <strong>universal</strong>: el mismo codón significa el mismo aminoácido en una bacteria, en un árbol, en un delfín y en ti.</p>
+            `,
+            fact: 'El código genético es "degenerado" (redundante): varios codones distintos pueden codificar el mismo aminoácido, amortiguando el efecto de posibles mutaciones.'
+          }
+        ]
+      },
+
+      'lab': {
+        title: '🕹️ 05_LABORATORIO_INTERACTIVO',
+        items: [
+          {
+            id: 'simulador-3d',
+            icon: '🌀',
+            title: 'Visor Doble Hélice 3D',
+            subtitle: 'Simulación Vaporwave en tiempo real',
+            badge: 'INTERACTIVO 5.1',
+            isInteractive: 'helix3d'
+          },
+          {
+            id: 'constructor-adn',
+            icon: '🧪',
+            title: 'Secuenciador y Traductor',
+            subtitle: 'Construye cadenas y sintetiza aminoácidos',
+            badge: 'INTERACTIVO 5.2',
+            isInteractive: 'builder'
+          }
+        ]
+      }
+    };
+
+    // Estado de la aplicación
+    let currentCategory = 'que-es';
+    let currentItemId = 'doble-helice';
+    let helixAnimFrame = null;
+    let helixSpeed = 0.03;
+    let helixPaused = false;
+    let builderSequence = ['A', 'T', 'G', 'C', 'A', 'G'];
+
+    // Reloj en tiempo real Win95
+    function updateClock() {
+      const now = new Date();
+      const hours = String(now.getHours()).padStart(2, '0');
+      const mins = String(now.getMinutes()).padStart(2, '0');
+      const clockEl = document.getElementById('winClock');
+      if (clockEl) clockEl.textContent = `${hours}:${mins}`;
+    }
+    setInterval(updateClock, 1000);
+    updateClock();
+
+    // Seleccionar categoría desde el Rail Navigation
+    function selectCategory(catKey) {
+      currentCategory = catKey;
+      
+      // Actualizar estado visual de los botones cuadrados del Rail
+      document.querySelectorAll('.rail-btn').forEach(btn => btn.classList.remove('active-item'));
+      const activeRailBtn = document.getElementById(`rail-${catKey}`);
+      if (activeRailBtn) activeRailBtn.classList.add('active-item');
+
+      const categoryData = DNA_DATA[catKey];
+      document.getElementById('masterTitle').textContent = categoryData.title;
+      document.getElementById('masterCount').textContent = `${categoryData.items.length} ITEMS`;
+
+      // Renderizar lista del panel Master
+      const masterList = document.getElementById('masterList');
+      masterList.innerHTML = '';
+
+      categoryData.items.forEach((item, index) => {
+        const btn = document.createElement('button');
+        btn.id = `master-item-${item.id}`;
+        btn.className = 'btn-retro w-full text-left p-2 flex items-start gap-2.5';
+        btn.onclick = () => selectItem(item.id);
+        btn.innerHTML = `
+          <span class="text-lg shrink-0 mt-0.5">${item.icon}</span>
+          <div class="overflow-hidden">
+            <div class="font-bold text-xs truncate">${index + 1}. ${item.title}</div>
+            <div class="text-[11px] opacity-80 truncate">${item.subtitle}</div>
+          </div>
+        `;
+        masterList.appendChild(btn);
+      });
+
+      // Seleccionar automáticamente el primer elemento del Master
+      if (categoryData.items.length > 0) {
+        selectItem(categoryData.items[0].id);
+      }
+    }
+
+    // Seleccionar elemento del panel Master y renderizar Detail
+    function selectItem(itemId) {
+      currentItemId = itemId;
+
+      // Cancelar animación previa de canvas si existía
+      if (helixAnimFrame) {
+        cancelAnimationFrame(helixAnimFrame);
+        helixAnimFrame = null;
+      }
+
+      // Actualizar estado activo en Master
+      document.querySelectorAll('#masterList button').forEach(b => b.classList.remove('active-item'));
+      const activeMaster = document.getElementById(`master-item-${itemId}`);
+      if (activeMaster) activeMaster.classList.add('active-item');
+
+      const categoryData = DNA_DATA[currentCategory];
+      const item = categoryData.items.find(i => i.id === itemId);
+      if (!item) return;
+
+      document.getElementById('detailIcon').textContent = item.icon;
+      document.getElementById('detailHeaderTitle').textContent = item.title.toUpperCase();
+      document.getElementById('detailBadge').textContent = item.badge;
+      document.getElementById('statusBarText').textContent = `Viendo: ${categoryData.title} > ${item.title}`;
+
+      const detailContent = document.getElementById('detailContent');
+
+      // Si es una vista interactiva del Laboratorio 3D
+      if (item.isInteractive === 'helix3d') {
+        renderHelix3DView(detailContent);
+        return;
+      }
+      if (item.isInteractive === 'builder') {
+        renderBuilderView(detailContent);
+        return;
+      }
+
+      // Vista Divulgativa estándar con tarjeta Vaporwave + David de Miguel Ángel
+      detailContent.innerHTML = `
+        <div class="space-y-4">
+          <!-- Tarjeta Cabecera Estética Vaporwave + David con Parallax Interno -->
+          <div class="win95-inset-dark p-4 text-white flex flex-col sm:flex-row items-center gap-4 relative overflow-hidden">
+            <div class="david-parallax-frame shrink-0 w-24 h-24 rounded-none border-2 border-cyan-400 bg-gradient-to-b from-[#160430] via-[#2b0954] to-[#ff007f]/40 flex items-center justify-center shadow-lg">
+              <img src="${DAVID_IMG_URL}" referrerpolicy="no-referrer" alt="David de Miguel Ángel Holográfico" onerror="handleDavidImgError(this)" data-parallax-range="10" class="david-parallax-img david-vapor-anim drop-shadow-[0_0_8px_rgba(0,245,212,0.8)]" />
+            </div>
+            <div class="flex-1 text-center sm:text-left">
+              <div class="font-pixel text-[9px] text-pink-400 mb-1">RESUMEN_EJECUTIVO.TXT</div>
+              <h2 class="font-bold text-base sm:text-lg text-cyan-300 mb-1">${item.title}</h2>
+              <p class="text-xs sm:text-sm text-purple-100 leading-relaxed">${item.summary}</p>
+            </div>
+          </div>
+
+          <!-- Cuerpo Explicativo Divulgativo -->
+          <div class="text-xs sm:text-sm leading-relaxed text-gray-900">
+            ${item.body}
+          </div>
+
+          <!-- Cuadro de Dato Curioso Estilo Win95 -->
+          <div class="win95-outset p-3 bg-[#e0aaff]/30 flex items-start gap-3">
+            <span class="text-2xl shrink-0">💡</span>
+            <div>
+              <div class="font-pixel text-[9px] text-[#3c096c] mb-1">¿SABÍAS QUÉ? // DATO_CIENTÍFICO</div>
+              <p class="text-xs text-gray-900 font-medium">${item.fact}</p>
+            </div>
+          </div>
+
+          <!-- Botonera de Navegación Rápida al Laboratorio -->
+          <div class="pt-2 border-t border-gray-300 flex flex-wrap items-center justify-between gap-2">
+            <button onclick="openDavidModal()" class="btn-retro px-3 py-1.5 text-xs font-bold flex items-center gap-1.5">
+              <span>🏛️</span> <span>Inspeccionar Estatua David.png</span>
+            </button>
+            <button onclick="selectCategory('lab')" class="btn-retro px-3 py-1.5 text-xs font-bold flex items-center gap-1.5">
+              <span>🕹️</span> <span>Probar en Laboratorio 3D ➔</span>
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    // =================================================================
+    // VISTA INTERACTIVA 1: SIMULADOR DOBLE HÉLICE 3D VAPORWAVE EN CANVAS
+    // =================================================================
+    let helixState = {
+      rotY: 0.4,
+      rotX: 0.18,
+      zoom: 1.0,
+      autoRotate: true,
+      isDragging: false,
+      dragMoved: false,
+      lastMouseX: 0,
+      lastMouseY: 0,
+      hoveredNode: null,
+      selectedNode: null,
+      projectedObjects: [],
+      // Secuencia de 12 pares de bases (4 codones completos de 3 bases cada uno)
+      // Codón 1: T-A-C -> ARNm: A-U-G (Metionina - Inicio)
+      // Codón 2: T-T-T -> ARNm: A-A-A (Lisina)
+      // Codón 3: C-A-A -> ARNm: G-U-U (Valina)
+      // Codón 4: A-T-T -> ARNm: U-A-A (Stop / Terminación)
+      sequence: [
+        { left: 'T', right: 'A' },
+        { left: 'A', right: 'T' },
+        { left: 'C', right: 'G' },
+        { left: 'T', right: 'A' },
+        { left: 'T', right: 'A' },
+        { left: 'T', right: 'A' },
+        { left: 'C', right: 'G' },
+        { left: 'A', right: 'T' },
+        { left: 'A', right: 'T' },
+        { left: 'G', right: 'C' },
+        { left: 'G', right: 'C' },
+        { left: 'A', right: 'T' }
+      ]
+    };
+
+    const BASE_METADATA = {
+      'A': {
+        name: 'Adenina (A)',
+        type: 'Purina (Doble Anillo)',
+        pair: 'Timina (T)',
+        bonds: 2,
+        rna: 'U',
+        colorMain: '#ff007f',
+        colorLight: '#ff85c0',
+        colorDark: '#800040',
+        desc: 'Base nitrogenada purínica. Se une a la Timina mediante 2 puentes de hidrógeno y forma parte clave del ATP energético.'
+      },
+      'T': {
+        name: 'Timina (T)',
+        type: 'Pirimidina (Anillo Simple)',
+        pair: 'Adenina (A)',
+        bonds: 2,
+        rna: 'A',
+        colorMain: '#00f5d4',
+        colorLight: '#99ffee',
+        colorDark: '#006658',
+        desc: 'Base pirimidínica exclusiva del ADN (en el ARN se sustituye por Uracilo). Aporta estabilidad estructural frente a mutaciones.'
+      },
+      'C': {
+        name: 'Citosina (C)',
+        type: 'Pirimidina (Anillo Simple)',
+        pair: 'Guanina (G)',
+        bonds: 3,
+        rna: 'G',
+        colorMain: '#ffea00',
+        colorLight: '#fff799',
+        colorDark: '#807500',
+        desc: 'Base pirimidínica que forma 3 puentes de hidrógeno con la Guanina, creando un enlace de alta estabilidad térmica.'
+      },
+      'G': {
+        name: 'Guanina (G)',
+        type: 'Purina (Doble Anillo)',
+        pair: 'Citosina (C)',
+        bonds: 3,
+        rna: 'C',
+        colorMain: '#9d4edd',
+        colorLight: '#e0aaff',
+        colorDark: '#3c096c',
+        desc: 'Base purínica de doble anillo. Sus 3 enlaces con la Citosina refuerzan la doble hélice en regiones ricas en GC.'
+      },
+      'BACKBONE': {
+        name: 'Esqueleto Azúcar-Fosfato',
+        type: 'Desoxirribosa + Grupo Fosfato',
+        pair: 'Soporte Estructural Externo',
+        bonds: 0,
+        rna: 'Ribosa-Fosfato',
+        colorMain: '#ff9e00',
+        colorLight: '#ffe0a3',
+        colorDark: '#7a4900',
+        desc: 'Pasamanos exterior de la doble hélice. Alterna moléculas de azúcar desoxirribosa y grupos fosfato con carga negativa.'
+      }
+    };
+
+    const PROTEIN_CODON_DB = {
+      'AUG': { aa: 'Metionina (Met)', role: 'Proteína / Codón de INICIO', info: 'Es el aminoácido universal que arranca la síntesis de casi todas las proteínas humanas en el ribosoma.' },
+      'AAA': { aa: 'Lisina (Lys)', role: 'Aminoácido Esencial (Histonas / Colágeno)', info: 'Fundamental para construir colágeno, elastina y las proteínas histonas que empaquetan el ADN.' },
+      'AAG': { aa: 'Lisina (Lys)', role: 'Aminoácido Esencial (Enzimas y Tejidos)', info: 'Participa en la absorción de calcio y en la formación de anticuerpos y enzimas metabólicas.' },
+      'GUU': { aa: 'Valina (Val)', role: 'Proteína Muscular (Hemoglobina / Músculo)', info: 'Aminoácido ramificado esencial para la reparación del tejido muscular y el transporte de oxígeno en la hemoglobina.' },
+      'GUC': { aa: 'Valina (Val)', role: 'Proteína Muscular (Regeneración)', info: 'Mantiene el equilibrio de nitrógeno y aporta energía directa a las fibras musculares.' },
+      'GUA': { aa: 'Valina (Val)', role: 'Proteína Estructural', info: 'Componente clave en proteínas globulares hidrofóbicas.' },
+      'GUG': { aa: 'Valina (Val)', role: 'Proteína Estructural', info: 'En ocasiones especiales actúa como codón de inicio alternativo.' },
+      'CCU': { aa: 'Prolina (Pro)', role: 'Proteína Estructural (Colágeno)', info: 'Otorga rigidez y flexibilidad helicoidal al colágeno de la piel, tendones y vasos sanguíneos.' },
+      'CCC': { aa: 'Prolina (Pro)', role: 'Proteína Estructural (Colágeno)', info: 'Esencial para la arquitectura tridimensional de las fibras de tejido conectivo.' },
+      'CCA': { aa: 'Prolina (Pro)', role: 'Proteína Estructural', info: 'Permite giros cerrados en el plegamiento de proteínas.' },
+      'CCG': { aa: 'Prolina (Pro)', role: 'Proteína Estructural', info: 'Abundante en proteínas de matriz extracelular.' },
+      'UUU': { aa: 'Fenilalanina (Phe)', role: 'Precursor Neurotransmisores', info: 'Precursor de la tirosina, dopamina y adrenalina; esencial para el sistema nervioso.' },
+      'UGG': { aa: 'Triptófano (Trp)', role: 'Precursor Serotonina / Melatonina', info: 'Aminoácido esencial necesario para sintetizar serotonina (estado de ánimo) y melatonina (ciclo del sueño).' },
+      'CGU': { aa: 'Arginina (Arg)', role: 'Proteínas Histonas / Óxido Nítrico', info: 'Aminoácido cargado positivamente esencial para empaquetar el ADN en cromosomas y regular el flujo sanguíneo.' },
+      'CGC': { aa: 'Arginina (Arg)', role: 'Proteínas Histonas / Cicatrización', info: 'Participa en la división celular, la función inmunitaria y la liberación de hormonas.' },
+      'CGA': { aa: 'Arginina (Arg)', role: 'Proteína Estructural y Metabólica', info: 'Clave en el ciclo de la urea para eliminar el exceso de amoníaco del organismo.' },
+      'CGG': { aa: 'Arginina (Arg)', role: 'Proteína Estructural y Metabólica', info: 'Presente en proteínas de unión a ácidos nucleicos.' },
+      'UAA': { aa: 'STOP (Ocre)', role: 'Señal de TERMINACIÓN Proteica', info: 'Indica al ribosoma que la proteína está completa y debe liberarse al citoplasma.' },
+      'UAG': { aa: 'STOP (Ámbar)', role: 'Señal de TERMINACIÓN Proteica', info: 'Detiene la traducción genética y libera la cadena polipeptídica final.' },
+      'UGA': { aa: 'STOP (Ópalo)', role: 'Señal de TERMINACIÓN Proteica', info: 'Codón de parada que finaliza el ensamblaje de la proteína.' }
+    };
+
+    function decodeCodonInfo(codonIndex, strand) {
+      const startIdx = codonIndex * 3;
+      const rnaMap = { 'A': 'U', 'T': 'A', 'C': 'G', 'G': 'C' };
+      const dnaTriplet = [0, 1, 2].map(offset => {
+        const pair = helixState.sequence[startIdx + offset];
+        return strand === 'right' ? pair.right : pair.left;
+      });
+      const rnaTriplet = dnaTriplet.map(b => rnaMap[b]).join('');
+      const found = PROTEIN_CODON_DB[rnaTriplet] || {
+        aa: `Polipéptido [${rnaTriplet}]`,
+        role: 'Proteína Funcional Celular',
+        info: `El codón de ARNm ${rnaTriplet} (transcrito desde ADN ${dnaTriplet.join('-')}) ensambla un aminoácido específico en la cadena proteica.`
+      };
+      return {
+        codonNumber: codonIndex + 1,
+        dnaTriplet: dnaTriplet.join('-'),
+        rnaTriplet,
+        ...found
+      };
+    }
+
+    function renderHelix3DView(container) {
+      container.innerHTML = `
+        <div class="flex flex-col h-full space-y-2.5">
+          <!-- Barra superior de controles 3D -->
+          <div class="flex flex-wrap items-center justify-between gap-2 bg-[#efe3ff] p-2 border border-purple-300">
+            <div>
+              <h2 class="font-bold text-xs sm:text-sm text-purple-950 flex items-center gap-1.5">
+                <span>🌀</span> <span>Simulador 3D Interactivo (Arrastra 360° • Pulsa cada bola)</span>
+              </h2>
+              <p class="text-[11px] text-gray-700">Haz clic en cualquier <strong>esfera 3D</strong> para inspeccionar su base, el codón y la proteína que codifica.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-1">
+              <button onclick="toggleHelixPause()" id="pauseHelixBtn" class="btn-retro px-2.5 py-1 text-xs font-bold">⏸ Pausar</button>
+              <button onclick="adjustHelixZoom(0.15)" class="btn-retro px-2 py-1 text-xs font-bold" title="Acercar">🔍+</button>
+              <button onclick="adjustHelixZoom(-0.15)" class="btn-retro px-2 py-1 text-xs font-bold" title="Alejar">🔍-</button>
+              <button onclick="resetHelixCamera()" class="btn-retro px-2 py-1 text-xs font-bold" title="Centrar Cámara">🎯 Reset</button>
+            </div>
+          </div>
+
+          <!-- Área dividida: Canvas 3D + Ficha Inspectora de Bola / Proteína -->
+          <div class="flex-1 flex flex-col xl:flex-row gap-2.5 min-h-[300px] overflow-hidden">
+            
+            <!-- Lienzo 3D con perspectiva real y barritas cilíndricas -->
+            <div id="helixCanvasWrapper" class="win95-inset-dark flex-1 min-h-[250px] relative overflow-hidden cursor-grab active:cursor-grabbing">
+              <canvas id="dnaCanvas" class="w-full h-full block"></canvas>
+              
+              <!-- Leyenda flotante Vaporwave -->
+              <div class="absolute top-2 left-2 bg-black/75 border border-pink-500 px-2 py-1 text-[10px] font-vt text-cyan-300 pointer-events-none">
+                <span class="text-pink-400 font-bold">● A</span>=<span class="text-teal-300 font-bold">T</span> (2 enlaces) &nbsp;|&nbsp; 
+                <span class="text-yellow-300 font-bold">● C</span>≡<span class="text-purple-400 font-bold">G</span> (3 enlaces) &nbsp;|&nbsp;
+                <span class="text-amber-400 font-bold">● Esqueleto</span>
+              </div>
+
+              <div class="absolute bottom-2 left-2 bg-black/75 border border-cyan-400 px-2 py-0.5 text-[11px] font-vt text-white pointer-events-none">
+                🖱️ Arrastra para rotar • Rueda para Zoom • Clic en bola = Ver Proteína
+              </div>
+            </div>
+
+            <!-- Panel Inspector Win95 al pulsar cada bola -->
+            <div id="nodeInspectorPanel" class="win95-outset w-full xl:w-80 p-2.5 bg-[#f4ebff] flex flex-col justify-between shrink-0 overflow-y-auto">
+              <!-- Se actualiza dinámicamente al pulsar cualquier esfera -->
+            </div>
+
+          </div>
+        </div>
+      `;
+
+      // Seleccionar por defecto la bola 0 (Adenina del primer codón) para mostrar info rica desde el inicio
+      if (!helixState.selectedNode) {
+        helixState.selectedNode = { pairIndex: 0, side: 'right', kind: 'base' };
+      }
+      updateNodeInspector();
+      startHelixCanvas();
+    }
+
+    function toggleHelixPause() {
+      helixState.autoRotate = !helixState.autoRotate;
+      const btn = document.getElementById('pauseHelixBtn');
+      if (btn) btn.textContent = helixState.autoRotate ? '⏸ Pausar' : '▶ Girar';
+    }
+
+    function adjustHelixZoom(delta) {
+      helixState.zoom = Math.max(0.65, Math.min(1.65, helixState.zoom + delta));
+    }
+
+    function resetHelixCamera() {
+      helixState.rotY = 0.4;
+      helixState.rotX = 0.18;
+      helixState.zoom = 1.0;
+      helixState.autoRotate = true;
+      const btn = document.getElementById('pauseHelixBtn');
+      if (btn) btn.textContent = '⏸ Pausar';
+      showToast('Cámara 3D centrada 🎯');
+    }
+
+    function mutateSelectedBase(newBase) {
+      if (!helixState.selectedNode || helixState.selectedNode.kind !== 'base') return;
+      const { pairIndex, side } = helixState.selectedNode;
+      const complement = { 'A': 'T', 'T': 'A', 'C': 'G', 'G': 'C' };
+      if (side === 'left') {
+        helixState.sequence[pairIndex].left = newBase;
+        helixState.sequence[pairIndex].right = complement[newBase];
+      } else {
+        helixState.sequence[pairIndex].right = newBase;
+        helixState.sequence[pairIndex].left = complement[newBase];
+      }
+      updateNodeInspector();
+      updateLiveCodonStrip();
+      showToast(`Mutación aplicada en par #${pairIndex + 1}: ${newBase}-${complement[newBase]} 🧬`);
+    }
+
+    function updateLiveCodonStrip() {
+      const strip = document.getElementById('liveCodonStrip');
+      if (!strip) return;
+      const rnaMap = { 'A': 'U', 'T': 'A', 'C': 'G', 'G': 'C' };
+      const codonsHtml = [0, 1, 2, 3].map(cIdx => {
+        const info = decodeCodonInfo(cIdx, 'right');
+        const isSelectedCodon = helixState.selectedNode && Math.floor(helixState.selectedNode.pairIndex / 3) === cIdx;
+        return `
+          <button onclick="selectCodonFirstNode(${cIdx})" class="btn-retro px-2 py-1 text-left flex-1 min-w-[115px] ${isSelectedCodon ? 'active-item' : ''}">
+            <div class="font-pixel text-[7px] opacity-80">CODÓN #${cIdx + 1} (${info.dnaTriplet})</div>
+            <div class="text-[11px] font-bold truncate">ARNm ${info.rnaTriplet} ➔ ${info.aa.split(' ')[0]}</div>
+          </button>
+        `;
+      }).join('');
+      strip.innerHTML = codonsHtml;
+    }
+
+    function selectCodonFirstNode(codonIdx) {
+      helixState.selectedNode = { pairIndex: codonIdx * 3, side: 'right', kind: 'base' };
+      updateNodeInspector();
+      updateLiveCodonStrip();
+    }
+
+    function updateNodeInspector() {
+      const panel = document.getElementById('nodeInspectorPanel');
+      const sel = helixState.selectedNode;
+      if (!panel || !sel) return;
+
+      const pair = helixState.sequence[sel.pairIndex];
+      const codonIndex = Math.floor(sel.pairIndex / 3);
+      const posInCodon = (sel.pairIndex % 3) + 1;
+      const strandForCodon = sel.side === 'backbone-right' ? 'right' : (sel.side === 'backbone-left' ? 'left' : sel.side);
+      const proteinInfo = decodeCodonInfo(codonIndex, strandForCodon);
+
+      let baseCode = 'BACKBONE';
+      if (sel.kind === 'base') {
+        baseCode = sel.side === 'left' ? pair.left : pair.right;
+      }
+      const meta = BASE_METADATA[baseCode];
+
+      panel.innerHTML = `
+        <div class="space-y-2.5">
+          <!-- Cabecera de la bola seleccionada -->
+          <div class="bg-[#10002b] text-white p-2 border-l-4" style="border-color: ${meta.colorMain}">
+            <div class="flex items-center justify-between">
+              <span class="font-pixel text-[8px] text-cyan-300">ESFERA #${sel.pairIndex + 1} (${sel.side.toUpperCase()})</span>
+              <span class="font-vt text-xs bg-pink-600 px-1.5">CODÓN #${proteinInfo.codonNumber}</span>
+            </div>
+            <div class="font-bold text-sm mt-0.5 flex items-center gap-2">
+              <span class="inline-block w-3.5 h-3.5 rounded-full border border-white" style="background:${meta.colorMain}"></span>
+              <span>${meta.name}</span>
+            </div>
+            <div class="text-[11px] text-purple-200">${meta.type}</div>
+          </div>
+
+          <!-- Tarjeta de PROTEÍNA / AMINOÁCIDO que codifica esta bola -->
+          <div class="win95-inset p-2.5 bg-white space-y-1.5">
+            <div class="font-pixel text-[8px] text-purple-900">🧬 PROTEÍNA / AMINOÁCIDO CODIFICADO:</div>
+            <div class="text-sm font-bold text-pink-700">${proteinInfo.aa}</div>
+            <div class="text-[11px] font-semibold text-teal-900 bg-teal-50 px-1.5 py-0.5 border border-teal-300">
+              ${proteinInfo.role}
+            </div>
+            <div class="text-[11px] text-gray-800 leading-snug">
+              ${proteinInfo.info}
+            </div>
+            <div class="text-[10px] font-mono bg-gray-100 p-1.5 border border-gray-300 text-gray-800">
+              Posición ${posInCodon}/3 del triplete:<br/>
+              ADN: <strong>${proteinInfo.dnaTriplet}</strong> ➔ ARNm: <strong class="text-purple-800">${proteinInfo.rnaTriplet}</strong>
+            </div>
+          </div>
+
+          <!-- Detalle químico de la bola -->
+          <div class="text-[11px] text-gray-800 bg-purple-100/70 p-2 border border-purple-300 leading-snug">
+            <strong>Química de la bola:</strong> ${meta.desc}
+            ${sel.kind === 'base' ? `<br/><strong>Enlace 3D:</strong> ${meta.bonds} puentes de H con <strong>${meta.pair}</strong>.` : ''}
+          </div>
+
+          <!-- Mutador rápido en tiempo real si es una base -->
+          ${sel.kind === 'base' ? `
+            <div class="pt-1 border-t border-gray-400">
+              <div class="font-pixel text-[8px] text-gray-700 mb-1">MUTAR ESTA BOLA EN VIVO:</div>
+              <div class="grid grid-cols-4 gap-1">
+                ${['A', 'T', 'C', 'G'].map(b => `
+                  <button onclick="mutateSelectedBase('${b}')" class="btn-retro py-1 text-xs font-bold ${baseCode === b ? 'active-item' : ''}">
+                    ${b}
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+          ` : ''}
+        </div>
+      `;
+    }
+
+    // Función auxiliar para proyectar coordenadas 3D (x, y, z) a 2D con cámara orbital
+    function project3D(x, y, z, width, height) {
+      // Rotación alrededor del eje Y
+      const cosY = Math.cos(helixState.rotY);
+      const sinY = Math.sin(helixState.rotY);
+      let x1 = x * cosY - z * sinY;
+      let z1 = z * cosY + x * sinY;
+
+      // Rotación alrededor del eje X (inclinación 3D)
+      const cosX = Math.cos(helixState.rotX);
+      const sinX = Math.sin(helixState.rotX);
+      let y2 = y * cosX - z1 * sinX;
+      let z2 = z1 * cosX + y * sinX;
+
+      // Perspectiva focal
+      const fov = 460 * helixState.zoom;
+      const viewerDist = 520;
+      const scale = fov / (viewerDist + z2);
+
+      return {
+        x: width / 2 + x1 * scale,
+        y: height / 2 + y2 * scale,
+        z: z2,
+        scale
+      };
+    }
+
+    // Dibuja una barrita cilíndrica 3D con sombreado y puentes de hidrógeno
+    function draw3DBar(ctx, p1, p2, color1, color2, bondsCount, isHighlighted) {
+      const avgScale = (p1.scale + p2.scale) / 2;
+      const barThickness = Math.max(8, 14 * avgScale);
+
+      const dx = p2.x - p1.x;
+      const dy = p2.y - p1.y;
+      const len = Math.hypot(dx, dy);
+      if (len < 2) return;
+
+      // Vector unitario y perpendicular para volumen cilíndrico 3D
+      const ux = dx / len;
+      const uy = dy / len;
+      const nx = -uy;
+      const ny = ux;
+
+      // Punto medio con pequeña separación para los puentes de hidrógeno centrales
+      const gapHalf = Math.min(len * 0.09, 7 * avgScale);
+      const midX = (p1.x + p2.x) / 2;
+      const midY = (p1.y + p2.y) / 2;
+
+      const leftEndX = midX - ux * gapHalf;
+      const leftEndY = midY - uy * gapHalf;
+      const rightStartX = midX + ux * gapHalf;
+      const rightStartY = midY + uy * gapHalf;
+
+      // Función auxiliar para dibujar cada semicilindro 3D con contorno y brillo
+      function renderCylinderSegment(xStart, yStart, xEnd, yEnd, baseColor) {
+        const halfThick = barThickness / 2;
+
+        // Gradiente perpendicular al eje de la barra para simular redondez 3D
+        const cylGrad = ctx.createLinearGradient(
+          xStart + nx * halfThick, yStart + ny * halfThick,
+          xStart - nx * halfThick, yStart - ny * halfThick
+        );
+        cylGrad.addColorStop(0, '#ffffff');
+        cylGrad.addColorStop(0.28, baseColor);
+        cylGrad.addColorStop(0.75, baseColor);
+        cylGrad.addColorStop(1, '#10002b');
+
+        ctx.save();
+        ctx.beginPath();
+        ctx.moveTo(xStart + nx * halfThick, yStart + ny * halfThick);
+        ctx.lineTo(xEnd + nx * halfThick, yEnd + ny * halfThick);
+        ctx.lineTo(xEnd - nx * halfThick, yEnd - ny * halfThick);
+        ctx.lineTo(xStart - nx * halfThick, yStart - ny * halfThick);
+        ctx.closePath();
+
+        ctx.fillStyle = cylGrad;
+        ctx.fill();
+
+        // Contorno nítido para máxima visibilidad sobre el fondo
+        ctx.lineWidth = isHighlighted ? 2.2 : 1.4;
+        ctx.strokeStyle = isHighlighted ? '#00f5d4' : '#10002b';
+        ctx.stroke();
+
+        // Tapa 3D en el extremo interior hacia los puentes de hidrógeno
+        ctx.beginPath();
+        ctx.ellipse(xEnd, yEnd, halfThick * 0.45, halfThick, Math.atan2(dy, dx), 0, Math.PI * 2);
+        ctx.fillStyle = baseColor;
+        ctx.fill();
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      renderCylinderSegment(p1.x, p1.y, leftEndX, leftEndY, color1);
+      renderCylinderSegment(rightStartX, rightStartY, p2.x, p2.y, color2);
+
+      // Puentes de Hidrógeno 3D luminosos en el centro de la barra
+      ctx.save();
+      const offsets = bondsCount === 3 ? [-0.34, 0, 0.34] : [-0.22, 0.22];
+      offsets.forEach(off => {
+        const ox = nx * barThickness * off;
+        const oy = ny * barThickness * off;
+        ctx.beginPath();
+        ctx.moveTo(leftEndX + ox, leftEndY + oy);
+        ctx.lineTo(rightStartX + ox, rightStartY + oy);
+        ctx.strokeStyle = isHighlighted ? '#ffffff' : '#00f5d4';
+        ctx.lineWidth = Math.max(2, 3 * avgScale);
+        ctx.lineCap = 'round';
+        ctx.stroke();
+      });
+      ctx.restore();
+    }
+
+    // Dibuja una esfera 3D con gradiente radial especular, etiqueta y aura de selección
+    function draw3DSphere(ctx, node) {
+      const { x, y, radius, meta, label, isSelected, isHovered } = node;
+
+      ctx.save();
+
+      // Aura neón si está seleccionada o bajo el ratón
+      if (isSelected || isHovered) {
+        ctx.beginPath();
+        ctx.arc(x, y, radius + (isSelected ? 7 : 5), 0, Math.PI * 2);
+        ctx.fillStyle = isSelected ? 'rgba(0, 245, 212, 0.35)' : 'rgba(255, 0, 127, 0.35)';
+        ctx.fill();
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = isSelected ? '#00f5d4' : '#ffffff';
+        ctx.stroke();
+      }
+
+      // Gradiente radial 3D (luz desde arriba-izquierda)
+      const grad = ctx.createRadialGradient(
+        x - radius * 0.35, y - radius * 0.35, radius * 0.1,
+        x, y, radius
+      );
+      grad.addColorStop(0, meta.colorLight);
+      grad.addColorStop(0.55, meta.colorMain);
+      grad.addColorStop(1, meta.colorDark);
+
+      ctx.beginPath();
+      ctx.arc(x, y, radius, 0, Math.PI * 2);
+      ctx.fillStyle = grad;
+      ctx.fill();
+
+      ctx.lineWidth = isSelected ? 2.5 : 1.5;
+      ctx.strokeStyle = isSelected ? '#ffffff' : '#10002b';
+      ctx.stroke();
+
+      // Letra de la base dentro de la esfera
+      if (label && radius > 7) {
+        ctx.fillStyle = '#10002b';
+        ctx.font = `bold ${Math.max(9, Math.round(radius * 0.95))}px "Space Mono", monospace`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(label, x, y + 0.5);
+      }
+
+      ctx.restore();
+    }
+
+    function startHelixCanvas() {
+      const wrapper = document.getElementById('helixCanvasWrapper');
+      const canvas = document.getElementById('dnaCanvas');
+      if (!wrapper || !canvas) return;
+
+      const ctx = canvas.getContext('2d');
+
+      function resize() {
+        if (!wrapper || !canvas) return;
+        const rect = wrapper.getBoundingClientRect();
+        canvas.width = Math.max(320, Math.floor(rect.width || wrapper.clientWidth));
+        canvas.height = Math.max(260, Math.floor(rect.height || wrapper.clientHeight));
+      }
+      resize();
+      if (typeof ResizeObserver !== 'undefined') {
+        const ro = new ResizeObserver(() => resize());
+        ro.observe(wrapper);
+      }
+      window.addEventListener('resize', resize);
+
+      // Interacción de Ratón y Táctil: Rotar 360°, Hover y Clic en Esferas 3D
+      canvas.onmousedown = (e) => {
+        helixState.isDragging = true;
+        helixState.dragMoved = false;
+        helixState.lastMouseX = e.clientX;
+        helixState.lastMouseY = e.clientY;
+      };
+
+      window.addEventListener('mouseup', () => {
+        helixState.isDragging = false;
+      });
+
+      canvas.onmousemove = (e) => {
+        const rect = canvas.getBoundingClientRect();
+        const mx = e.clientX - rect.left;
+        const my = e.clientY - rect.top;
+
+        if (helixState.isDragging) {
+          const dx = e.clientX - helixState.lastMouseX;
+          const dy = e.clientY - helixState.lastMouseY;
+          if (Math.abs(dx) > 2 || Math.abs(dy) > 2) {
+            helixState.dragMoved = true;
+          }
+          helixState.rotY += dx * 0.012;
+          helixState.rotX = Math.max(-1.1, Math.min(1.1, helixState.rotX + dy * 0.01));
+          helixState.lastMouseX = e.clientX;
+          helixState.lastMouseY = e.clientY;
+          return;
+        }
+
+        // Hit-testing de hover sobre esferas proyectadas (de delante hacia atrás)
+        let found = null;
+        for (let i = helixState.projectedObjects.length - 1; i >= 0; i--) {
+          const obj = helixState.projectedObjects[i];
+          if (obj.type === 'sphere') {
+            const dist = Math.hypot(mx - obj.x, my - obj.y);
+            if (dist <= obj.radius + 4) {
+              found = obj;
+              break;
+            }
+          }
+        }
+        helixState.hoveredNode = found;
+        canvas.style.cursor = found ? 'pointer' : (helixState.isDragging ? 'grabbing' : 'grab');
+      };
+
+      canvas.onclick = (e) => {
+        if (helixState.dragMoved) return; // Ignorar si estaba arrastrando para girar
+        const rect = canvas.getBoundingClientRect();
+        const mx = e.clientX - rect.left;
+        const my = e.clientY - rect.top;
+
+        for (let i = helixState.projectedObjects.length - 1; i >= 0; i--) {
+          const obj = helixState.projectedObjects[i];
+          if (obj.type === 'sphere') {
+            const dist = Math.hypot(mx - obj.x, my - obj.y);
+            if (dist <= obj.radius + 5) {
+              helixState.selectedNode = {
+                pairIndex: obj.pairIndex,
+                side: obj.side,
+                kind: obj.kind
+              };
+              updateNodeInspector();
+              updateLiveCodonStrip();
+              break;
+            }
+          }
+        }
+      };
+
+      canvas.onwheel = (e) => {
+        e.preventDefault();
+        adjustHelixZoom(e.deltaY < 0 ? 0.08 : -0.08);
+      };
+
+      // Soporte táctil para móviles/tablets
+      canvas.ontouchstart = (e) => {
+        if (e.touches.length === 1) {
+          helixState.isDragging = true;
+          helixState.dragMoved = false;
+          helixState.lastMouseX = e.touches[0].clientX;
+          helixState.lastMouseY = e.touches[0].clientY;
+        }
+      };
+
+      canvas.ontouchmove = (e) => {
+        if (helixState.isDragging && e.touches.length === 1) {
+          const dx = e.touches[0].clientX - helixState.lastMouseX;
+          const dy = e.touches[0].clientY - helixState.lastMouseY;
+          if (Math.abs(dx) > 3 || Math.abs(dy) > 3) helixState.dragMoved = true;
+          helixState.rotY += dx * 0.014;
+          helixState.rotX = Math.max(-1.1, Math.min(1.1, helixState.rotX + dy * 0.01));
+          helixState.lastMouseX = e.touches[0].clientX;
+          helixState.lastMouseY = e.touches[0].clientY;
+        }
+      };
+
+      canvas.ontouchend = (e) => {
+        helixState.isDragging = false;
+        if (!helixState.dragMoved && e.changedTouches.length === 1) {
+          const rect = canvas.getBoundingClientRect();
+          const mx = e.changedTouches[0].clientX - rect.left;
+          const my = e.changedTouches[0].clientY - rect.top;
+          for (let i = helixState.projectedObjects.length - 1; i >= 0; i--) {
+            const obj = helixState.projectedObjects[i];
+            if (obj.type === 'sphere' && Math.hypot(mx - obj.x, my - obj.y) <= obj.radius + 8) {
+              helixState.selectedNode = { pairIndex: obj.pairIndex, side: obj.side, kind: obj.kind };
+              updateNodeInspector();
+              updateLiveCodonStrip();
+              break;
+            }
+          }
+        }
+      };
+
+      function drawScene() {
+        const w = canvas.width;
+        const h = canvas.height;
+        if (w <= 0 || h <= 0) {
+          helixAnimFrame = requestAnimationFrame(drawScene);
+          return;
+        }
+        ctx.clearRect(0, 0, w, h);
+
+        // Fondo Vaporwave Synthwave dentro del visor 3D
+        const bgGrad = ctx.createLinearGradient(0, 0, 0, h);
+        bgGrad.addColorStop(0, '#0b021d');
+        bgGrad.addColorStop(0.6, '#1f0642');
+        bgGrad.addColorStop(1, '#3c096c');
+        ctx.fillStyle = bgGrad;
+        ctx.fillRect(0, 0, w, h);
+
+        // Rejilla perspectiva sutil
+        ctx.strokeStyle = 'rgba(0, 245, 212, 0.12)';
+        ctx.lineWidth = 1;
+        for (let gx = 0; gx < w; gx += 32) {
+          ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, h); ctx.stroke();
+        }
+        for (let gy = 0; gy < h; gy += 32) {
+          ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(w, gy); ctx.stroke();
+        }
+
+        const totalPairs = helixState.sequence.length;
+        const helixHeight = 320;
+        const stepY = helixHeight / (totalPairs - 1);
+        const baseRadius = 96;      // Radio amplio para que las barras 3D centrales destaquen con claridad
+        const backboneRadius = 136; // Radio del esqueleto azúcar-fosfato exterior
+        const twistPerStep = 0.50;  // Ángulo helicoidal por peldaño
+
+        const renderList = [];
+        const prevBackboneLeft = [];
+        const prevBackboneRight = [];
+
+        helixState.sequence.forEach((pair, i) => {
+          const y3d = -helixHeight / 2 + i * stepY;
+          const theta = i * twistPerStep;
+
+          // Coordenadas 3D de las 2 bases interiores
+          const bxL = Math.cos(theta) * baseRadius;
+          const bzL = Math.sin(theta) * baseRadius;
+          const bxR = Math.cos(theta + Math.PI) * baseRadius;
+          const bzR = Math.sin(theta + Math.PI) * baseRadius;
+
+          // Coordenadas 3D del esqueleto azúcar-fosfato exterior
+          const sxL = Math.cos(theta - 0.22) * backboneRadius;
+          const szL = Math.sin(theta - 0.22) * backboneRadius;
+          const sxR = Math.cos(theta + Math.PI - 0.22) * backboneRadius;
+          const szR = Math.sin(theta + Math.PI - 0.22) * backboneRadius;
+
+          const pBaseL = project3D(bxL, y3d, bzL, w, h);
+          const pBaseR = project3D(bxR, y3d, bzR, w, h);
+          const pBackL = project3D(sxL, y3d, szL, w, h);
+          const pBackR = project3D(sxR, y3d, szR, w, h);
+
+          const metaL = BASE_METADATA[pair.left];
+          const metaR = BASE_METADATA[pair.right];
+          const metaBack = BASE_METADATA['BACKBONE'];
+
+          const sel = helixState.selectedNode;
+          const isPairSelected = sel && sel.pairIndex === i;
+
+          // 1. Barrita cilíndrica 3D central (peldaño entre Base Izquierda y Base Derecha)
+          renderList.push({
+            type: 'bar',
+            z: (pBaseL.z + pBaseR.z) / 2,
+            p1: pBaseL,
+            p2: pBaseR,
+            color1: metaL.colorMain,
+            color2: metaR.colorMain,
+            bondsCount: metaL.bonds,
+            isHighlighted: isPairSelected
+          });
+
+          // 2. Conectores cilíndricos 3D entre el esqueleto exterior y cada base
+          renderList.push({
+            type: 'connector',
+            z: (pBackL.z + pBaseL.z) / 2,
+            p1: pBackL,
+            p2: pBaseL,
+            color: '#c77dff'
+          });
+          renderList.push({
+            type: 'connector',
+            z: (pBackR.z + pBaseR.z) / 2,
+            p1: pBackR,
+            p2: pBaseR,
+            color: '#c77dff'
+          });
+
+          // 3. Cinta helicoidal continua del esqueleto
+          if (i > 0) {
+            renderList.push({
+              type: 'ribbon',
+              z: (prevBackboneLeft[i - 1].z + pBackL.z) / 2,
+              p1: prevBackboneLeft[i - 1],
+              p2: pBackL,
+              color: '#ff9e00'
+            });
+            renderList.push({
+              type: 'ribbon',
+              z: (prevBackboneRight[i - 1].z + pBackR.z) / 2,
+              p1: prevBackboneRight[i - 1],
+              p2: pBackR,
+              color: '#00bbf9'
+            });
+          }
+          prevBackboneLeft.push(pBackL);
+          prevBackboneRight.push(pBackR);
+
+          // 4. Esferas 3D interactivas (Bases y Esqueleto)
+          const hov = helixState.hoveredNode;
+          renderList.push({
+            type: 'sphere',
+            kind: 'base',
+            pairIndex: i,
+            side: 'left',
+            x: pBaseL.x,
+            y: pBaseL.y,
+            z: pBaseL.z,
+            radius: Math.max(9, 14 * pBaseL.scale),
+            meta: metaL,
+            label: pair.left,
+            isSelected: sel && sel.pairIndex === i && sel.side === 'left',
+            isHovered: hov && hov.pairIndex === i && hov.side === 'left'
+          });
+
+          renderList.push({
+            type: 'sphere',
+            kind: 'base',
+            pairIndex: i,
+            side: 'right',
+            x: pBaseR.x,
+            y: pBaseR.y,
+            z: pBaseR.z,
+            radius: Math.max(9, 14 * pBaseR.scale),
+            meta: metaR,
+            label: pair.right,
+            isSelected: sel && sel.pairIndex === i && sel.side === 'right',
+            isHovered: hov && hov.pairIndex === i && hov.side === 'right'
+          });
+
+          renderList.push({
+            type: 'sphere',
+            kind: 'backbone',
+            pairIndex: i,
+            side: 'backbone-left',
+            x: pBackL.x,
+            y: pBackL.y,
+            z: pBackL.z,
+            radius: Math.max(6, 9 * pBackL.scale),
+            meta: metaBack,
+            label: 'P',
+            isSelected: sel && sel.pairIndex === i && sel.side === 'backbone-left',
+            isHovered: hov && hov.pairIndex === i && hov.side === 'backbone-left'
+          });
+
+          renderList.push({
+            type: 'sphere',
+            kind: 'backbone',
+            pairIndex: i,
+            side: 'backbone-right',
+            x: pBackR.x,
+            y: pBackR.y,
+            z: pBackR.z,
+            radius: Math.max(6, 9 * pBackR.scale),
+            meta: metaBack,
+            label: 'P',
+            isSelected: sel && sel.pairIndex === i && sel.side === 'backbone-right',
+            isHovered: hov && hov.pairIndex === i && hov.side === 'backbone-right'
+          });
+        });
+
+        // Ordenar por profundidad Z (Painter's Algorithm: de más lejano a más cercano)
+        renderList.sort((a, b) => b.z - a.z);
+        helixState.projectedObjects = renderList;
+
+        // Renderizar todos los elementos 3D en orden de profundidad
+        renderList.forEach(item => {
+          if (item.type === 'bar') {
+            draw3DBar(ctx, item.p1, item.p2, item.color1, item.color2, item.bondsCount, item.isHighlighted);
+          } else if (item.type === 'connector') {
+            ctx.beginPath();
+            ctx.moveTo(item.p1.x, item.p1.y);
+            ctx.lineTo(item.p2.x, item.p2.y);
+            ctx.strokeStyle = item.color;
+            ctx.lineWidth = Math.max(3, 5.5 * ((item.p1.scale + item.p2.scale) / 2));
+            ctx.lineCap = 'round';
+            ctx.stroke();
+          } else if (item.type === 'ribbon') {
+            ctx.beginPath();
+            ctx.moveTo(item.p1.x, item.p1.y);
+            ctx.lineTo(item.p2.x, item.p2.y);
+            ctx.strokeStyle = item.color;
+            ctx.lineWidth = Math.max(4, 7 * ((item.p1.scale + item.p2.scale) / 2));
+            ctx.lineCap = 'round';
+            ctx.stroke();
+          } else if (item.type === 'sphere') {
+            draw3DSphere(ctx, item);
+          }
+        });
+
+        if (helixState.autoRotate && !helixState.isDragging) {
+          helixState.rotY += 0.014;
+        }
+
+        helixAnimFrame = requestAnimationFrame(drawScene);
+      }
+
+      drawScene();
+    }
+
+    // =================================================================
+    // VISTA INTERACTIVA 2: CONSTRUCTOR DE SECUENCIAS Y TRADUCTOR CODONES
+    // =================================================================
+    function renderBuilderView(container) {
+      const complementMap = { 'A': 'T', 'T': 'A', 'C': 'G', 'G': 'C' };
+      const rnaMap = { 'A': 'U', 'T': 'A', 'C': 'G', 'G': 'C' };
+      const codonTable = {
+        'AUG': 'Metionina (INICIO)', 'UUU': 'Fenilalanina', 'UUC': 'Fenilalanina',
+        'UUA': 'Leucina', 'UUG': 'Leucina', 'UCU': 'Serina', 'UCC': 'Serina',
+        'UCA': 'Serina', 'UCG': 'Serina', 'UAU': 'Tirosina', 'UAC': 'Tirosina',
+        'UAA': 'STOP 🛑', 'UAG': 'STOP 🛑', 'UGU': 'Cisteína', 'UGC': 'Cisteína',
+        'UGA': 'STOP 🛑', 'UGG': 'Triptófano', 'CUU': 'Leucina', 'CUC': 'Leucina',
+        'CUA': 'Leucina', 'CUG': 'Leucina', 'CCU': 'Prolina', 'CCC': 'Prolina',
+        'CCA': 'Prolina', 'CCG': 'Prolina', 'CAU': 'Histidina', 'CAC': 'Histidina',
+        'CAA': 'Glutamina', 'CAG': 'Glutamina', 'CGU': 'Arginina', 'CGC': 'Arginina',
+        'CGA': 'Arginina', 'CGG': 'Arginina', 'AUU': 'Isoleucina', 'AUC': 'Isoleucina',
+        'AUA': 'Isoleucina', 'ACU': 'Treonina', 'ACC': 'Treonina', 'ACA': 'Treonina',
+        'ACG': 'Treonina', 'AAU': 'Asparagina', 'AAC': 'Asparagina', 'AAA': 'Lisina',
+        'AAG': 'Lisina', 'AGU': 'Serina', 'AGC': 'Serina', 'AGA': 'Arginina',
+        'AGG': 'Arginina', 'GUU': 'Valina', 'GUC': 'Valina', 'GUA': 'Valina',
+        'GUG': 'Valina', 'GCU': 'Alanina', 'GCC': 'Alanina', 'GCA': 'Alanina',
+        'GCG': 'Alanina', 'GAU': 'Ác. Aspártico', 'GAC': 'Ác. Aspártico',
+        'GAA': 'Ác. Glutámico', 'GAG': 'Ác. Glutámico', 'GGU': 'Glicina',
+        'GGC': 'Glicina', 'GGA': 'Glicina', 'GGG': 'Glicina'
+      };
+
+      const compSeq = builderSequence.map(b => complementMap[b]);
+      const rnaSeq = builderSequence.map(b => rnaMap[b]);
+
+      // Calcular aminoácidos por tripletes
+      let aminoAcids = [];
+      for (let i = 0; i + 2 < rnaSeq.length; i += 3) {
+        const codon = rnaSeq[i] + rnaSeq[i + 1] + rnaSeq[i + 2];
+        aminoAcids.push(`${codon} ➔ ${codonTable[codon] || 'Aminoácido'}`);
+      }
+
+      container.innerHTML = `
+        <div class="space-y-4">
+          <div>
+            <h2 class="font-bold text-sm text-purple-950">Secuenciador Interactivo de ADN & Traductor a Proteínas</h2>
+            <p class="text-xs text-gray-700">Añade nucleótidos a la hebra molde (máx. 12). El sistema calculará automáticamente la hebra complementaria, el ARN mensajero y los aminoácidos resultantes.</p>
+          </div>
+
+          <!-- Botones de Inserción de Bases -->
+          <div class="flex flex-wrap items-center gap-2">
+            <button onclick="addBase('A')" class="btn-retro px-3 py-2 text-xs font-bold">+ Adenina (A)</button>
+            <button onclick="addBase('T')" class="btn-retro px-3 py-2 text-xs font-bold">+ Timina (T)</button>
+            <button onclick="addBase('C')" class="btn-retro px-3 py-2 text-xs font-bold">+ Citosina (C)</button>
+            <button onclick="addBase('G')" class="btn-retro px-3 py-2 text-xs font-bold">+ Guanina (G)</button>
+            <button onclick="resetBuilder()" class="btn-retro px-3 py-2 text-xs font-bold ml-auto">🗑️ Reiniciar</button>
+          </div>
+
+          <!-- Visualización de la Doble Cadena Construida -->
+          <div class="win95-inset-dark p-3 overflow-x-auto">
+            <div class="text-[11px] font-vt text-pink-400 mb-1">HEBRA MOLDE (3' ➔ 5'):</div>
+            <div class="flex gap-1.5 mb-1">
+              ${builderSequence.map(b => `<span class="w-8 h-8 flex items-center justify-center font-bold text-xs bg-pink-600 text-white border border-white">${b}</span>`).join('')}
+            </div>
+            <div class="flex gap-1.5 mb-1 text-center text-cyan-300 font-xs">
+              ${builderSequence.map(b => `<span class="w-8 text-[10px]">${(b === 'A' || b === 'T') ? '║' : '≡'}</span>`).join('')}
+            </div>
+            <div class="flex gap-1.5 mb-2">
+              ${compSeq.map(b => `<span class="w-8 h-8 flex items-center justify-center font-bold text-xs bg-cyan-500 text-black border border-white">${b}</span>`).join('')}
+            </div>
+            <div class="text-[11px] font-vt text-cyan-300">HEBRA COMPLEMENTARIA (5' ➔ 3') — Puentes: ║ (2) | ≡ (3)</div>
+          </div>
+
+          <!-- Resultado Transcripción y Traducción -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="win95-outset p-3 bg-yellow-50">
+              <div class="font-pixel text-[9px] text-amber-900 mb-1">1. TRANSCRIPCIÓN (ARNm)</div>
+              <div class="font-mono text-xs font-bold text-purple-900 tracking-widest">
+                5'- ${rnaSeq.join(' - ')} -3'
+              </div>
+            </div>
+            <div class="win95-outset p-3 bg-green-50">
+              <div class="font-pixel text-[9px] text-green-900 mb-1">2. PROTEÍNA (CODONES DE 3)</div>
+              <div class="text-xs font-bold text-gray-900">
+                ${aminoAcids.length > 0 ? aminoAcids.join(' • ') : 'Añade al menos 3 bases para formar un codón.'}
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function addBase(base) {
+      if (builderSequence.length >= 12) {
+        showToast('Límite de 12 bases alcanzado en el secuenciador.');
+        return;
+      }
+      builderSequence.push(base);
+      const detailContent = document.getElementById('detailContent');
+      renderBuilderView(detailContent);
+    }
+
+    function resetBuilder() {
+      builderSequence = ['T', 'A', 'C'];
+      const detailContent = document.getElementById('detailContent');
+      renderBuilderView(detailContent);
+      showToast('Secuencia reiniciada al codón de inicio TAC (AUG).');
+    }
+
+    // =================================================================
+    // UTILIDADES DE INTERFAZ WIN95 (MENÚ INICIO, MODALES, TOAST)
+    // =================================================================
+    function toggleStartMenu() {
+      const menu = document.getElementById('startMenu');
+      menu.classList.toggle('hidden');
+    }
+
+    function openDavidModal() {
+      document.getElementById('davidModal').classList.remove('hidden');
+    }
+
+    function closeDavidModal() {
+      document.getElementById('davidModal').classList.add('hidden');
+    }
+
+    function toggleMaximize() {
+      const win = document.getElementById('mainAppWindow');
+      win.classList.toggle('max-w-7xl');
+      showToast('Modo de vista de ventana alternado.');
+    }
+
+    let toastTimeout = null;
+    function showToast(msg) {
+      const toast = document.getElementById('retroToast');
+      const toastMsg = document.getElementById('toastMsg');
+      toastMsg.textContent = msg;
+      toast.classList.remove('hidden');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 3200);
+    }
+
+    // Cerrar menú Inicio al hacer clic fuera
+    document.addEventListener('click', (e) => {
+      const menu = document.getElementById('startMenu');
+      const startBtn = document.getElementById('startBtn');
+      if (menu && !menu.classList.contains('hidden') && !menu.contains(e.target) && !startBtn.contains(e.target)) {
+        menu.classList.add('hidden');
+      }
+    });
+
+    // =================================================================
+    // EFECTO PARALLAX INTERNO SUAVE PARA EL DAVID DE MIGUEL ÁNGEL
+    // (El marco cuadrado permanece 100% fijo; solo se desliza la imagen interna)
+    // =================================================================
+    const davidParallaxState = {
+      targetX: 0,
+      targetY: 0,
+      currentX: 0,
+      currentY: 0
+    };
+
+    window.addEventListener('mousemove', (e) => {
+      const normX = (e.clientX / window.innerWidth) * 2 - 1;  // -1 a +1
+      const normY = (e.clientY / window.innerHeight) * 2 - 1; // -1 a +1
+      davidParallaxState.targetX = -normX;
+      davidParallaxState.targetY = -normY;
+    });
+
+    document.addEventListener('mouseleave', () => {
+      davidParallaxState.targetX = 0;
+      davidParallaxState.targetY = 0;
+    });
+
+    function animateDavidParallax() {
+      // Interpolación lineal suave (lerp) para movimiento fluido sin tirones
+      davidParallaxState.currentX += (davidParallaxState.targetX - davidParallaxState.currentX) * 0.1;
+      davidParallaxState.currentY += (davidParallaxState.targetY - davidParallaxState.currentY) * 0.1;
+
+      const imgs = document.querySelectorAll('.david-parallax-img');
+      imgs.forEach(img => {
+        const range = parseFloat(img.getAttribute('data-parallax-range') || '10');
+        const tx = (davidParallaxState.currentX * range).toFixed(2);
+        const ty = (davidParallaxState.currentY * range).toFixed(2);
+        img.style.transform = `scale(1.24) translate3d(${tx}px, ${ty}px, 0px)`;
+      });
+
+      requestAnimationFrame(animateDavidParallax);
+    }
+
+    // Inicialización al cargar la página
+    window.onload = function () {
+      selectCategory('que-es');
+      animateDavidParallax();
+    };
+
+    // =================================================================
+    // SINTETIZADOR VAPORWAVE EN TIEMPO REAL (TONE.JS) EN BARRA DE TAREAS
+    // =================================================================
+    let vwInitialized = false;
+    let vwIsPlaying = false;
+    let vwIsMuted = false;
+
+    function initVaporwaveSynth() {
+      if (vwInitialized) return;
+      vwInitialized = true;
+
+      // Efectos Vaporwave: Chorus ancho + Delay + Reverb cálida
+      const chorus = new Tone.Chorus(1.5, 2.5, 0.5).start();
+      const reverb = new Tone.Reverb({ decay: 4.5, wet: 0.45 }).toDestination();
+      const delay = new Tone.FeedbackDelay("8n.", 0.3).connect(reverb);
+      chorus.connect(delay);
+
+      // Pad retro polifónico (acordes cálidos ralentizados estilo Macintosh Plus)
+      const padSynth = new Tone.PolySynth(Tone.Synth, {
+        oscillator: { type: "fatsawtooth", count: 3, spread: 20 },
+        envelope: { attack: 0.6, decay: 0.5, sustain: 0.7, release: 1.8 }
+      }).connect(chorus);
+      padSynth.volume.value = -14;
+
+      // Bajo synthwave profundo
+      const bassSynth = new Tone.MonoSynth({
+        oscillator: { type: "triangle" },
+        envelope: { attack: 0.05, decay: 0.3, sustain: 0.6, release: 0.8 },
+        filterEnvelope: { attack: 0.05, decay: 0.3, sustain: 0.4, baseFrequency: 110, octaves: 2.5 }
+      }).toDestination();
+      bassSynth.volume.value = -10;
+
+      // Melodía campana/FM nostálgica
+      const leadSynth = new Tone.FMSynth({
+        harmonicity: 2,
+        modulationIndex: 3.5,
+        envelope: { attack: 0.08, decay: 0.4, sustain: 0.3, release: 1.4 }
+      }).connect(delay);
+      leadSynth.volume.value = -15;
+
+      // Batería lo-fi slowed (bombo y caja)
+      const kick = new Tone.MembraneSynth({ pitchDecay: 0.08, octaves: 4 }).toDestination();
+      kick.volume.value = -12;
+      const snare = new Tone.NoiseSynth({
+        noise: { type: "pink" },
+        envelope: { attack: 0.005, decay: 0.25, sustain: 0 }
+      }).connect(reverb);
+      snare.volume.value = -18;
+
+      // Progresión de acordes Vaporwave (Fmaj7 -> Em7 -> Dm7 -> Cmaj7)
+      const chords = [
+        ["F3", "A3", "C4", "E4"],
+        ["E3", "G3", "B3", "D4"],
+        ["D3", "F3", "A3", "C4"],
+        ["C3", "E3", "G3", "B3"]
+      ];
+      const bassNotes = ["F1", "E1", "D1", "C1"];
+      const leadNotes = ["A4", "G4", "E4", "C4", "D4", "G4", "E4", "B3"];
+
+      let step = 0;
+      Tone.Transport.bpm.value = 76; // Tempo slowed Vaporwave
+
+      new Tone.Loop((time) => {
+        const bar = Math.floor(step / 4) % 4;
+        const beat = step % 4;
+
+        if (beat === 0) {
+          padSynth.triggerAttackRelease(chords[bar], "1m", time);
+          bassSynth.triggerAttackRelease(bassNotes[bar], "2n.", time);
+          kick.triggerAttackRelease("C1", "8n", time);
+        }
+        if (beat === 2) {
+          snare.triggerAttackRelease("8n", time);
+        }
+        if (beat === 1 || beat === 3) {
+          leadSynth.triggerAttackRelease(leadNotes[step % leadNotes.length], "4n", time);
+        }
+        step++;
+      }, "4n").start(0);
+    }
+
+    async function toggleVaporAudio() {
+      const playBtn = document.getElementById('ytPlayPauseBtn');
+      const playIcon = document.getElementById('ytPlayIcon');
+      const trackLabel = document.getElementById('ytTrackLabel');
+      const eq = document.getElementById('ytAudioEq');
+
+      await Tone.start();
+      initVaporwaveSynth();
+
+      if (vwIsPlaying) {
+        Tone.Transport.pause();
+        vwIsPlaying = false;
+        if (playBtn) playBtn.classList.remove('active-item');
+        if (playIcon) playIcon.textContent = '▶';
+        if (trackLabel) trackLabel.textContent = 'VAPORWAVE_FM.SYN [PAUSA]';
+        if (eq) eq.textContent = '▮▯▮';
+        showToast('Música Vaporwave pausada ⏸');
+      } else {
+        Tone.Transport.start();
+        vwIsPlaying = true;
+        if (playBtn) playBtn.classList.add('active-item');
+        if (playIcon) playIcon.textContent = '⏸';
+        if (trackLabel) trackLabel.textContent = '♪ MALLSOFT_95.SYN [ON]';
+        if (eq) eq.textContent = '▮▮▮';
+        showToast('Sintetizador Vaporwave en marcha 🎶');
+      }
+    }
+
+    function toggleVaporMute() {
+      const muteBtn = document.getElementById('ytMuteBtn');
+      vwIsMuted = !vwIsMuted;
+      Tone.Destination.mute = vwIsMuted;
+      if (muteBtn) muteBtn.textContent = vwIsMuted ? '🔇' : '🔊';
+      showToast(vwIsMuted ? 'Sonido silenciado 🔇' : 'Sonido activado 🔊');
+    }
+  </script>
+</body>
+</html>
