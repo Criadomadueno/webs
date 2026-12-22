@@ -20,5 +20,6 @@ Cada página vive en su propia carpeta con un `index.html`, y el `index.html` de
 - [`galeria-de-frontends/`](galeria-de-frontends/) — Museo vivo de estilos UI / frontend (70 estilos)
 - [`efectos-tipograficos-hover/`](efectos-tipograficos-hover/) — Efectos tipográficos en hover
 - [`multimedia-en-hover/`](multimedia-en-hover/) — Vista previa multimedia que sigue al cursor en hover
+- [`anchor-positioning/`](anchor-positioning/) — Anchor Positioning: el menú del cuadradito selector anclado a su botón, con demo interactiva
 - [`origami-pagina-de-referencia/`](origami-pagina-de-referencia/) — Origami, página de referencia (Páginas de prueba)
 - [`explicacion-adn/`](explicacion-adn/) — Guía interactiva del ADN (ADN_Explorer_95.exe, vaporwave) (Páginas de prueba)

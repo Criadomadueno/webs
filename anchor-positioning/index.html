@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="isometric">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<title>Anchor Positioning — El cajón de Turing</title>
+<script>
+  // Tema guardado antes de pintar, para no parpadear. Predeterminado: Isometric UI.
+  try {
+    var t = localStorage.getItem("cajon-turing-tema");
+    if (["isometric","consola","memphis","vaporwave","brutalism","spatial"].indexOf(t) >= 0)
+      document.documentElement.setAttribute("data-theme", t);
+  } catch (e) {}
+</script>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { min-height: 100vh; padding: 2.5rem 1.25rem 3rem; transition: background .35s ease, color .35s ease; }
+  header, main, footer { max-width: 880px; margin-left: auto; margin-right: auto; position: relative; z-index: 1; }
+  header { margin-bottom: 1.6rem; padding: 1.5rem; transition: all .35s ease; }
+  h1 { font-size: clamp(1.9rem, 6vw, 3rem); line-height: 1.1; }
+  /* Título principal centrado en todos los frontends excepto Consola,
+     que se queda tal cual (a la izquierda, con su "> " y cursor). */
+  html:not([data-theme="consola"]) h1 { text-align: center; }
+  header p { margin-top: .7rem; font-size: 1rem; line-height: 1.5; }
+  details { margin-bottom: 1rem; transition: all .35s ease; }
+  summary {
+    cursor: pointer; list-style: none; padding: 1.05rem 1.25rem; min-height: 52px;
+    font-size: 1.2rem; font-weight: bold;
+    display: flex; justify-content: space-between; align-items: center; gap: .8rem; user-select: none;
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary .count { font-size: .85rem; font-weight: normal; white-space: nowrap; }
+  .pages { padding: 0 1.25rem 1.25rem; display: grid; gap: .8rem; }
+  a.card { display: block; padding: 1rem 1.1rem; color: inherit; text-decoration: none; transition: all .2s ease; }
+  .card h2 { font-size: 1.08rem; margin-bottom: .35rem; line-height: 1.3; }
+  .card p { font-size: .93rem; line-height: 1.45; }
+  footer { margin-top: 2.5rem; font-size: .9rem; }
+  footer a { color: inherit; }
+
+  /* ===== Selector de frontend: cuadradito en la esquina ===== */
+  .theme-picker { position: fixed; top: 1rem; right: 1rem; z-index: 50; }
+  .theme-btn {
+    width: 48px; height: 48px; display: grid; place-items: center; cursor: pointer;
+    border: 2px solid currentColor; background: rgba(127,127,127,.15); color: inherit;
+    border-radius: 10px; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  }
+  .theme-btn svg { width: 24px; height: 24px; overflow: visible; }
+  /* Hover sutil del selector: las capas del icono se separan un poco y
+     los colores se invierten (fondo e icono se intercambian según tema).
+     Solo con ratón fino o foco de teclado, para que en móvil el toque
+     no deje el efecto pegado. */
+  .theme-btn { transition: background-color .25s ease, color .25s ease; }
+  .theme-btn svg path { transition: transform .25s ease; }
+  @media (hover: hover) and (pointer: fine) {
+    .theme-btn:hover svg path:nth-child(1) { transform: translateY(-1.6px); }
+    .theme-btn:hover svg path:nth-child(3) { transform: translateY(1.6px); }
+    [data-theme="isometric"] .theme-btn:hover { background: #16324f; color: #fff; }
+    [data-theme="consola"] .theme-btn:hover { background: #33ff66; color: #020604; }
+    [data-theme="memphis"] .theme-btn:hover { background: #191919; color: #ffe45e; }
+    [data-theme="vaporwave"] .theme-btn:hover { background: #ff71ce; color: #1b0f3b; }
+    [data-theme="brutalism"] .theme-btn:hover { background: #000; color: #ffff00; }
+    [data-theme="spatial"] .theme-btn:hover { background: rgba(255,255,255,.92); color: #1d2336; }
+  }
+  .theme-btn:focus-visible svg path:nth-child(1) { transform: translateY(-1.6px); }
+  .theme-btn:focus-visible svg path:nth-child(3) { transform: translateY(1.6px); }
+  [data-theme="isometric"] .theme-btn:focus-visible { background: #16324f; color: #fff; }
+  [data-theme="consola"] .theme-btn:focus-visible { background: #33ff66; color: #020604; }
+  [data-theme="memphis"] .theme-btn:focus-visible { background: #191919; color: #ffe45e; }
+  [data-theme="vaporwave"] .theme-btn:focus-visible { background: #ff71ce; color: #1b0f3b; }
+  [data-theme="brutalism"] .theme-btn:focus-visible { background: #000; color: #ffff00; }
+  [data-theme="spatial"] .theme-btn:focus-visible { background: rgba(255,255,255,.92); color: #1d2336; }
+  .theme-menu {
+    position: absolute; top: 56px; right: 0; width: 230px; padding: .5rem;
+    display: none; flex-direction: column; gap: .25rem;
+    background: var(--menu-bg, #fff); color: var(--menu-fg, #111);
+    border: 2px solid var(--menu-border, #111); border-radius: 14px;
+    box-shadow: 0 18px 40px rgba(0,0,0,.35);
+  }
+  .theme-menu.open { display: flex; }
+  .theme-menu p { font-size: .78rem; text-transform: uppercase; letter-spacing: .08em; opacity: .65; padding: .35rem .6rem .15rem; }
+  .theme-option {
+    display: flex; align-items: center; gap: .6rem; width: 100%; text-align: left;
+    padding: .65rem .6rem; min-height: 46px; border: 0; border-radius: 9px;
+    background: transparent; color: inherit; font: inherit; font-size: .98rem; cursor: pointer;
+  }
+  .theme-option:hover { background: rgba(127,127,127,.18); }
+  .theme-option .swatch { width: 22px; height: 22px; border-radius: 6px; flex: none; border: 1px solid rgba(0,0,0,.25); }
+  .theme-option .check { margin-left: auto; font-weight: bold; visibility: hidden; }
+  .theme-option[aria-checked="true"] .check { visibility: visible; }
+  .theme-option[aria-checked="true"] { font-weight: bold; }
+
+  /* ================= ISOMETRIC UI (predeterminado) ================= */
+  [data-theme="isometric"] {
+    --menu-bg: #f4f7fb; --menu-fg: #16324f; --menu-border: #16324f;
+  }
+  [data-theme="isometric"] body {
+    font-family: "Segoe UI", system-ui, -apple-system, sans-serif; color: #16324f;
+    background:
+      linear-gradient(30deg, rgba(22,50,79,.07) 1px, transparent 1px),
+      linear-gradient(150deg, rgba(22,50,79,.07) 1px, transparent 1px),
+      linear-gradient(180deg, #eaf3fb 0%, #d7e9f7 55%, #c3def3 100%);
+    background-size: 44px 76px, 44px 76px, 100% 100%;
+  }
+  [data-theme="isometric"] header, [data-theme="isometric"] details {
+    background: #ffffff; border: 2px solid #16324f; border-radius: 14px;
+    box-shadow: 8px 8px 0 #9fc6e8, 16px 16px 0 rgba(22,50,79,.18);
+  }
+  [data-theme="isometric"] h1 { letter-spacing: .01em; }
+  [data-theme="isometric"] header p { color: #3d5a76; }
+  [data-theme="isometric"] summary { text-transform: uppercase; letter-spacing: .05em; }
+  [data-theme="isometric"] summary::before { content: "▸"; color: #1b7fbf; }
+  [data-theme="isometric"] details[open] summary::before { content: "▾"; }
+  [data-theme="isometric"] summary .count { color: #5b7a94; }
+  [data-theme="isometric"] a.card {
+    background: linear-gradient(180deg, #fdfefe, #e8f2fa); border: 2px solid #16324f; border-radius: 12px;
+    box-shadow: 5px 5px 0 #b9d6ee;
+  }
+  [data-theme="isometric"] a.card:hover { transform: translate(-2px,-2px); box-shadow: 8px 8px 0 #8fbfE6; }
+  [data-theme="isometric"] .card p { color: #3d5a76; }
+  [data-theme="isometric"] footer { color: #3d5a76; }
+  [data-theme="isometric"] .theme-btn { background: #fff; border-color: #16324f; color: #16324f; box-shadow: 4px 4px 0 #9fc6e8; }
+
+  /* ================= CONSOLA (el de siempre) ================= */
+  [data-theme="consola"] { --menu-bg: #04140a; --menu-fg: #33ff66; --menu-border: rgba(51,255,102,.6); }
+  [data-theme="consola"] body {
+    font-family: "Courier New", ui-monospace, monospace; background: #020604; color: #33ff66;
+    text-shadow: 0 0 6px rgba(51,255,102,.55), 0 0 18px rgba(51,255,102,.25);
+  }
+  [data-theme="consola"] body::before {
+    content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 10;
+    background: repeating-linear-gradient(0deg, rgba(0,0,0,.22) 0 1px, transparent 1px 3px); mix-blend-mode: multiply;
+  }
+  [data-theme="consola"] body::after {
+    content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 11;
+    background: radial-gradient(ellipse at center, transparent 55%, rgba(0,0,0,.55) 100%);
+    animation: flicker 7s infinite;
+  }
+  @keyframes flicker { 0%,100% {opacity:1} 97% {opacity:1} 98% {opacity:.82} 99% {opacity:1} }
+  [data-theme="consola"] header { border: 1px solid rgba(51,255,102,.5); background: rgba(51,255,102,.04); box-shadow: 0 0 24px rgba(51,255,102,.15), inset 0 0 24px rgba(51,255,102,.05); }
+  [data-theme="consola"] h1 { letter-spacing: .04em; text-transform: uppercase; }
+  [data-theme="consola"] h1::before { content: "> "; color: #baffd0; }
+  [data-theme="consola"] .cursor { display: inline-block; width: .55em; height: 1em; background: #33ff66; vertical-align: text-bottom; margin-left: .15em; animation: blink 1.1s steps(1) infinite; box-shadow: 0 0 10px rgba(51,255,102,.8); }
+  @keyframes blink { 50% { opacity: 0; } }
+  [data-theme="consola"] header p { color: #7dff9e; }
+  [data-theme="consola"] details { border: 1px solid rgba(51,255,102,.45); background: rgba(51,255,102,.03); box-shadow: 0 0 16px rgba(51,255,102,.10); }
+  [data-theme="consola"] summary { letter-spacing: .06em; text-transform: uppercase; }
+  [data-theme="consola"] summary::before { content: "[+]"; color: #baffd0; }
+  [data-theme="consola"] details[open] summary::before { content: "[-]"; }
+  [data-theme="consola"] summary:hover { background: rgba(51,255,102,.08); }
+  [data-theme="consola"] summary .count { color: #7dff9e; }
+  [data-theme="consola"] a.card { border: 1px solid rgba(51,255,102,.35); background: rgba(0,0,0,.45); }
+  [data-theme="consola"] a.card:hover { background: rgba(51,255,102,.10); box-shadow: 0 0 18px rgba(51,255,102,.35); transform: translateX(4px); }
+  [data-theme="consola"] .card h2::before { content: "./"; color: #baffd0; }
+  [data-theme="consola"] .card p { color: #7dff9e; text-shadow: none; }
+  [data-theme="consola"] footer { color: #2f9e4f; }
+  [data-theme="consola"] .theme-btn { border-radius: 0; border-color: rgba(51,255,102,.7); background: rgba(2,20,8,.85); }
+
+  /* ================= MEMPHIS UI ================= */
+  [data-theme="memphis"] { --menu-bg: #fff8ec; --menu-fg: #191919; --menu-border: #191919; }
+  [data-theme="memphis"] body {
+    font-family: "Arial Black", "Segoe UI", system-ui, sans-serif; color: #191919;
+    background:
+      radial-gradient(circle, rgba(25,25,25,.16) 2px, transparent 2.5px) 0 0/26px 26px,
+      linear-gradient(135deg, #ffe45e 0%, #ffd1dc 55%, #a8e6ff 100%);
+  }
+  [data-theme="memphis"] header, [data-theme="memphis"] details {
+    background: #fff8ec; border: 3px solid #191919; border-radius: 18px; box-shadow: 8px 8px 0 #191919;
+  }
+  [data-theme="memphis"] h1 { text-transform: uppercase; letter-spacing: .01em; }
+  [data-theme="memphis"] header p { font-family: "Segoe UI", system-ui, sans-serif; font-weight: 600; }
+  [data-theme="memphis"] summary { text-transform: uppercase; }
+  [data-theme="memphis"] summary::before { content: "●"; color: #ff4d6d; }
+  [data-theme="memphis"] details[open] summary::before { content: "▲"; color: #00a8a8; }
+  [data-theme="memphis"] a.card { background: #fff; border: 3px solid #191919; border-radius: 14px; box-shadow: 5px 5px 0 #ff4d6d; font-family: "Segoe UI", system-ui, sans-serif; }
+  [data-theme="memphis"] a.card:nth-child(2n) { box-shadow: 5px 5px 0 #00a8a8; }
+  [data-theme="memphis"] a.card:nth-child(3n) { box-shadow: 5px 5px 0 #4361ee; }
+  [data-theme="memphis"] a.card:hover { transform: translate(-2px,-2px) rotate(-.4deg); }
+  [data-theme="memphis"] .card p { font-weight: 500; }
+  [data-theme="memphis"] .theme-btn { background: #ffe45e; border: 3px solid #191919; color: #191919; box-shadow: 4px 4px 0 #191919; border-radius: 12px; }
+
+  /* ================= VAPORWAVE ================= */
+  [data-theme="vaporwave"] { --menu-bg: #1b0f3b; --menu-fg: #ffd6f5; --menu-border: #ff71ce; }
+  [data-theme="vaporwave"] body {
+    font-family: "Segoe UI", system-ui, sans-serif; color: #ffe6fa;
+    background:
+      linear-gradient(rgba(1,205,254,.35) 1px, transparent 1px) 0 0/100% 42px,
+      linear-gradient(90deg, rgba(255,113,206,.30) 1px, transparent 1px) 0 0/42px 100%,
+      linear-gradient(180deg, #12082e 0%, #2b1055 45%, #5b1b7a 75%, #b967ff 130%);
+    background-attachment: fixed;
+  }
+  [data-theme="vaporwave"] header, [data-theme="vaporwave"] details {
+    background: rgba(27,15,59,.72); border: 2px solid #ff71ce; border-radius: 16px;
+    box-shadow: 0 0 22px rgba(255,113,206,.55), inset 0 0 22px rgba(1,205,254,.18);
+    backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
+  }
+  [data-theme="vaporwave"] h1 {
+    font-style: italic; letter-spacing: .02em;
+    background: linear-gradient(90deg, #01cdfe, #ff71ce, #fffb96);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    filter: drop-shadow(2px 2px 0 rgba(185,103,255,.8));
+  }
+  [data-theme="vaporwave"] header p { color: #b8f1ff; }
+  [data-theme="vaporwave"] summary { text-transform: uppercase; letter-spacing: .08em; color: #fffb96; }
+  [data-theme="vaporwave"] summary::before { content: "▶"; color: #01cdfe; }
+  [data-theme="vaporwave"] details[open] summary::before { content: "▼"; }
+  [data-theme="vaporwave"] summary .count { color: #ff9de2; }
+  [data-theme="vaporwave"] a.card { background: rgba(5,255,161,.08); border: 2px solid #01cdfe; border-radius: 14px; box-shadow: 0 0 14px rgba(1,205,254,.45); }
+  [data-theme="vaporwave"] a.card:hover { background: rgba(255,113,206,.16); transform: translateY(-2px); }
+  [data-theme="vaporwave"] .card h2 { color: #fff; }
+  [data-theme="vaporwave"] .card p { color: #d9c8ff; }
+  [data-theme="vaporwave"] footer { color: #b8f1ff; }
+  [data-theme="vaporwave"] .theme-btn { background: rgba(27,15,59,.85); border-color: #01cdfe; color: #ff71ce; box-shadow: 0 0 14px rgba(255,113,206,.6); }
+
+  /* ================= WEB BRUTALISM ================= */
+  [data-theme="brutalism"] { --menu-bg: #fff; --menu-fg: #000; --menu-border: #000; }
+  [data-theme="brutalism"] body { font-family: Arial, Helvetica, sans-serif; background: #fff; color: #000; }
+  [data-theme="brutalism"] header { border: 4px solid #000; background: #ffff00; }
+  [data-theme="brutalism"] h1 { font-size: clamp(2.4rem, 9vw, 4.5rem); font-weight: 900; text-transform: uppercase; letter-spacing: -.02em; }
+  [data-theme="brutalism"] header p { font-size: 1.15rem; font-weight: bold; }
+  [data-theme="brutalism"] details { border: 4px solid #000; background: #fff; }
+  [data-theme="brutalism"] summary { font-size: 1.6rem; font-weight: 900; text-transform: uppercase; }
+  [data-theme="brutalism"] summary::before { content: "+"; }
+  [data-theme="brutalism"] details[open] summary::before { content: "–"; }
+  [data-theme="brutalism"] a.card { border: 3px solid #000; background: #fff; }
+  [data-theme="brutalism"] a.card:hover { background: #000; color: #ffff00; }
+  [data-theme="brutalism"] .card h2 { color: #0000ee; text-decoration: underline; font-size: 1.3rem; }
+  [data-theme="brutalism"] a.card:hover .card h2 { color: #ffff00; }
+  [data-theme="brutalism"] .card p { font-size: 1rem; }
+  [data-theme="brutalism"] footer a { color: #0000ee; }
+  [data-theme="brutalism"] .theme-btn { border: 3px solid #000; border-radius: 0; background: #ffff00; color: #000; }
+
+  /* ================= SPATIAL UI ================= */
+  [data-theme="spatial"] { --menu-bg: rgba(30,34,48,.92); --menu-fg: #f2f5fa; --menu-border: rgba(255,255,255,.35); }
+  [data-theme="spatial"] body {
+    font-family: -apple-system, "Segoe UI", system-ui, sans-serif; color: #f2f5fa;
+    background:
+      radial-gradient(900px 600px at 15% 0%, rgba(94,158,255,.55), transparent 60%),
+      radial-gradient(800px 600px at 90% 20%, rgba(196,113,237,.5), transparent 60%),
+      radial-gradient(900px 700px at 50% 110%, rgba(64,224,208,.4), transparent 60%),
+      linear-gradient(180deg, #141824, #1d2336);
+    background-attachment: fixed;
+  }
+  [data-theme="spatial"] header, [data-theme="spatial"] details {
+    background: rgba(255,255,255,.10); border: 1px solid rgba(255,255,255,.35); border-radius: 28px;
+    box-shadow: 0 24px 60px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.45);
+    backdrop-filter: blur(22px) saturate(160%); -webkit-backdrop-filter: blur(22px) saturate(160%);
+  }
+  [data-theme="spatial"] h1 { font-weight: 700; letter-spacing: -.01em; }
+  [data-theme="spatial"] header p { color: rgba(242,245,250,.8); }
+  [data-theme="spatial"] summary::before { content: "›"; font-size: 1.5rem; line-height: 1; transition: transform .2s ease; }
+  [data-theme="spatial"] details[open] summary::before { transform: rotate(90deg); }
+  [data-theme="spatial"] summary .count { color: rgba(242,245,250,.65); }
+  [data-theme="spatial"] a.card {
+    background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.3); border-radius: 22px;
+    box-shadow: 0 14px 34px rgba(0,0,0,.25), inset 0 1px 0 rgba(255,255,255,.4);
+  }
+  [data-theme="spatial"] a.card:hover { background: rgba(255,255,255,.2); transform: translateY(-3px) scale(1.01); }
+  [data-theme="spatial"] .card p { color: rgba(242,245,250,.78); }
+  [data-theme="spatial"] footer { color: rgba(242,245,250,.65); }
+  [data-theme="spatial"] .theme-btn {
+    background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.4); color: #fff; border-radius: 14px;
+    box-shadow: 0 12px 30px rgba(0,0,0,.3), inset 0 1px 0 rgba(255,255,255,.5);
+  }
+
+
+
+  /* ===== Anchor positioning: el cuadradito de verdad (esquina) =====
+     Base = fallback clásico del portal (absolute dentro del contenedor fijo).
+     Si el navegador admite anchor positioning, el menú se ancla al botón. */
+  .theme-btn { anchor-name: --selector; }
+  @supports (position-anchor: --selector) {
+    html:not(.force-fallback) .theme-picker .theme-menu {
+      position: fixed;
+      position-anchor: --selector;
+      position-area: bottom span-left;
+      margin-top: 8px;
+      top: auto; right: auto;
+    }
+  }
+
+  /* ===== Página de estudio ===== */
+  .badge {
+    display: inline-block; margin-top: .9rem; padding: .35rem .7rem;
+    border: 2px solid currentColor; border-radius: 999px; font-size: .85rem; font-weight: bold;
+  }
+  .pages .lead { font-size: .98rem; line-height: 1.55; }
+  code, pre { font-family: "Courier New", ui-monospace, monospace; }
+  .lead code, .card code { font-weight: bold; }
+  pre.code {
+    overflow-x: auto; padding: .9rem 1rem; border-radius: 12px; font-size: .86rem; line-height: 1.5;
+    background: rgba(0,0,0,.82); color: #d7ffd7; border: 2px solid rgba(127,127,127,.5);
+    white-space: pre;
+  }
+  .grid { display: grid; gap: .8rem; }
+  @media (min-width: 640px) { .grid { grid-template-columns: 1fr 1fr; } }
+  .card .tag {
+    display: inline-block; font-size: .72rem; font-weight: bold; text-transform: uppercase;
+    letter-spacing: .07em; opacity: .7; margin-bottom: .35rem;
+  }
+
+  /* ===== Escenario de la demo ===== */
+  .stage {
+    position: relative; height: 520px; border-radius: 14px;
+    border: 2px dashed rgba(127,127,127,.65);
+    background:
+      linear-gradient(rgba(127,127,127,.16) 1px, transparent 1px) 0 0/100% 34px,
+      linear-gradient(90deg, rgba(127,127,127,.16) 1px, transparent 1px) 0 0/34px 100%;
+    touch-action: none;
+  }
+  .stage .hint {
+    position: absolute; left: .7rem; bottom: .55rem; font-size: .8rem; opacity: .75; pointer-events: none;
+  }
+  .demo-btn {
+    position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%);
+    anchor-name: --demo-btn; cursor: grab; z-index: 3;
+  }
+  .demo-btn:active { cursor: grabbing; }
+  /* Etiqueta pegada a la esquina del botón con anchor() */
+  .anchor-tag {
+    position: absolute; z-index: 4; pointer-events: none;
+    padding: .12rem .45rem; border-radius: 999px; font-size: .72rem; font-weight: bold;
+    background: #ff4d6d; color: #fff; border: 2px solid rgba(0,0,0,.35);
+    left: calc(var(--bx, 50%) + 18px); top: calc(var(--by, 50%) - 34px);
+  }
+  @supports (position-anchor: --demo-btn) {
+    html:not(.force-fallback) .anchor-tag {
+      top: anchor(--demo-btn top); left: anchor(--demo-btn right);
+      translate: -55% -55%;
+    }
+  }
+  .demo-menu .theme-option { min-height: 38px; padding: .4rem .55rem; font-size: .92rem; }
+  /* Menú de la demo: fallback absoluto clásico (sigue al botón vía --bx/--by) */
+  .demo-menu {
+    position: absolute; z-index: 5; width: min(210px, 72vw);
+    left: var(--bx, 50%); top: var(--by, 46%);
+    transform: translate(-50%, 34px);
+  }
+  .stage[data-pos="encima"] .demo-menu { transform: translate(-50%, calc(-100% - 34px)); }
+  .stage[data-pos="izquierda"] .demo-menu { transform: translate(calc(-100% - 34px), -50%); }
+  .stage[data-pos="derecha"] .demo-menu { transform: translate(34px, -50%); }
+  /* Con anchor positioning: el navegador coloca el menú respecto al ancla */
+  @supports (position-anchor: --demo-btn) {
+    html:not(.force-fallback) .demo-menu {
+      position: absolute;
+      left: auto; top: auto; right: auto; bottom: auto; transform: none;
+      position-anchor: --demo-btn;
+      position-area: bottom center;
+      margin: 10px;
+      justify-self: center; align-self: start;
+    }
+    html:not(.force-fallback) .stage[data-pos="encima"] .demo-menu { transform: none; position-area: top center; align-self: end; }
+    html:not(.force-fallback) .stage[data-pos="izquierda"] .demo-menu { transform: none; position-area: center left; justify-self: end; align-self: center; }
+    html:not(.force-fallback) .stage[data-pos="derecha"] .demo-menu { transform: none; position-area: center right; justify-self: start; align-self: center; }
+    html:not(.force-fallback) .stage.try .demo-menu {
+      position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline;
+    }
+  }
+
+  /* ===== Controles ===== */
+  .controls { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+  .controls .lbl { font-weight: bold; font-size: .92rem; margin-right: .15rem; }
+  .ctl {
+    font: inherit; font-size: .92rem; font-weight: bold; cursor: pointer;
+    padding: .5rem .8rem; min-height: 44px; border-radius: 10px;
+    border: 2px solid currentColor; background: rgba(127,127,127,.14); color: inherit;
+  }
+  .ctl[aria-pressed="true"] { background: #16324f; color: #fff; }
+  [data-theme="consola"] .ctl[aria-pressed="true"] { background: #33ff66; color: #020604; }
+  [data-theme="memphis"] .ctl[aria-pressed="true"] { background: #191919; color: #ffe45e; }
+  [data-theme="vaporwave"] .ctl[aria-pressed="true"] { background: #ff71ce; color: #1b0f3b; }
+  [data-theme="brutalism"] .ctl[aria-pressed="true"] { background: #000; color: #ffff00; }
+  [data-theme="spatial"] .ctl[aria-pressed="true"] { background: rgba(255,255,255,.92); color: #1d2336; }
+  .mode { font-size: .9rem; font-weight: bold; }
+  @media (max-width: 640px) {
+    .stage { margin-left: -2.4rem; margin-right: -2.4rem; border-left: 0; border-right: 0; border-radius: 0; }
+    .demo-menu { width: 142px; }
+    .demo-menu p { display: none; }
+    .demo-menu .theme-option { font-size: .82rem; min-height: 36px; padding: .3rem .45rem; gap: .45rem; }
+    .demo-menu .theme-option .swatch { width: 18px; height: 18px; }
+  }
+  .quiz-opts { display: flex; flex-wrap: wrap; gap: .5rem; }
+  #quizOut { font-weight: bold; min-height: 1.4em; }
+</style>
+</head>
+<body>
+
+<div class="theme-picker">
+  <button class="theme-btn" id="themeBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Elegir frontend" title="Elegir frontend">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true">
+      <path d="M12 3 21 8 12 13 3 8Z"/><path d="M3 12.5 12 17.5 21 12.5"/><path d="M3 17 12 22 21 17"/>
+    </svg>
+  </button>
+  <div class="theme-menu" id="themeMenu" role="menu" aria-label="Frontends">
+    <p>Frontend</p>
+    <button class="theme-option" type="button" role="menuitemradio" data-set-theme="isometric"><span class="swatch" style="background:linear-gradient(135deg,#fff 50%,#9fc6e8 50%)"></span>Isometric UI<span class="check">✓</span></button>
+    <button class="theme-option" type="button" role="menuitemradio" data-set-theme="consola"><span class="swatch" style="background:#020604"></span>Consola<span class="check">✓</span></button>
+    <button class="theme-option" type="button" role="menuitemradio" data-set-theme="memphis"><span class="swatch" style="background:linear-gradient(135deg,#ffe45e,#ff4d6d)"></span>Memphis UI<span class="check">✓</span></button>
+    <button class="theme-option" type="button" role="menuitemradio" data-set-theme="vaporwave"><span class="swatch" style="background:linear-gradient(135deg,#01cdfe,#ff71ce)"></span>Vaporwave<span class="check">✓</span></button>
+    <button class="theme-option" type="button" role="menuitemradio" data-set-theme="brutalism"><span class="swatch" style="background:#ffff00"></span>Web Brutalism<span class="check">✓</span></button>
+    <button class="theme-option" type="button" role="menuitemradio" data-set-theme="spatial"><span class="swatch" style="background:linear-gradient(135deg,rgba(94,158,255,.8),rgba(196,113,237,.8))"></span>Spatial UI<span class="check">✓</span></button>
+  </div>
+</div>
+
+<header>
+  <h1>Anchor Positioning<span class="cursor"></span></h1>
+  <p><strong>CSS Anchor Positioning</strong> (módulo de posicionamiento de CSS, capa de layout): anclar un elemento —un menú, un tooltip, un popover— a otro elemento de la página y dejar que el navegador lo coloque y lo mantenga pegado, sin calcular coordenadas con JavaScript.</p>
+  <p>El cuadradito selector de la esquina superior derecha de esta página ya funciona así: su menú está anclado a su botón. Ábrelo y compruébalo.</p>
+  <span class="badge" id="supportBadge">Comprobando soporte del navegador…</span>
+</header>
+
+<main>
+  <details open>
+    <summary><span class="cat-title">Demo</span> <span class="count">interactiva</span></summary>
+    <div class="pages">
+      <p class="lead">Pulsa el cuadradito del escenario para abrir su menú, <strong>arrástralo</strong> por la cuadrícula y mira cómo el menú lo sigue solo. Cambia la posición con los botones y observa el código que se genera debajo.</p>
+      <div class="stage" id="stage" data-pos="debajo">
+        <button class="theme-btn demo-btn" id="demoBtn" type="button" aria-haspopup="true" aria-expanded="true" aria-label="Elegir frontend (demo)" title="Arrástrame">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3 21 8 12 13 3 8Z"/><path d="M3 12.5 12 17.5 21 12.5"/><path d="M3 17 12 22 21 17"/>
+          </svg>
+        </button>
+        <span class="anchor-tag">--demo-btn</span>
+        <div class="theme-menu demo-menu open" id="demoMenu" role="menu" aria-label="Frontends (demo)">
+          <p>Frontend</p>
+          <button class="theme-option" type="button" role="menuitemradio" data-set-theme="isometric"><span class="swatch" style="background:linear-gradient(135deg,#fff 50%,#9fc6e8 50%)"></span>Isometric UI<span class="check">✓</span></button>
+          <button class="theme-option" type="button" role="menuitemradio" data-set-theme="consola"><span class="swatch" style="background:#020604"></span>Consola<span class="check">✓</span></button>
+          <button class="theme-option" type="button" role="menuitemradio" data-set-theme="vaporwave"><span class="swatch" style="background:linear-gradient(135deg,#01cdfe,#ff71ce)"></span>Vaporwave<span class="check">✓</span></button>
+          <button class="theme-option" type="button" role="menuitemradio" data-set-theme="spatial"><span class="swatch" style="background:linear-gradient(135deg,rgba(94,158,255,.8),rgba(196,113,237,.8))"></span>Spatial UI<span class="check">✓</span></button>
+        </div>
+        <span class="hint">Arrastra el cuadradito</span>
+      </div>
+      <div class="controls" role="group" aria-label="Posición del menú">
+        <span class="lbl">position-area:</span>
+        <button class="ctl" type="button" data-pos-btn="debajo" aria-pressed="true">Debajo</button>
+        <button class="ctl" type="button" data-pos-btn="encima" aria-pressed="false">Encima</button>
+        <button class="ctl" type="button" data-pos-btn="izquierda" aria-pressed="false">Izquierda</button>
+        <button class="ctl" type="button" data-pos-btn="derecha" aria-pressed="false">Derecha</button>
+      </div>
+      <div class="controls">
+        <button class="ctl" type="button" id="tryToggle" aria-pressed="false">position-try-fallbacks</button>
+        <button class="ctl" type="button" id="fallbackToggle" aria-pressed="false">Forzar fallback clásico</button>
+        <span class="mode" id="modeOut"></span>
+      </div>
+      <p class="lead">Con <code>position-try-fallbacks</code> activo, arrastra el botón hasta un borde: si el menú no cabe en su posición, el navegador prueba la posición volteada automáticamente. Sin él, el menú se sale del escenario.</p>
+      <pre class="code" id="codeOut" aria-label="Código CSS resultante"></pre>
+    </div>
+  </details>
+
+  <details open>
+    <summary><span class="cat-title">Las piezas</span> <span class="count">5 propiedades</span></summary>
+    <div class="pages">
+      <div class="grid">
+        <div class="card">
+          <span class="tag">1 · En el botón</span>
+          <h2><code>anchor-name</code></h2>
+          <p>Le pone nombre al elemento ancla. El nombre es un <em>dashed ident</em>: empieza por <code>--</code>, como una variable CSS.</p>
+          <pre class="code">.theme-btn {
+  anchor-name: --selector;
+}</pre>
+        </div>
+        <div class="card">
+          <span class="tag">2 · En el menú</span>
+          <h2><code>position-anchor</code></h2>
+          <p>Declara a qué ancla se pega el elemento posicionado. El menú debe ser <code>position: absolute</code> o <code>fixed</code>.</p>
+          <pre class="code">.theme-menu {
+  position: fixed;
+  position-anchor: --selector;
+}</pre>
+        </div>
+        <div class="card">
+          <span class="tag">3 · Dónde, en la rejilla 3×3</span>
+          <h2><code>position-area</code></h2>
+          <p>Imagina una rejilla de 3×3 alrededor del ancla. <code>bottom span-left</code> = debajo, extendiéndose hacia la izquierda (así el menú del cuadradito alinea su borde derecho con el del botón). <code>bottom center</code> = debajo y centrado.</p>
+          <pre class="code">.theme-menu {
+  position-area: bottom span-left;
+  margin-top: 8px;
+}</pre>
+        </div>
+        <div class="card">
+          <span class="tag">4 · Coordenadas del ancla</span>
+          <h2><code>anchor()</code></h2>
+          <p>Función que devuelve la posición de un borde del ancla, para usarla en <code>top</code>, <code>left</code>… La etiqueta rosa de la demo está pegada a la esquina del botón así.</p>
+          <pre class="code">.etiqueta {
+  position: absolute;
+  top: anchor(--demo-btn top);
+  left: anchor(--demo-btn right);
+}</pre>
+        </div>
+        <div class="card">
+          <span class="tag">5 · Si no cabe, voltea</span>
+          <h2><code>position-try-fallbacks</code></h2>
+          <p>Lista de posiciones alternativas que el navegador prueba en orden cuando el menú se saldría de la pantalla. <code>flip-block</code> voltea arriba/abajo; <code>flip-inline</code>, izquierda/derecha. Para posiciones a medida existe la regla <code>@position-try</code>.</p>
+          <pre class="code">.theme-menu {
+  position-try-fallbacks:
+    flip-block, flip-inline;
+}</pre>
+        </div>
+        <div class="card">
+          <span class="tag">6 · Sin soporte, no se rompe</span>
+          <h2><code>@supports</code> + fallback</h2>
+          <p>El soporte aún es desigual entre navegadores. La técnica: primero el posicionamiento absoluto clásico de siempre, y dentro de <code>@supports</code> la mejora con anclas. Quien no lo admita, ve el menú de toda la vida.</p>
+          <pre class="code">.theme-menu { /* clásico */
+  position: absolute;
+  top: 56px; right: 0;
+}
+@supports (position-anchor: --selector) {
+  .theme-menu { /* anclado */
+    position: fixed;
+    position-anchor: --selector;
+    position-area: bottom span-left;
+  }
+}</pre>
+        </div>
+      </div>
+    </div>
+  </details>
+
+  <details>
+    <summary><span class="cat-title">Antes y ahora</span> <span class="count">comparativa</span></summary>
+    <div class="pages">
+      <p class="lead"><strong>Antes</strong> (el portal hasta hoy): el menú vive dentro de un contenedor fijo y se coloca con <code>top: 56px; right: 0</code>. Funciona porque el botón nunca se mueve; si el botón cambiara de sitio o de tamaño, habría que recalcular a mano o con JavaScript.</p>
+      <p class="lead"><strong>Ahora</strong>: el menú declara «pégame debajo de <code>--selector</code>» y el navegador mantiene esa relación siempre: si el botón se mueve, crece o la ventana cambia, el menú lo sigue. Y con <code>position-try-fallbacks</code> ni siquiera hay que pensar en los bordes de la pantalla.</p>
+      <p class="lead">La capa a la que pertenece: <strong>CSS de layout/posicionamiento</strong>, la misma familia que <code>position: absolute</code> o Flexbox. No es JavaScript ni un framework: es el navegador haciendo el cálculo que antes hacías tú.</p>
+    </div>
+  </details>
+
+  <details>
+    <summary><span class="cat-title">Quiz rápido</span> <span class="count">1 pregunta</span></summary>
+    <div class="pages">
+      <p class="lead">Tu cuadradito está en la esquina superior derecha y quieres el menú debajo de él, con los bordes derechos alineados. ¿Qué <code>position-area</code> usas?</p>
+      <div class="quiz-opts">
+        <button class="ctl" type="button" data-quiz="mal">bottom right</button>
+        <button class="ctl" type="button" data-quiz="bien">bottom span-left</button>
+        <button class="ctl" type="button" data-quiz="mal">top span-right</button>
+      </div>
+      <p id="quizOut" role="status"></p>
+    </div>
+  </details>
+</main>
+
+<footer>
+  <p>Vista previa de estudio para <strong>El cajón de Turing</strong> · Diseño e interfaces. Aún sin catalogar ni publicar.</p>
+</footer>
+
+<script>
+  (function () {
+    var supported = false;
+    try { supported = CSS.supports("position-anchor: --x") && CSS.supports("position-area: bottom center"); } catch (e) {}
+    var badge = document.getElementById("supportBadge");
+    badge.textContent = supported
+      ? "✓ Tu navegador admite anchor positioning: estás viendo la versión anclada"
+      : "Tu navegador aún no admite anchor positioning: estás viendo el fallback clásico (y el menú funciona igual)";
+
+    /* ===== Selector de frontend (el de verdad, esquina) ===== */
+    var btn = document.getElementById("themeBtn");
+    var menu = document.getElementById("themeMenu");
+    var demoBtn = document.getElementById("demoBtn");
+    var demoMenu = document.getElementById("demoMenu");
+    var options = document.querySelectorAll("[data-set-theme]");
+    function mark() {
+      var current = document.documentElement.getAttribute("data-theme");
+      options.forEach(function (o) {
+        o.setAttribute("aria-checked", o.getAttribute("data-set-theme") === current ? "true" : "false");
+      });
+    }
+    function close() { menu.classList.remove("open"); btn.setAttribute("aria-expanded", "false"); }
+    btn.addEventListener("click", function (e) {
+      e.stopPropagation();
+      var open = menu.classList.toggle("open");
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+    document.addEventListener("click", function (e) { if (!menu.contains(e.target)) close(); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
+    options.forEach(function (o) {
+      o.addEventListener("click", function () {
+        var theme = o.getAttribute("data-set-theme");
+        document.documentElement.setAttribute("data-theme", theme);
+        try { localStorage.setItem("cajon-turing-tema", theme); } catch (e) {}
+        mark(); close();
+      });
+    });
+    mark();
+
+    /* ===== Demo ===== */
+    var stage = document.getElementById("stage");
+    var codeOut = document.getElementById("codeOut");
+    var modeOut = document.getElementById("modeOut");
+    var areas = { debajo: "bottom center", encima: "top center", izquierda: "center left", derecha: "center right" };
+    var tryOn = false, forceFallback = false;
+
+    function renderCode() {
+      var pos = stage.getAttribute("data-pos");
+      var lines;
+      if (forceFallback || !supported) {
+        lines = [
+          "/* Fallback clásico: absolute + coordenadas a mano */",
+          ".demo-menu {",
+          "  position: absolute;",
+          "  left: var(--bx); top: var(--by);  /* JS sigue al botón */",
+          "  transform: translate(-50%, 34px); /* " + pos + " */",
+          "}"
+        ];
+        modeOut.textContent = "Modo: fallback clásico";
+      } else {
+        lines = [
+          ".demo-btn  { anchor-name: --demo-btn; }",
+          "",
+          ".demo-menu {",
+          "  position: absolute;",
+          "  position-anchor: --demo-btn;",
+          "  position-area: " + areas[pos] + ";",
+          "  margin: 10px;" + (tryOn ? "\n  position-try-fallbacks: flip-block, flip-inline,\n    flip-block flip-inline;" : ""),
+          "}"
+        ];
+        modeOut.textContent = "Modo: anchor positioning";
+      }
+      codeOut.textContent = lines.join("\n");
+    }
+
+    document.querySelectorAll("[data-pos-btn]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        stage.setAttribute("data-pos", b.getAttribute("data-pos-btn"));
+        document.querySelectorAll("[data-pos-btn]").forEach(function (x) {
+          x.setAttribute("aria-pressed", x === b ? "true" : "false");
+        });
+        demoMenu.classList.add("open");
+        demoBtn.setAttribute("aria-expanded", "true");
+        renderCode();
+      });
+    });
+    var tryToggle = document.getElementById("tryToggle");
+    tryToggle.addEventListener("click", function () {
+      tryOn = !tryOn;
+      stage.classList.toggle("try", tryOn);
+      tryToggle.setAttribute("aria-pressed", tryOn ? "true" : "false");
+      renderCode();
+    });
+    var fbToggle = document.getElementById("fallbackToggle");
+    fbToggle.addEventListener("click", function () {
+      forceFallback = !forceFallback;
+      document.documentElement.classList.toggle("force-fallback", forceFallback);
+      fbToggle.setAttribute("aria-pressed", forceFallback ? "true" : "false");
+      renderCode();
+    });
+
+    /* Abrir/cerrar el menú de la demo con clic (sin arrastrar) */
+    var downAt = null;
+    demoBtn.addEventListener("pointerdown", function (e) { downAt = [e.clientX, e.clientY]; });
+    demoBtn.addEventListener("click", function () {
+      /* el clic tras arrastrar no cuenta: lo filtra pointerup */
+    });
+
+    /* Arrastrar el botón por el escenario */
+    var dragging = false, moved = false, offX = 0, offY = 0;
+    function setBtn(x, y) {
+      var r = stage.getBoundingClientRect();
+      x = Math.max(30, Math.min(r.width - 30, x));
+      y = Math.max(30, Math.min(r.height - 30, y));
+      demoBtn.style.left = x + "px";
+      demoBtn.style.top = y + "px";
+      stage.style.setProperty("--bx", x + "px");
+      stage.style.setProperty("--by", y + "px");
+    }
+    demoBtn.addEventListener("pointerdown", function (e) {
+      dragging = true; moved = false;
+      var r = stage.getBoundingClientRect();
+      var br = demoBtn.getBoundingClientRect();
+      offX = e.clientX - (br.left + br.width / 2);
+      offY = e.clientY - (br.top + br.height / 2);
+      demoBtn.setPointerCapture(e.pointerId);
+      e.preventDefault();
+    });
+    demoBtn.addEventListener("pointermove", function (e) {
+      if (!dragging) return;
+      var r = stage.getBoundingClientRect();
+      var x = e.clientX - r.left - offX, y = e.clientY - r.top - offY;
+      if (downAt && Math.hypot(e.clientX - downAt[0], e.clientY - downAt[1]) > 6) moved = true;
+      setBtn(x, y);
+    });
+    demoBtn.addEventListener("pointerup", function () {
+      dragging = false;
+      if (!moved) {
+        var open = demoMenu.classList.toggle("open");
+        demoBtn.setAttribute("aria-expanded", open ? "true" : "false");
+      }
+    });
+    /* Posición inicial en px para que el fallback comparta coordenadas */
+    (function init() {
+      var r = stage.getBoundingClientRect();
+      setBtn(r.width / 2, r.height * 0.5);
+    })();
+    renderCode();
+
+    /* ===== Quiz ===== */
+    var quizOut = document.getElementById("quizOut");
+    document.querySelectorAll("[data-quiz]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        quizOut.textContent = b.getAttribute("data-quiz") === "bien"
+          ? "✓ Exacto: debajo y extendiéndose hacia la izquierda, bordes derechos alineados. Es el que usa tu cuadradito."
+          : "✗ Casi. Piensa en la rejilla 3×3: quieres la fila de abajo y que el menú se extienda hacia la izquierda desde el botón.";
+      });
+    });
+  })();
+</script>
+</body>
+</html>
