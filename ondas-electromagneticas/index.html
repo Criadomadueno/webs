@@ -463,10 +463,6 @@
         .theme-btn:focus-visible { background: var(--accent-primary); color: var(--text-inverse); outline: 3px dashed var(--accent-secondary); outline-offset: 2px; }
         .theme-btn:focus-visible svg path:nth-child(1) { transform: translateY(-1.6px); }
         .theme-btn:focus-visible svg path:nth-child(3) { transform: translateY(1.6px); }
-        @media (prefers-reduced-motion: reduce) {
-            .theme-btn, .theme-btn svg path { transition: none; }
-            .theme-btn:hover svg path, .theme-btn:focus-visible svg path { transform: none; }
-        }
         .theme-menu {
             position: absolute; top: 56px; right: 0; width: 250px; max-width: calc(100vw - 1.6rem);
             padding: .5rem; display: none; flex-direction: column; gap: .25rem;
@@ -712,11 +708,6 @@
         .em-panel { display: none; }
         .em-panel.active { display: block; animation: em-panel-in .22s ease; }
         @keyframes em-panel-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
-        @media (prefers-reduced-motion: reduce) {
-            .em-panel.active { animation: none; }
-            .em-nav-btn { transition: none; }
-            .em-content { scroll-behavior: auto; }
-        }
         @media (max-width: 640px) {
             .em-sidebar { flex-basis: 62px; gap: 8px; padding: 10px 6px; border-right-width: 2px; }
             .em-nav-btn { min-height: 62px; font-size: 8.5px; gap: 4px; box-shadow: 2px 2px 0 var(--shadow-sm-color); }

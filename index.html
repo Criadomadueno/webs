@@ -72,10 +72,6 @@
   [data-theme="vaporwave"] .theme-btn:focus-visible { background: #ff71ce; color: #1b0f3b; }
   [data-theme="brutalism"] .theme-btn:focus-visible { background: #000; color: #ffff00; }
   [data-theme="spatial"] .theme-btn:focus-visible { background: rgba(255,255,255,.92); color: #1d2336; }
-  @media (prefers-reduced-motion: reduce) {
-    .theme-btn, .theme-btn svg path { transition: none; }
-    .theme-btn:hover svg path, .theme-btn:focus-visible svg path { transform: none; }
-  }
   .theme-menu {
     position: absolute; top: 56px; right: 0; width: 230px; padding: .5rem;
     display: none; flex-direction: column; gap: .25rem;
@@ -143,7 +139,6 @@
     animation: flicker 7s infinite;
   }
   @keyframes flicker { 0%,100% {opacity:1} 97% {opacity:1} 98% {opacity:.82} 99% {opacity:1} }
-  @media (prefers-reduced-motion: reduce) { [data-theme="consola"] body::after { animation: none; } }
   [data-theme="consola"] header { border: 1px solid rgba(51,255,102,.5); background: rgba(51,255,102,.04); box-shadow: 0 0 24px rgba(51,255,102,.15), inset 0 0 24px rgba(51,255,102,.05); }
   [data-theme="consola"] h1 { letter-spacing: .04em; text-transform: uppercase; }
   [data-theme="consola"] h1::before { content: "> "; color: #baffd0; }
@@ -293,11 +288,6 @@
   details:hover summary .count { transform: translateZ(26px) scale(1.08); }
   details:hover summary::before { transform: translateZ(30px) scale(1.35) rotate(-6deg); }
   details[open]:active summary .cat-title { transform: translateZ(20px) scale(.98); }
-  @media (prefers-reduced-motion: reduce) {
-    details, summary .cat-title, summary .count, summary::before, summary::after { transition: none !important; }
-    details { transform: none !important; }
-    details[open] summary .cat-title, details:hover summary .count, details:hover summary::before { transform: none; }
-  }
 
   /* Hover por tema */
   [data-theme="isometric"] details { --shine: rgba(27,127,191,.20); }
@@ -577,22 +567,6 @@
       transform: translateZ(38px) translateX(2px);
     }
   }
-  @media (prefers-reduced-motion: reduce) {
-    summary .cat-title .char,
-    [data-theme="memphis"] summary .cat-title,
-    [data-theme="memphis"] summary .cat-title .win-bar,
-    [data-theme="memphis"] summary .cat-title .win-body,
-    [data-theme="brutalism"] summary .cat-title::before,
-    [data-theme="brutalism"] summary .cat-title::after { transition: none !important; }
-    details[open] summary .cat-title .char,
-    details[open]:active summary .cat-title .char { transform: none !important; }
-    [data-theme="memphis"] details[open] summary .cat-title,
-    [data-theme="memphis"] details[open]:active summary .cat-title { transform: none; }
-    [data-theme="vaporwave"] summary .cat-title::before,
-    [data-theme="vaporwave"] summary .cat-title::after { display: none; }
-    [data-theme="vaporwave"] details[open] summary .cat-title,
-    [data-theme="vaporwave"] details[open]:active summary .cat-title { letter-spacing: inherit; }
-  }
 
   /* Patita de gato (esquina inferior derecha) + aparición de Mario (borde izquierdo) */
   .cat-paw, .mario-peek { position: fixed; z-index: 40; margin: 0; padding: 0; border: 0; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
@@ -644,12 +618,6 @@
     .mario-peek { width: min(52vw, 225px); top: 46%; }
     .mario-peek.show { transform: translate(-12%, -50%); }
     .mario-miau { left: 48%; top: 86%; font-size: 2rem; }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .cat-paw img { animation: none; transform: scaleX(-1); }
-    .mario-peek { transition: none; }
-    .mario-miau { transition: none; filter: none; transform: skewX(-10deg); }
-    .mario-peek.show .mario-miau { transform: skewX(-10deg); }
   }
 </style>
 </head>
@@ -889,7 +857,6 @@
 
   // Hover + parallax en los botones de categoría
   (function () {
-    var reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
     var fine = window.matchMedia("(hover: hover) and (pointer: fine)");
     var boxes = Array.prototype.slice.call(document.querySelectorAll("main details"));
     if (!boxes.length) return;
@@ -902,7 +869,7 @@
     boxes.forEach(function (box) {
       var summary = box.querySelector("summary");
       summary.addEventListener("pointermove", function (e) {
-        if (reduced.matches || !fine.matches) return;
+        if (!fine.matches) return;
         var r = summary.getBoundingClientRect();
         var x = (e.clientX - r.left) / r.width;
         var y = (e.clientY - r.top) / r.height;
@@ -917,7 +884,6 @@
     var ticking = false;
     function parallax() {
       ticking = false;
-      if (reduced.matches) { boxes.forEach(function (b) { b.style.setProperty("--sy", "0px"); }); return; }
       var mid = window.innerHeight / 2;
       boxes.forEach(function (box) {
         var r = box.getBoundingClientRect();
@@ -929,7 +895,6 @@
     function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(parallax); } }
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll);
-    if (reduced.addEventListener) reduced.addEventListener("change", parallax);
     parallax();
   })();
 </script>
