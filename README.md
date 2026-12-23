@@ -23,3 +23,11 @@ Cada página vive en su propia carpeta con un `index.html`, y el `index.html` de
 - [`anchor-positioning/`](anchor-positioning/) — Anchor Positioning: el menú del cuadradito selector anclado a su botón, con demo interactiva
 - [`origami-pagina-de-referencia/`](origami-pagina-de-referencia/) — Origami, página de referencia (Páginas de prueba)
 - [`explicacion-adn/`](explicacion-adn/) — Guía interactiva del ADN (ADN_Explorer_95.exe, vaporwave) (Páginas de prueba)
+
+## Contador de visitas
+
+Todas las páginas llevan el contador de [GoatCounter](https://illomario.goatcounter.com)
+(cuenta `illomario`, sin cookies) y una pantallita desplegable en la esquina
+superior izquierda que muestra las visitas de cada página. Para que los números
+se vean hay que activar en los ajustes de GoatCounter la opción
+«Allow adding visitor counts on your website».
