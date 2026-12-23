@@ -27,7 +27,8 @@ Cada página vive en su propia carpeta con un `index.html`, y el `index.html` de
 ## Contador de visitas
 
 Todas las páginas llevan el contador de [GoatCounter](https://illomario.goatcounter.com)
-(cuenta `illomario`, sin cookies) y una pantallita desplegable en la esquina
-superior izquierda que muestra las visitas de cada página. Para que los números
+(cuenta `illomario`, sin cookies) y una pantallita desplegable en el pie de página,
+esquina inferior izquierda, que se despliega hacia arriba y muestra las
+visitas de cada página. Para que los números
 se vean hay que activar en los ajustes de GoatCounter la opción
 «Allow adding visitor counts on your website».
